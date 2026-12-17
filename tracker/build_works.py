@@ -170,12 +170,40 @@ def unify_contractors(con):
     return len(agg), merged, sum(len(v) > 1 for v in name_ids.values())
 
 T = {"hi": 2.0, "lo": 0.5, "sd": 5, "dm_share": 0.25, "dm_min": 20}
+def set_retenders(con, G):
+    """Link attempts at the same work (tracker/retender.py), district by district; the flags themselves are set in set_flags."""
+    from .retender import link
+    con.execute("UPDATE works SET attempt=NULL, retender_prev=NULL, retender_next=NULL, retender_flag=NULL")
+    nature = dict(con.execute("SELECT tender_id, nature FROM tenders").fetchall())
+    for tid, d in con.execute("SELECT tender_id, data FROM award_details"):
+        nature.setdefault(tid, json.loads(d).get("nature"))
+    egp_prev = {}
+    for tid, d in con.execute("SELECT tender_id, data FROM tender_details"):
+        r = (json.loads(d).get("retendered_id") or "").strip()
+        if r.isdigit() and r != "0": egp_prev[tid] = r
+    plan = {r[0]: (r[1], pk(r[2])) for r in con.execute("SELECT plan_id, office_id, package_no FROM plans")}
+    groups = defaultdict(list)
+    for r in con.execute("SELECT w.tender_id, w.office_id, w.title, w.publish_date, w.egp_status, w.plan_id, w.district, o.district AS home FROM works w JOIN offices o USING(office_id)"):
+        groups[r["home"] or r["district"]].append({"id": r["tender_id"], "office": r["office_id"], "title": r["title"], "pub": r["publish_date"],
+            "status": r["egp_status"], "nature": nature.get(r["tender_id"]), "plan": plan.get(r["plan_id"]),
+            "upazilas": G.upazilas_in(r["title"], r["district"]) if r["district"] else set(), "egp_prev": egp_prev.get(r["tender_id"])})
+    updates, n_rt, n_ra = [], 0, 0
+    for items in groups.values():
+        for i, r in link(items).items():
+            f = ",".join(x for x in ("rt", "ra") if r[x]) or None
+            n_rt += r["rt"]; n_ra += r["ra"]
+            if r["prev"] or r["next"] or r["attempt"] >= 2:
+                updates.append((r["attempt"], json.dumps(r["prev"]) if r["prev"] else None, json.dumps(r["next"]) if r["next"] else None, f, i))
+    con.executemany("UPDATE works SET attempt=?, retender_prev=?, retender_next=?, retender_flag=? WHERE tender_id=?", updates)
+    return len(updates), n_rt, n_ra
+
 def set_flags(con):
     """Red flags (see scrapers/build_flags.py for the wording): sb single bid, hi/lo price far from the plan,
-    sd 5+ awards to one contractor from one office on one day, dm a contractor with 25%+ of an office's contract value."""
+    sd 5+ awards to one contractor from one office on one day, dm a contractor with 25%+ of an office's contract value,
+    rt / ra re-tender flags from set_retenders."""
     con.execute("UPDATE works SET flags=NULL, flag_share=NULL")
     by_office = defaultdict(list)
-    for r in con.execute("SELECT tender_id, office_id, method, bids_received, value_bdt, plan_estimate_bdt, contractor_key, award_date FROM works"):
+    for r in con.execute("SELECT tender_id, office_id, method, bids_received, value_bdt, plan_estimate_bdt, contractor_key, award_date, retender_flag FROM works"):
         by_office[r["office_id"]].append(r)
     updates, count = [], Counter()
     for ws in by_office.values():
@@ -195,6 +223,7 @@ def set_flags(con):
             share = val[w["contractor_key"]] / total if total and w["contractor_key"] in val else 0
             dm = priced >= T["dm_min"] and share >= T["dm_share"]
             if dm: f.append("dm")
+            if w["retender_flag"]: f += w["retender_flag"].split(",")
             if f: updates.append((",".join(f), round(share, 3) if dm else None, w["tender_id"])); count.update(f)
     con.executemany("UPDATE works SET flags=?, flag_share=? WHERE tender_id=?", updates)
     return len(updates), dict(count)
@@ -218,9 +247,11 @@ def main(only=None):
             con.executemany(f"INSERT OR REPLACE INTO works ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", [[w.get(c) for c in cols] for w in ws])
         n += len(ws)
     firms, merged, ambiguous = unify_contractors(con)
+    linked, n_rt, n_ra = set_retenders(con, G)
     flagged, counts = set_flags(con)
     con.commit()
     print(f"works built {n} from {len(offices)} offices | contractors {firms} ({merged} merged across spellings, {ambiguous} names with several IDs left apart)")
+    print(f"re-tenders: {linked} works linked or on attempt 2+, {n_rt} flagged on attempt 3+, {n_ra} awarded again")
     print(f"flagged {flagged}: {counts}")
     print("by precision:", dict(con.execute("SELECT precision, count(*) FROM works GROUP BY 1").fetchall()))
 

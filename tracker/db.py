@@ -51,7 +51,8 @@ CREATE TABLE IF NOT EXISTS works (
   project TEXT, funds TEXT, development_partner TEXT, bids_received INTEGER, bids_responsive INTEGER,
   division TEXT, district TEXT, upazila TEXT, precision TEXT, lon REAL, lat REAL, location TEXT, roads TEXT,
   plan_estimate_bdt REAL, plan_fy TEXT, plan_id INTEGER, plan_method TEXT, flags TEXT, flag_share REAL,
-  in_tender_list INTEGER, value_mismatch INTEGER, source_url TEXT
+  in_tender_list INTEGER, value_mismatch INTEGER, source_url TEXT,
+  attempt INTEGER, retender_prev TEXT, retender_next TEXT, retender_flag TEXT   -- tracker/retender.py
 );
 CREATE INDEX IF NOT EXISTS tenders_office ON tenders(office_id);
 CREATE INDEX IF NOT EXISTS awards_office ON awards(office_id);
@@ -67,6 +68,9 @@ def connect(path=None):
     con = sqlite3.connect(path)
     con.row_factory = sqlite3.Row
     con.executescript("PRAGMA journal_mode=WAL;" + SCHEMA)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(works)")}
+    for c, typ in (("attempt", "INTEGER"), ("retender_prev", "TEXT"), ("retender_next", "TEXT"), ("retender_flag", "TEXT")):
+        if c not in cols: con.execute(f"ALTER TABLE works ADD COLUMN {c} {typ}")   # databases made before re-tender links
     return con
 
 def upsert(con, table, row, keys):

@@ -1,6 +1,6 @@
 /* Red flags: map filter, detail-card box and Insights cards. Flags are computed by scrapers/build_flags.py ("fl" on each work).
    Uses globals from index.html and insights.js (state, current, t, tf, num, money, esc, $, groupBy, barRows, flagRows, median). */
-const RF_CODES=['sb','sd','dm','hi','lo'];
+const RF_CODES=['sb','sd','dm','hi','lo','rt','ra'];
 const RSTR={
  en:{rf:'Red flags',rf_any:'Any red flag',
   rf_sb:'Single bid',rf_sb_why:'Only one bid was received on an open or limited tender. It can mean a small market or little interest, but it is also a common sign that competition was restricted.',
@@ -19,7 +19,14 @@ const RSTR={
   rf_idle:'Planned but never tendered',rf_idleSub:'Open and limited-tender packages in annual procurement plans whose financial year ended at least six months ago, with no matching tender found.',
   rf_idleStat:'{n} packages planned at {v} have no tender on record.',
   rf_idleNote:'A missing match can also mean the tender used a different package number, came from another office, or was not on e-GP. Treat these as leads.',
-  rf_loading:'Loading…',rf_pkgs:'packages'},
+  rf_loading:'Loading…',rf_pkgs:'packages',
+  rf_rt:'Tendered 3+ times',rf_rt_why:'This is attempt {n} at this work: earlier tenders ended without a contract (re-tendered, rejected or cancelled) or their contract was terminated. One failed round is common, usually for lack of responsive bids. Repeated failed rounds can also be used to wait for a preferred bidder or to move to a less open method.',
+  rf_ra:'Awarded again',rf_ra_why:'A contract for this annual-plan package had already been awarded, and the work was awarded again. The first contract may have been terminated or the package split, but it can also mean the same work was contracted twice. Check both e-GP pages.',
+  rf_earlier:'Earlier attempts',rf_later:'Tendered again as',rf_attempt:'attempt {n}',
+  rf_rtSum:'Works tendered more than once',rf_rtSub:'Works whose earlier tender ended without a contract. Links come from e-GP\'s own re-tender record where it exists, otherwise from office, plan package and title. One re-tender is routine; only works on their third attempt or later are red-flagged.',
+  rf_rtStat:'{n} works ({p}%) needed more than one tender; {k} needed three or more.',rf_rtRate:'Share needing another tender, by agency',
+  rf_rtMost:'Most attempts',rf_raList:'Plan packages awarded again',
+  rf_rtNote:'Where e-GP gives no re-tender record, links are made from titles, so a work whose title changed between rounds may be missed, and two near-identical works can be linked by mistake.'},
  bn:{rf:'সতর্ক সংকেত',rf_any:'যেকোনো সতর্ক সংকেত',
   rf_sb:'একক দরপত্র',rf_sb_why:'উন্মুক্ত বা সীমিত দরপত্রে মাত্র একটি দরপত্র জমা পড়েছে। ছোট বাজার বা কম আগ্রহের কারণে এমন হতে পারে, তবে এটি প্রতিযোগিতা সীমিত হওয়ারও একটি পরিচিত লক্ষণ।',
   rf_sd:'একই দিনে অনেক কার্যাদেশ',rf_sd_why:'এই ঠিকাদার একই অফিস থেকে একই দিনে ৫ বা ততোধিক কার্যাদেশ পেয়েছেন। একই দরের দরপত্রের মধ্যে নিষ্পত্তি, অথবা বড় কাজকে ছোট প্যাকেজে ভাগ করার কারণে এমন হতে পারে।',
@@ -37,17 +44,31 @@ const RSTR={
   rf_idle:'পরিকল্পিত, কিন্তু দরপত্র হয়নি',rf_idleSub:'বার্ষিক ক্রয় পরিকল্পনার উন্মুক্ত ও সীমিত দরপত্রের প্যাকেজ, যাদের অর্থবছর অন্তত ছয় মাস আগে শেষ হয়েছে, কিন্তু মিলে যাওয়া দরপত্র পাওয়া যায়নি।',
   rf_idleStat:'{v} প্রাক্কলিত {n} টি প্যাকেজের কোনো দরপত্রের রেকর্ড নেই।',
   rf_idleNote:'মিল না পাওয়ার অর্থ এটাও হতে পারে যে দরপত্রে ভিন্ন প্যাকেজ নম্বর ছিল, অন্য অফিস থেকে এসেছে, বা ই-জিপিতে ছিল না। এগুলো যাচাইয়ের সূত্র।',
-  rf_loading:'লোড হচ্ছে…',rf_pkgs:'প্যাকেজ'}
+  rf_loading:'লোড হচ্ছে…',rf_pkgs:'প্যাকেজ',
+  rf_rt:'৩ বা ততোধিকবার দরপত্র',rf_rt_why:'এটি এই কাজের {n} নম্বর চেষ্টা: আগের দরপত্র চুক্তি ছাড়াই শেষ হয়েছে (পুনঃদরপত্র, প্রত্যাখ্যাত বা বাতিল) অথবা চুক্তি সমাপ্ত (টার্মিনেট) হয়েছে। একবার পুনঃদরপত্র সাধারণ ঘটনা, প্রায়ই গ্রহণযোগ্য দরপত্র না পাওয়ার কারণে। বারবার ব্যর্থ দরপত্র পছন্দের দরদাতার জন্য অপেক্ষা বা কম উন্মুক্ত পদ্ধতিতে যাওয়ার উপায়ও হতে পারে।',
+  rf_ra:'আবার কার্যাদেশ',rf_ra_why:'বার্ষিক ক্রয় পরিকল্পনার এই প্যাকেজের কার্যাদেশ আগেই দেওয়া হয়েছিল, তারপর কাজটির আবার কার্যাদেশ হয়েছে। প্রথম চুক্তি বাতিল হয়ে থাকতে পারে বা প্যাকেজ ভাগ হতে পারে, তবে একই কাজে দুইবার চুক্তিও হতে পারে। দুটি ই-জিপি পাতাই দেখুন।',
+  rf_earlier:'আগের চেষ্টা',rf_later:'পরে আবার দরপত্র',rf_attempt:'{n} নম্বর চেষ্টা',
+  rf_rtSum:'একাধিকবার দরপত্র হওয়া কাজ',rf_rtSub:'যেসব কাজের আগের দরপত্র চুক্তি ছাড়াই শেষ হয়েছে। ই-জিপির নিজস্ব পুনঃদরপত্র তথ্য থাকলে তা দিয়ে, না থাকলে অফিস, পরিকল্পনার প্যাকেজ ও শিরোনাম মিলিয়ে যুক্ত। একবার পুনঃদরপত্র সাধারণ; শুধু তৃতীয় বা পরের চেষ্টাকে সতর্ক সংকেত ধরা হয়েছে।',
+  rf_rtStat:'{n} টি কাজে ({p}%) একাধিক দরপত্র লেগেছে; {k} টিতে তিন বা ততোধিক।',rf_rtRate:'সংস্থা অনুযায়ী আবার দরপত্র লাগার হার',
+  rf_rtMost:'সবচেয়ে বেশি চেষ্টা',rf_raList:'আবার কার্যাদেশ হওয়া প্যাকেজ',
+  rf_rtNote:'ই-জিপির তথ্য না থাকলে সংযোগ শিরোনাম থেকে করা, তাই মাঝে শিরোনাম বদলালে বাদ পড়তে পারে, আর প্রায় একই রকম দুটি কাজ ভুলে যুক্ত হতে পারে।'}
 };
 Object.assign(I18N.en,RSTR.en);Object.assign(I18N.bn,RSTR.bn);
 
 /* the flag filter: '' (off), 'any', or one code */
 state.flag='';
 const hasFlag=w=>!state.flag||(w.fl&&(state.flag==='any'||w.fl.includes(state.flag)));
-const rfWhy=(w,c)=>c==='dm'?tf('rf_dm_why',{p:num(100*(w.dms||0))}):t('rf_'+c+'_why');
+const rfWhy=(w,c)=>c==='dm'?tf('rf_dm_why',{p:num(100*(w.dms||0))}):c==='rt'?tf('rf_rt_why',{n:num(w.rtn||2)}):t('rf_'+c+'_why');
+/* links between attempts at the same work ("rp" earlier, "rn" later); buttons with data-id open the work */
+function attemptLinks(ids,label){
+  const it=(ids||[]).map(i=>BYID.get(i)).filter(Boolean);
+  if(!it.length)return '';
+  return `<p><strong>${label}:</strong></p>`+it.map(o=>`<button class="rfl" data-id="${esc(o.id)}">${dateFmt(o.pub)||'—'} · ${esc(o.raw||'')}${o.c?' · '+esc(o.c):''}${o.v?' · '+money(o.v):''}</button>`).join('');
+}
 function flagBox(w){
-  if(!w.fl||!w.fl.length)return '';
-  return `<div class="rf"><b>⚑ ${t('rf_box')}</b>${w.fl.map(c=>`<p><strong>${t('rf_'+c)}.</strong> ${esc(rfWhy(w,c))}</p>`).join('')}<small>${t('rf_boxNote')} <a href="${REPORT_URL}" target="_blank" rel="noopener">${t('report')}</a></small></div>`;
+  const links=attemptLinks(w.rp,t('rf_earlier'))+attemptLinks(w.rn,t('rf_later'));
+  if(!w.fl||!w.fl.length)return links?`<div class="rf rfi">${links}</div>`:'';
+  return `<div class="rf"><b>⚑ ${t('rf_box')}</b>${w.fl.map(c=>`<p><strong>${t('rf_'+c)}.</strong> ${esc(rfWhy(w,c))}</p>`).join('')}${links}<small>${t('rf_boxNote')} <a href="${REPORT_URL}" target="_blank" rel="noopener">${t('report')}</a></small></div>`;
 }
 function flagChip(){
   const on=!!state.flag,lab=state.flag&&state.flag!=='any'?t('rf')+': '+t('rf_'+state.flag)+' ✕':t('rf');
@@ -86,6 +107,19 @@ function redFlagCards(L){
      ${idle.slice(0,6).map(p=>`<div class="flag"><b>${esc(p.t)}</b><span>${esc(p.fy)} · ${esc(p.o)} · ${money(p.es)} · ${esc(p.m)} · ${esc(p.pk)}</span></div>`).join('')}
      ${idle.length>6?`<div class="sub" style="margin-top:6px">${tf('i_more',{n:num(idle.length-6)})}</div>`:''}`;
   const meta=w=>`${esc(w.u||t('district'))}${w.c?' · '+esc(w.c):''}${w.v?' · '+money(w.v):''}`;
+  // works tendered more than once: attempts are linked in build_flags.py; the rate counts every work that reached a tender
+  const rt=base.filter(w=>(w.rtn||0)>=2),rt3=rt.filter(w=>w.rtn>=3),rtf=base.filter(w=>w.fl&&w.fl.includes('rt')),ra=base.filter(w=>w.fl&&w.fl.includes('ra'));
+  const rate=groupBy(base,w=>w.a).filter(g=>g.n>=30).map(g=>{const r=g.items.filter(w=>(w.rtn||0)>=2).length;return {...g,r,p:r/g.n}}).sort((a,b)=>b.p-a.p);
+  const pmaxR=Math.max(.01,...rate.map(g=>g.p));
+  const rateRows=rate.map(g=>{const lab=t('a_'+g.key).split(' (')[0];return `<div class="brow"><span class="nm" title="${esc(lab)}">${esc(lab)}<small>${num(g.n)} ${t('works')}</small></span><span class="track" data-tip="${esc(lab)}: ${num(g.r)} / ${num(g.n)}"><i style="width:${Math.max(.5,100*g.p/pmaxR)}%;background:#c0392b;border-radius:0 4px 4px 0"></i></span><span class="vl">${num(100*g.p,1)}%<small>${num(g.r)}</small></span></div>`}).join('');
+  const most=[...rt3].sort((a,b)=>b.rtn-a.rtn||(b.v||0)-(a.v||0));
+  const rtCard=`<div class="card"><h3>${t('rf_rtSum')}</h3><p class="sub">${t('rf_rtSub')}</p>
+    <p class="stat">${rt.length?tf('rf_rtStat',{n:`<b>${num(rt.length)}</b>`,p:num(100*rt.length/(base.length||1),1),k:num(rt3.length)}):t('i_none')}</p>
+    ${rt.length?`<button class="brow" data-act="rflag" data-key="rt" aria-pressed="${state.flag==='rt'}"><span class="nm">${t('rf_rt')}</span><span class="track"><i style="width:${Math.max(.5,100*rtf.length/rt.length)}%;background:#c0392b;border-radius:0 4px 4px 0"></i></span><span class="vl">${num(rtf.length)}<small>${money(rtf.reduce((a,w)=>a+(w.v||0),0))||'—'}</small></span></button>
+    <h3 style="font-size:14px;margin-top:12px">${t('rf_rtRate')}</h3>${rateRows}
+    <h3 style="font-size:14px;margin-top:12px">${t('rf_rtMost')}</h3>${flagRows(most,w=>`<em>${tf('rf_attempt',{n:num(w.rtn||2)})}</em> · ${meta(w)}`,5)}`:''}
+    ${ra.length?`<h3 style="font-size:14px;margin-top:12px">${t('rf_raList')} (${num(ra.length)})</h3>${flagRows(ra,w=>`<em>${t('rf_ra')}</em> · ${meta(w)}`,5)}`:''}
+    <div class="caveat">${t('rf_rtNote')}</div></div>`;
   return `<div class="card wide rfcard"><h3>⚑ ${t('rf_sum')}</h3><p class="sub">${t('rf_sumSub')}</p>
     <p class="stat">${tf('rf_sumStat',{n:`<b>${num(fl.length)}</b>`,m:num(base.length),p:num(100*fl.length/(base.length||1)),v:money(flv)||'—',k:num(two.length)})}</p>${rowHtml}
     <h3 style="font-size:14px;margin-top:14px">${t('rf_two')} (${num(two.length)})</h3>
@@ -93,5 +127,5 @@ function redFlagCards(L){
    <div class="card"><h3>${t('rf_price')}</h3><p class="sub">${t('rf_priceSub')}</p>
     <p class="stat">${pr.length?tf('rf_priceStat',{p:`<b>${num(100*fixed/pr.length)}</b>`}):t('i_none')}</p>${pr.length?priceRows:''}
     <div class="caveat">${tf('rf_priceNote',{n:num(full1)})}</div></div>
-   <div class="card"><h3>${t('rf_idle')}</h3><p class="sub">${t('rf_idleSub')}</p>${idleHtml}<div class="caveat">${t('rf_idleNote')}</div></div>`;
+   <div class="card"><h3>${t('rf_idle')}</h3><p class="sub">${t('rf_idleSub')}</p>${idleHtml}<div class="caveat">${t('rf_idleNote')}</div></div>${rtCard}`;
 }

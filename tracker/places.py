@@ -70,6 +70,13 @@ class Gazetteer:
         if sadar_fallback and district in self.sadar and re.search(r"\bsadar\b|\bkotwali\b", t): return self.sadar[district]
         return None
 
+    def upazilas_in(self, text, district):
+        """Every upazila of `district` the text names (by name, alias or spelling skeleton; "Sadar" counts as the sadar upazila)."""
+        k, s = self.ukey.get(district, {}), self.uskel.get(district, {})
+        out = {n for _, key in self.tokens(text) for n in [k.get(key) or (s.get(skel(key)) if len(key) >= 6 else None)] if n}
+        if district in self.sadar and re.search(r"\bsadar\b|\bkotwali\b", (text or "").lower()): out.add(self.sadar[district])
+        return out
+
     def find_districts(self, text):
         """Districts named in the text (by district name or alias)."""
         return {self.dkey[key] for _, key in self.tokens(text) if key in self.dkey}

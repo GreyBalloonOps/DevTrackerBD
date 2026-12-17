@@ -10,8 +10,13 @@ Flags are leads to check, not findings. Each one has an innocent explanation as 
   lo  contract price less than half the planned estimate
   sd  the same contractor got 5 or more awards from the same office on the same day
   dm  the contractor holds 25% or more of an office's contract value (offices with 20+ priced contracts)
+  rt  re-tendered: the latest attempt at a work on its 3rd attempt or later (see tracker/retender.py)
+  ra  awarded again: a works contract for an annual-plan package that was already awarded
+
+Re-tender links come from e-GP's own "Re-Tendered ID" where it exists and from title matching otherwise (tracker/retender.py).
+Each linked work gets "rp" (earlier attempt ids), "rn" (later attempt ids) and "rtn" (attempt number, 2 or more).
 """
-import json, re, datetime, os
+import json, re, datetime, os, sys
 from collections import Counter, defaultdict
 
 WORKS = "site/data/works.json"
@@ -50,6 +55,35 @@ for w in W:
     s = dominant.get((w.get("o"), ckey(w.get("c"))))
     if s: flags[w["id"]].append("dm"); w["dms"] = s
 
+# ---- re-tenders: link attempts at the same work (tracker/retender.py) ----
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from tracker.retender import link, egp_check, FLAG_FROM
+from tracker.places import Gazetteer
+G = Gazetteer()
+load = lambda p: json.load(open(p)) if os.path.exists(p) else []
+nature = {t["tender_id"]: t["nature"] for f in ("data/barishal_tenders_raw.json", "data/barishal_lgd_tenders.json") for t in load(f)}
+for f in ("data/barishal_award_details.json", "data/barishal_lgd_award_details.json"):
+    for a in load(f): nature.setdefault(a["tender_id"], a.get("nature"))
+egp_prev = {t["tender_id"]: t["retendered_id"] for f in ("data/barishal_tender_details.json", "data/barishal_lgd_tender_details.json")
+            for t in load(f) if (t.get("retendered_id") or "").strip().isdigit() and t["retendered_id"].strip() != "0"}
+pk = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())
+plan_of = {}
+if os.path.exists("data/barishal_app_links.json") and os.path.exists("data/barishal_app_packages.json"):
+    _l, _p = json.load(open("data/barishal_app_links.json")), json.load(open("data/barishal_app_packages.json"))
+    plan_of = {i: (_p[l["plan_idx"]]["office_id"], pk(_p[l["plan_idx"]]["package_no"])) for i, l in _l.items()}
+items = [{"id": w["id"], "office": w.get("o"), "title": w["t"], "pub": w.get("pub"), "status": w.get("raw"), "nature": nature.get(w["id"]),
+          "plan": plan_of.get(w["id"]), "upazilas": G.upazilas_in(w["t"], "Barishal"), "egp_prev": egp_prev.get(w["id"])} for w in W]
+R = link(items)
+for w in W:
+    for k in ("rp", "rn", "rtn"): w.pop(k, None)
+    r = R[w["id"]]
+    if r["prev"]: w["rp"] = r["prev"]
+    if r["next"]: w["rn"] = r["next"]
+    if r["attempt"] >= 2: w["rtn"] = r["attempt"]
+    if r["rt"]: flags[w["id"]].append("rt")
+    if r["ra"]: flags[w["id"]].append("ra")
+check = egp_check(items, R)
+
 for w in W:
     w.pop("fl", None)
     if w["id"] in flags: w["fl"] = flags[w["id"]]
@@ -86,4 +120,7 @@ json.dump({"generated": datetime.date.today().isoformat(), "thresholds": T, "idl
           open("site/data/flags.json", "w"), ensure_ascii=False, separators=(",", ":"))
 c = Counter(f for fl in flags.values() for f in fl)
 print(f"flagged works {len(flags)} of {len(W)}:", dict(c), "| works with 2+ flags", sum(len(f) >= 2 for f in flags.values()))
+print(f"re-tenders: {sum(r['attempt'] >= 2 for r in R.values())} works on attempt 2+, {sum(r['rt'] for r in R.values())} flagged (latest round, attempt {FLAG_FROM}+), "
+      f"max attempt {max(r['attempt'] for r in R.values())}, awarded again {sum(r['ra'] for r in R.values())}"
+      + (f" | title matching alone finds {check[0]} of e-GP's {check[1]} own links" if check else ""))
 print(f"idle plan packages {len(idle)}, est {round(sum(p['es'] or 0 for p in idle) / 1e7)} crore")

@@ -13,3 +13,4 @@ __pycache__/
 probe_output/
 data/tracker.sqlite*
 data/backups/
+preview/

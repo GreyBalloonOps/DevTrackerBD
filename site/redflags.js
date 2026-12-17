@@ -78,7 +78,7 @@ function flagChip(){
 /* plan packages never tendered, loaded when first needed */
 let IDLE=null,idleLoading=false;
 function loadIdle(){if(IDLE||idleLoading)return;idleLoading=true;
-  fetch('data/flags.json').then(r=>r.json()).then(d=>{IDLE=d.idle_plans||[];if($('insights').classList.contains('open')){const y=$('ibody').scrollTop;renderInsights();$('ibody').scrollTop=y}}).catch(()=>{IDLE=[]})}
+  fetch(DDIR+'flags.json').then(r=>r.json()).then(d=>{IDLE=d.idle_plans||[];if($('insights').classList.contains('open')){const y=$('ibody').scrollTop;renderInsights();$('ibody').scrollTop=y}}).catch(()=>{IDLE=[]})}
 
 function redFlagCards(L){
   // the summary counts ignore the flag filter itself, so the rows still show every flag type

@@ -225,7 +225,10 @@ button.flag:hover{background:#f3f7f7}
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+<script src="data/districts.js"></script>
 <script>
+/* districts: when data/districts.js lists several, each has its own data folder and ?d=<slug> picks one */
+const DISTRICTS=window.TRACKER_DISTRICTS||null,DSLUG=DISTRICTS?(d=>DISTRICTS.some(x=>x.slug===d)?d:DISTRICTS[0].slug)(new URLSearchParams(location.search).get('d')):null,DDIR=DSLUG?`data/${DSLUG}/`:'data/';
 const COLORS={completed:'#2e8b57',ongoing:'#d9861a',awarded:'#2f6fd0',tendering:'#8757d1',closed:'#8b939b'};
 const STATUSES=['ongoing','completed','awarded','tendering','closed'];
 const KINDS=['road','bridge','school','building','water','market','health','river','other'];  // order matches the validated chart palette
@@ -274,11 +277,11 @@ function applyI18n(){
 function filterCount(){return state.agency.size+state.kind.size+(state.upazila?1:0)+(state.project!==''?1:0)+((state.y0>DATA.ymin||state.y1<DATA.ymax)?1:0)}
 function renderChips(){
   const n=filterCount();
-  $('chips').innerHTML=`<button class="chip filter ${n?'on':''}" id="fopen">☰ ${t('filters')}${n?' · '+num(n):''}</button>`+
+  $('chips').innerHTML=(DISTRICTS&&DISTRICTS.length>1?`<select class="chip" id="dpick" aria-label="District">${DISTRICTS.map(x=>`<option value="${esc(x.slug)}" ${x.slug===DSLUG?'selected':''}>${esc(x.name)} · ${num(x.works)}</option>`).join('')}</select>`:'')+`<button class="chip filter ${n?'on':''}" id="fopen">☰ ${t('filters')}${n?' · '+num(n):''}</button>`+
     `<button class="chip tool" id="iopen">◔ ${t('insights')}</button><button class="chip tool" id="totals" aria-pressed="${state.totals}">৳ ${t('totals')}</button>`+
     (DATA.prices?`<button class="chip tool" id="real" aria-pressed="${state.real}" title="${esc(t('realTip'))}">⇅ ${t('realChip')}</button>`:'')+
     (typeof flagChip==='function'?flagChip():'')+
-    (typeof facOn!=='undefined'?`<button class="chip tool" id="lopen" aria-pressed="${facOn.size>0}">◈ ${t('layers')}${facOn.size?' · '+num(facOn.size):''}</button>`:'')+
+    (typeof facOn!=='undefined'&&FAC&&FAC.length?`<button class="chip tool" id="lopen" aria-pressed="${facOn.size>0}">◈ ${t('layers')}${facOn.size?' · '+num(facOn.size):''}</button>`:'')+
     (state.contractor?`<button class="chip cfilter" id="cclear">${esc(state.contractor.name)} ✕</button>`:'')+
     STATUSES.map(s=>`<button class="chip" data-s="${s}" aria-pressed="${state.status.has(s)}"><span class="dot" style="background:${COLORS[s]}"></span>${t(s)}</button>`).join('');
 }
@@ -380,7 +383,7 @@ function updateMap(){
   if(linesLoaded)map.setFilter('lines',['in',['get','id'],['literal',ids]]);
 }
 function initMap(){
-  map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[90.36,22.75],zoom:8.6,attributionControl:{compact:true}});
+  map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:DSLUG&&DATA.bbox?[(DATA.bbox[0]+DATA.bbox[2])/2,(DATA.bbox[1]+DATA.bbox[3])/2]:[90.36,22.75],zoom:8.6,attributionControl:{compact:true}});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
   map.addControl(new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true}}),'top-right');
   map.on('load',()=>{
@@ -408,7 +411,7 @@ function initMap(){
     map.on('mouseenter','totals',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','totals',()=>map.getCanvas().style.cursor='');
     mapReady=true;updateMap();
     map.fitBounds([[DATA.bbox[0],DATA.bbox[1]],[DATA.bbox[2],DATA.bbox[3]]],{padding:pad(),duration:0});
-    fetch('data/lines.geojson').then(r=>r.json()).then(g=>{map.getSource('lines').setData(g);linesLoaded=true;updateMap()});
+    fetch(DDIR+'lines.geojson').then(r=>r.json()).then(g=>{map.getSource('lines').setData(g);linesLoaded=true;updateMap()});
 
     map.on('click','pt',e=>select(e.features[0].properties.id,false));
     map.on('click','clusters',async e=>{
@@ -449,6 +452,7 @@ function setSheet(p){sheetPos=p;if(mobile())$('sheet').style.transform=`translat
 })();
 
 /* ---------- events ---------- */
+$('chips').addEventListener('change',e=>{if(e.target.id==='dpick')location.search='?d='+encodeURIComponent(e.target.value)});
 $('chips').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='fopen'){renderFilterForm();$('filters').classList.add('open');$('veil').classList.add('open');return}
@@ -483,8 +487,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeFilters()}});
 const ckey=c=>c?c.toUpperCase().replace(/\bM\/?S\b\.?|MESSRS\.?/g,'').replace(/[^A-Z0-9]+/g,' ').trim():null;
 /* ---------- boot ---------- */
 applyI18n();setSheet('peek');
-fetch('data/works.json').then(r=>r.json()).then(d=>{
-  DATA=d;WORKS=d.works;
+fetch(DDIR+'works.json').then(r=>r.json()).then(d=>{
+  DATA=d;WORKS=d.works;if(DSLUG){I18N.en.district=d.district+' district';I18N.bn.district=d.district+' জেলা'}
   let x0=180,x1=-180,z0=90,z1=-90,ymin=9999,ymax=0;
   for(const w of WORKS){BYID.set(w.id,w);w.vn=w.v;w.en0=w.es;{const dt=w.aw||w.pub;if(d.prices&&dt){w.fy=+dt.slice(0,4)+(+dt.slice(5,7)>=7?1:0);w.pm=w.fy>d.prices.base?1:d.prices.f[w.fy]}}w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase();
     x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);z0=Math.min(z0,w.z);z1=Math.max(z1,w.z);if(w.y){ymin=Math.min(ymin,w.y);ymax=Math.max(ymax,w.y)}}

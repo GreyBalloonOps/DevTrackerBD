@@ -163,3 +163,9 @@ Verified end to end with tender 1387005 (Road ID 419814061, Muradnagar, Cumilla)
 - Medians in FY 2025-26 prices: LGED road improvement 1.18 crore per km (middle half 0.91 to 1.44, 911 works), rehabilitation 70 lakh, maintenance 41 lakh; RHD road construction 6.4 crore per km (17 works); LGED new bridges 14.5 lakh per metre (141 works), bridge repair 3.1 lakh per metre.
 - Site fields: `q` amount, `qu` unit (km or m), `wt` work type. Database: `quantity`, `quantity_unit`, `work_type`, `unit_cost_current_bdt`.
 - Limits: titles are free text; width, surface (BC, RCC, HBB), structures included and site conditions are not controlled for. A high unit cost is a reason to read the tender, not a finding.
+
+## Site data from the national database (17 Dec 2026)
+- `python3 -m tracker.export_site --division Barishal --out preview/site` copies the page from `site/` and writes one data folder per district (`data/<district>/works.json`, lines, flags, population, areas, facilities) plus `data/districts.js`, the list for the page's district picker.
+- The page reads `data/districts.js`. In the repository it is a stub (`null`), so the live site keeps reading the single Barishal files in `site/data/`. With a list, the page shows a picker and loads `data/<slug>/`; `?d=<slug>` selects a district and switching reloads the page.
+- Upazila names in exported data are the gazetteer's (Gaurnadi, Barishal Sadar (Kotwali)), not LGED's upper-case ones. Works not placed in one district are left out. Facility points exist only for Barishal. Upazila shapes need the HDX boundary file.
+- `preview/` is not in git.

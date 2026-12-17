@@ -1,0 +1,11673 @@
+{
+"source": "BBS boundaries and 2022 population via OCHA HDX (CC BY-IGO)",
+"districts": [
+{
+"pcode": "BGD.001.001",
+"bbs": "BD1004",
+"name": "Barguna",
+"division": "Barishal",
+"centroid": [
+90.11947,
+22.14153
+],
+"bbox": [
+89.8901,
+21.8477,
+90.3739,
+22.483
+],
+"area_sqkm": 1424.2,
+"pop": 898288
+},
+{
+"pcode": "BGD.001.002",
+"bbs": "BD1006",
+"name": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.36879,
+22.81939
+],
+"bbox": [
+90.0172,
+22.4536,
+90.7015,
+23.0814
+],
+"area_sqkm": 2553.4,
+"pop": 2192962
+},
+{
+"pcode": "BGD.001.003",
+"bbs": "BD1009",
+"name": "Bhola",
+"division": "Barishal",
+"centroid": [
+90.71921,
+22.45125
+],
+"bbox": [
+90.5227,
+21.8586,
+90.9995,
+22.8685
+],
+"area_sqkm": 2189.2,
+"pop": 1772115
+},
+{
+"pcode": "BGD.001.004",
+"bbs": "BD1042",
+"name": "Jhalokati",
+"division": "Barishal",
+"centroid": [
+90.1819,
+22.57234
+],
+"bbox": [
+90.0177,
+22.3352,
+90.3844,
+22.7864
+],
+"area_sqkm": 735.7,
+"pop": 639323
+},
+{
+"pcode": "BGD.001.005",
+"bbs": "BD1078",
+"name": "Patuakhali",
+"division": "Barishal",
+"centroid": [
+90.38498,
+22.25622
+],
+"bbox": [
+90.0836,
+21.7692,
+90.6645,
+22.5935
+],
+"area_sqkm": 2503.2,
+"pop": 1548309
+},
+{
+"pcode": "BGD.001.006",
+"bbs": "BD1079",
+"name": "Pirojpur",
+"division": "Barishal",
+"centroid": [
+89.99285,
+22.53454
+],
+"bbox": [
+89.8574,
+22.1567,
+90.1891,
+22.869
+],
+"area_sqkm": 1263.6,
+"pop": 1059726
+},
+{
+"pcode": "BGD.002.001",
+"bbs": "BD2003",
+"name": "Bandarban",
+"division": "Chattogram",
+"centroid": [
+92.36538,
+21.80238
+],
+"bbox": [
+92.0621,
+21.1805,
+92.6807,
+22.3512
+],
+"area_sqkm": 4616.3,
+"pop": 497397
+},
+{
+"pcode": "BGD.002.002",
+"bbs": "BD2012",
+"name": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+91.08274,
+23.95398
+],
+"bbox": [
+90.7212,
+23.6563,
+91.329,
+24.269
+],
+"area_sqkm": 1923.2,
+"pop": 3261331
+},
+{
+"pcode": "BGD.002.003",
+"bbs": "BD2013",
+"name": "Chandpur",
+"division": "Chattogram",
+"centroid": [
+90.74889,
+23.26111
+],
+"bbox": [
+90.5272,
+22.983,
+91.0282,
+23.5044
+],
+"area_sqkm": 1719.8,
+"pop": 2468479
+},
+{
+"pcode": "BGD.002.004",
+"bbs": "BD2015",
+"name": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.87103,
+22.43312
+],
+"bbox": [
+91.3126,
+21.8579,
+92.2181,
+22.9919
+],
+"area_sqkm": 4392.2,
+"pop": 8606592
+},
+{
+"pcode": "BGD.002.005",
+"bbs": "BD2019",
+"name": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.03183,
+23.43848
+],
+"bbox": [
+90.6252,
+23.0498,
+91.3689,
+23.7963
+],
+"area_sqkm": 3088.1,
+"pop": 6262743
+},
+{
+"pcode": "BGD.002.006",
+"bbs": "BD2022",
+"name": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+92.0946,
+21.45819
+],
+"bbox": [
+91.8319,
+20.5852,
+92.3599,
+21.9235
+],
+"area_sqkm": 2025.2,
+"pop": 2890272
+},
+{
+"pcode": "BGD.002.007",
+"bbs": "BD2030",
+"name": "Feni",
+"division": "Chattogram",
+"centroid": [
+91.41082,
+23.00398
+],
+"bbox": [
+91.2483,
+22.7549,
+91.5789,
+23.2675
+],
+"area_sqkm": 899.8,
+"pop": 1614966
+},
+{
+"pcode": "BGD.002.008",
+"bbs": "BD2046",
+"name": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+91.95737,
+23.17043
+],
+"bbox": [
+91.7085,
+22.6875,
+92.1996,
+23.7331
+],
+"area_sqkm": 2963.0,
+"pop": 697657
+},
+{
+"pcode": "BGD.002.009",
+"bbs": "BD2051",
+"name": "Lakshmipur",
+"division": "Chattogram",
+"centroid": [
+90.85369,
+22.85093
+],
+"bbox": [
+90.6518,
+22.4934,
+91.0235,
+23.1683
+],
+"area_sqkm": 1503.1,
+"pop": 1946592
+},
+{
+"pcode": "BGD.002.010",
+"bbs": "BD2075",
+"name": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+91.1185,
+22.82231
+],
+"bbox": [
+90.888,
+22.023,
+91.3887,
+23.1335
+],
+"area_sqkm": 2438.4,
+"pop": 3665008
+},
+{
+"pcode": "BGD.002.011",
+"bbs": "BD2084",
+"name": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.27878,
+22.82382
+],
+"bbox": [
+91.9267,
+21.8482,
+92.6337,
+23.7372
+],
+"area_sqkm": 5566.2,
+"pop": 682248
+},
+{
+"pcode": "BGD.003.001",
+"bbs": "BD3026",
+"name": "Dhaka",
+"division": "Dhaka",
+"centroid": [
+90.25059,
+23.78845
+],
+"bbox": [
+90.0046,
+23.5267,
+90.512,
+24.0457
+],
+"area_sqkm": 1469.8,
+"pop": 18113283
+},
+{
+"pcode": "BGD.003.002",
+"bbs": "BD3029",
+"name": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+89.8359,
+23.4776
+],
+"bbox": [
+89.4885,
+23.2111,
+90.1809,
+23.7212
+],
+"area_sqkm": 2037.6,
+"pop": 2018158
+},
+{
+"pcode": "BGD.003.003",
+"bbs": "BD3033",
+"name": "Gazipur",
+"division": "Dhaka",
+"centroid": [
+90.44618,
+24.09866
+],
+"bbox": [
+90.148,
+23.8471,
+90.705,
+24.341
+],
+"area_sqkm": 1814.8,
+"pop": 6154811
+},
+{
+"pcode": "BGD.003.004",
+"bbs": "BD3035",
+"name": "Gopalganj",
+"division": "Dhaka",
+"centroid": [
+89.89924,
+23.1048
+],
+"bbox": [
+89.6701,
+22.846,
+90.1439,
+23.361
+],
+"area_sqkm": 1485.9,
+"pop": 1123453
+},
+{
+"pcode": "BGD.003.005",
+"bbs": "BD3048",
+"name": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.94331,
+24.37802
+],
+"bbox": [
+90.5756,
+24.0353,
+91.2567,
+24.6465
+],
+"area_sqkm": 2563.1,
+"pop": 3150871
+},
+{
+"pcode": "BGD.003.006",
+"bbs": "BD3054",
+"name": "Madaripur",
+"division": "Dhaka",
+"centroid": [
+90.16623,
+23.22207
+],
+"bbox": [
+89.9352,
+22.9627,
+90.3552,
+23.4993
+],
+"area_sqkm": 1153.9,
+"pop": 1127908
+},
+{
+"pcode": "BGD.003.007",
+"bbs": "BD3056",
+"name": "Manikganj",
+"division": "Dhaka",
+"centroid": [
+89.95119,
+23.8408
+],
+"bbox": [
+89.6871,
+23.6262,
+90.257,
+24.0357
+],
+"area_sqkm": 1393.5,
+"pop": 1463813
+},
+{
+"pcode": "BGD.003.008",
+"bbs": "BD3059",
+"name": "Munshiganj",
+"division": "Dhaka",
+"centroid": [
+90.41611,
+23.52584
+],
+"bbox": [
+90.1589,
+23.3797,
+90.7076,
+23.6736
+],
+"area_sqkm": 933.6,
+"pop": 1560983
+},
+{
+"pcode": "BGD.003.009",
+"bbs": "BD3067",
+"name": "Narayanganj",
+"division": "Dhaka",
+"centroid": [
+90.57815,
+23.72381
+],
+"bbox": [
+90.4292,
+23.5361,
+90.7416,
+23.8956
+],
+"area_sqkm": 706.4,
+"pop": 3968554
+},
+{
+"pcode": "BGD.003.010",
+"bbs": "BD3068",
+"name": "Narsingdi",
+"division": "Dhaka",
+"centroid": [
+90.77405,
+24.00321
+],
+"bbox": [
+90.5611,
+23.7618,
+90.9867,
+24.2528
+],
+"area_sqkm": 1163.3,
+"pop": 2525087
+},
+{
+"pcode": "BGD.003.011",
+"bbs": "BD3082",
+"name": "Rajbari",
+"division": "Dhaka",
+"centroid": [
+89.56052,
+23.72854
+],
+"bbox": [
+89.2965,
+23.5617,
+89.8497,
+23.9089
+],
+"area_sqkm": 1129.7,
+"pop": 1113458
+},
+{
+"pcode": "BGD.003.012",
+"bbs": "BD3086",
+"name": "Shariatpur",
+"division": "Dhaka",
+"centroid": [
+90.41464,
+23.24458
+],
+"bbox": [
+90.2299,
+23.0067,
+90.5956,
+23.4461
+],
+"area_sqkm": 1202.5,
+"pop": 1188172
+},
+{
+"pcode": "BGD.003.013",
+"bbs": "BD3093",
+"name": "Tangail",
+"division": "Dhaka",
+"centroid": [
+90.00041,
+24.35845
+],
+"bbox": [
+89.7367,
+23.9659,
+90.305,
+24.787
+],
+"area_sqkm": 3372.7,
+"pop": 3804363
+},
+{
+"pcode": "BGD.004.001",
+"bbs": "BD4001",
+"name": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.76527,
+22.56875
+],
+"bbox": [
+89.531,
+21.7533,
+89.9672,
+22.9845
+],
+"area_sqkm": 3552.7,
+"pop": 1338096
+},
+{
+"pcode": "BGD.004.002",
+"bbs": "BD4018",
+"name": "Chuadanga",
+"division": "Khulna",
+"centroid": [
+88.84866,
+23.60914
+],
+"bbox": [
+88.6353,
+23.3692,
+89.0164,
+23.8378
+],
+"area_sqkm": 1165.5,
+"pop": 1216379
+},
+{
+"pcode": "BGD.004.003",
+"bbs": "BD4041",
+"name": "Jashore",
+"division": "Khulna",
+"centroid": [
+89.17482,
+23.08946
+],
+"bbox": [
+88.8449,
+22.7954,
+89.5621,
+23.3749
+],
+"area_sqkm": 2576.3,
+"pop": 2972217
+},
+{
+"pcode": "BGD.004.004",
+"bbs": "BD4044",
+"name": "Jhenaidah",
+"division": "Khulna",
+"centroid": [
+89.08714,
+23.48853
+],
+"bbox": [
+88.6962,
+23.2188,
+89.3766,
+23.7719
+],
+"area_sqkm": 1964.9,
+"pop": 1910352
+},
+{
+"pcode": "BGD.004.005",
+"bbs": "BD4047",
+"name": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.45132,
+22.69402
+],
+"bbox": [
+89.2355,
+21.6961,
+89.7551,
+23.0117
+],
+"area_sqkm": 3633.6,
+"pop": 2181770
+},
+{
+"pcode": "BGD.004.006",
+"bbs": "BD4050",
+"name": "Kushtia",
+"division": "Khulna",
+"centroid": [
+89.01869,
+23.92609
+],
+"bbox": [
+88.6937,
+23.6934,
+89.3638,
+24.2195
+],
+"area_sqkm": 1637.9,
+"pop": 2099291
+},
+{
+"pcode": "BGD.004.007",
+"bbs": "BD4055",
+"name": "Magura",
+"division": "Khulna",
+"centroid": [
+89.43285,
+23.44366
+],
+"bbox": [
+89.2441,
+23.2568,
+89.6205,
+23.6842
+],
+"area_sqkm": 1042.3,
+"pop": 983429
+},
+{
+"pcode": "BGD.004.008",
+"bbs": "BD4057",
+"name": "Meherpur",
+"division": "Khulna",
+"centroid": [
+88.7066,
+23.79364
+],
+"bbox": [
+88.5561,
+23.6002,
+88.8839,
+23.9753
+],
+"area_sqkm": 719.7,
+"pop": 696968
+},
+{
+"pcode": "BGD.004.009",
+"bbs": "BD4065",
+"name": "Narail",
+"division": "Khulna",
+"centroid": [
+89.57821,
+23.1312
+],
+"bbox": [
+89.3757,
+22.9552,
+89.8034,
+23.3214
+],
+"area_sqkm": 983.9,
+"pop": 710145
+},
+{
+"pcode": "BGD.004.010",
+"bbs": "BD4087",
+"name": "Satkhira",
+"division": "Khulna",
+"centroid": [
+89.1067,
+22.58412
+],
+"bbox": [
+88.8954,
+21.6527,
+89.3602,
+22.9462
+],
+"area_sqkm": 3330.0,
+"pop": 2023845
+},
+{
+"pcode": "BGD.005.001",
+"bbs": "BD4539",
+"name": "Jamalpur",
+"division": "Mymensingh",
+"centroid": [
+89.84721,
+24.97728
+],
+"bbox": [
+89.6391,
+24.5705,
+90.2021,
+25.4353
+],
+"area_sqkm": 2052.1,
+"pop": 2395906
+},
+{
+"pcode": "BGD.005.002",
+"bbs": "BD4561",
+"name": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.42961,
+24.69941
+],
+"bbox": [
+90.0777,
+24.2477,
+90.8224,
+25.1976
+],
+"area_sqkm": 4333.9,
+"pop": 5628978
+},
+{
+"pcode": "BGD.005.003",
+"bbs": "BD4572",
+"name": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+90.84523,
+24.87069
+],
+"bbox": [
+90.493,
+24.5746,
+91.2434,
+25.1975
+],
+"area_sqkm": 2799.4,
+"pop": 2405452
+},
+{
+"pcode": "BGD.005.004",
+"bbs": "BD4589",
+"name": "Sherpur",
+"division": "Mymensingh",
+"centroid": [
+90.07543,
+25.0827
+],
+"bbox": [
+89.8834,
+24.8831,
+90.3124,
+25.3037
+],
+"area_sqkm": 1326.1,
+"pop": 1379426
+},
+{
+"pcode": "BGD.006.001",
+"bbs": "BD5010",
+"name": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.3804,
+24.82433
+],
+"bbox": [
+88.9631,
+24.5351,
+89.7529,
+25.1227
+],
+"area_sqkm": 2930.1,
+"pop": 3702387
+},
+{
+"pcode": "BGD.006.002",
+"bbs": "BD5038",
+"name": "Joypurhat",
+"division": "Rajshahi",
+"centroid": [
+89.08377,
+25.09307
+],
+"bbox": [
+88.92,
+24.8498,
+89.283,
+25.2768
+],
+"area_sqkm": 966.4,
+"pop": 947031
+},
+{
+"pcode": "BGD.006.003",
+"bbs": "BD5064",
+"name": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.75166,
+24.90006
+],
+"bbox": [
+88.3823,
+24.534,
+89.1496,
+25.2135
+],
+"area_sqkm": 3436.9,
+"pop": 2711029
+},
+{
+"pcode": "BGD.006.004",
+"bbs": "BD5069",
+"name": "Natore",
+"division": "Rajshahi",
+"centroid": [
+89.08741,
+24.38056
+],
+"bbox": [
+88.8448,
+24.1063,
+89.3378,
+24.6883
+],
+"area_sqkm": 1905.0,
+"pop": 1840322
+},
+{
+"pcode": "BGD.006.005",
+"bbs": "BD5070",
+"name": "Chapainababganj",
+"division": "Rajshahi",
+"centroid": [
+88.26398,
+24.71559
+],
+"bbox": [
+88.0086,
+24.4162,
+88.5123,
+24.9699
+],
+"area_sqkm": 1690.6,
+"pop": 1836973
+},
+{
+"pcode": "BGD.006.006",
+"bbs": "BD5076",
+"name": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.38618,
+24.05305
+],
+"bbox": [
+88.9953,
+23.8063,
+89.7358,
+24.3539
+],
+"area_sqkm": 2391.8,
+"pop": 2832687
+},
+{
+"pcode": "BGD.006.007",
+"bbs": "BD5081",
+"name": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.65062,
+24.46841
+],
+"bbox": [
+88.2918,
+24.1141,
+88.9644,
+24.7203
+],
+"area_sqkm": 2422.2,
+"pop": 2837737
+},
+{
+"pcode": "BGD.006.008",
+"bbs": "BD5088",
+"name": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.60146,
+24.39152
+],
+"bbox": [
+89.248,
+24.0116,
+89.8263,
+24.7825
+],
+"area_sqkm": 2511.9,
+"pop": 3442663
+},
+{
+"pcode": "BGD.007.001",
+"bbs": "BD5527",
+"name": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.78635,
+25.63047
+],
+"bbox": [
+88.3826,
+25.2229,
+89.3032,
+26.0641
+],
+"area_sqkm": 3458.5,
+"pop": 3255541
+},
+{
+"pcode": "BGD.007.002",
+"bbs": "BD5532",
+"name": "Gaibandha",
+"division": "Rangpur",
+"centroid": [
+89.50544,
+25.29828
+],
+"bbox": [
+89.1842,
+25.0361,
+89.7569,
+25.644
+],
+"area_sqkm": 2150.5,
+"pop": 2545669
+},
+{
+"pcode": "BGD.007.003",
+"bbs": "BD5549",
+"name": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.69494,
+25.79053
+],
+"bbox": [
+89.4505,
+25.3745,
+89.8869,
+26.2345
+],
+"area_sqkm": 2267.3,
+"pop": 2309661
+},
+{
+"pcode": "BGD.007.004",
+"bbs": "BD5552",
+"name": "Lalmonirhat",
+"division": "Rangpur",
+"centroid": [
+89.24089,
+26.05949
+],
+"bbox": [
+88.9047,
+25.7891,
+89.5755,
+26.459
+],
+"area_sqkm": 1236.8,
+"pop": 1368552
+},
+{
+"pcode": "BGD.007.005",
+"bbs": "BD5573",
+"name": "Nilphamari",
+"division": "Rangpur",
+"centroid": [
+88.93009,
+26.02555
+],
+"bbox": [
+88.7349,
+25.7354,
+89.1432,
+26.3101
+],
+"area_sqkm": 1596.3,
+"pop": 2076058
+},
+{
+"pcode": "BGD.007.006",
+"bbs": "BD5577",
+"name": "Panchagarh",
+"division": "Rangpur",
+"centroid": [
+88.57535,
+26.28456
+],
+"bbox": [
+88.3195,
+26.0065,
+88.7972,
+26.6342
+],
+"area_sqkm": 1365.0,
+"pop": 1127967
+},
+{
+"pcode": "BGD.007.007",
+"bbs": "BD5585",
+"name": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.23683,
+25.65135
+],
+"bbox": [
+88.9278,
+25.3,
+89.5336,
+25.9693
+],
+"area_sqkm": 2363.1,
+"pop": 3147367
+},
+{
+"pcode": "BGD.007.008",
+"bbs": "BD5594",
+"name": "Thakurgaon",
+"division": "Rangpur",
+"centroid": [
+88.34453,
+25.99012
+],
+"bbox": [
+88.0855,
+25.6678,
+88.6412,
+26.204
+],
+"area_sqkm": 1805.1,
+"pop": 1532697
+},
+{
+"pcode": "BGD.008.001",
+"bbs": "BD6036",
+"name": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.43147,
+24.37006
+],
+"bbox": [
+91.1507,
+23.9754,
+91.6696,
+24.6981
+],
+"area_sqkm": 2604.8,
+"pop": 2404043
+},
+{
+"pcode": "BGD.008.002",
+"bbs": "BD6058",
+"name": "Moulvibazar",
+"division": "Sylhet",
+"centroid": [
+91.91622,
+24.48033
+],
+"bbox": [
+91.6002,
+24.135,
+92.2962,
+24.8365
+],
+"area_sqkm": 2679.5,
+"pop": 2217984
+},
+{
+"pcode": "BGD.008.003",
+"bbs": "BD6090",
+"name": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.34559,
+24.93992
+],
+"bbox": [
+90.929,
+24.5702,
+91.7346,
+25.2064
+],
+"area_sqkm": 3667.9,
+"pop": 2945083
+},
+{
+"pcode": "BGD.008.004",
+"bbs": "BD6091",
+"name": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.988,
+24.91973
+],
+"bbox": [
+91.6338,
+24.5954,
+92.498,
+25.1873
+],
+"area_sqkm": 3423.4,
+"pop": 4609848
+}
+],
+"upazilas": [
+{
+"pcode": "BGD.001.001.001",
+"bbs": "BD10040009",
+"name": "Amtali",
+"district": "Barguna",
+"division": "Barishal",
+"centroid": [
+90.27004,
+22.1465
+],
+"bbox": [
+90.1436,
+22.0164,
+90.3739,
+22.263
+],
+"area_sqkm": 309.9,
+"pop": 269039,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.001.002",
+"bbs": "BD10040019",
+"name": "Bamna",
+"district": "Barguna",
+"division": "Barishal",
+"centroid": [
+90.0573,
+22.27233
+],
+"bbox": [
+89.9906,
+22.1846,
+90.1077,
+22.3532
+],
+"area_sqkm": 99.6,
+"pop": 87312,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.001.003",
+"bbs": "BD10040028",
+"name": "Barguna Sadar",
+"district": "Barguna",
+"division": "Barishal",
+"centroid": [
+90.1019,
+22.12757
+],
+"bbox": [
+89.9791,
+21.972,
+90.2349,
+22.2471
+],
+"area_sqkm": 375.0,
+"pop": 275606,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.001.004",
+"bbs": "BD10040047",
+"name": "Betagi",
+"district": "Barguna",
+"division": "Barishal",
+"centroid": [
+90.14936,
+22.34819
+],
+"bbox": [
+90.0702,
+22.212,
+90.2455,
+22.483
+],
+"area_sqkm": 168.6,
+"pop": 108815,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.001.005",
+"bbs": "BD10040085",
+"name": "Patharghata",
+"district": "Barguna",
+"division": "Barishal",
+"centroid": [
+89.97076,
+22.09355
+],
+"bbox": [
+89.8901,
+21.9467,
+90.0691,
+22.2231
+],
+"area_sqkm": 256.3,
+"pop": 157516,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.001.006",
+"bbs": "BD10040090",
+"name": "Taltali",
+"district": "Barguna",
+"division": "Barishal",
+"centroid": [
+90.11552,
+21.99227
+],
+"bbox": [
+90.0224,
+21.8477,
+90.2096,
+22.1004
+],
+"area_sqkm": 214.8,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.002.001",
+"bbs": "BD10060002",
+"name": "Agailjhara",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.14047,
+22.96764
+],
+"bbox": [
+90.0558,
+22.9024,
+90.2207,
+23.0486
+],
+"area_sqkm": 158.2,
+"pop": 135472,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.002.002",
+"bbs": "BD10060003",
+"name": "Babuganj",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.31273,
+22.82462
+],
+"bbox": [
+90.2432,
+22.7343,
+90.3782,
+22.9323
+],
+"area_sqkm": 161.5,
+"pop": 126696,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.002.003",
+"bbs": "BD10060007",
+"name": "Bakerganj",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.39007,
+22.55478
+],
+"bbox": [
+90.1905,
+22.4536,
+90.5564,
+22.671
+],
+"area_sqkm": 404.0,
+"pop": 260337,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.002.004",
+"bbs": "BD10060010",
+"name": "Banaripara",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.12917,
+22.81119
+],
+"bbox": [
+90.0288,
+22.7456,
+90.222,
+22.8673
+],
+"area_sqkm": 134.1,
+"pop": 135757,
+"pop_name": "Banari Para"
+},
+{
+"pcode": "BGD.001.002.005",
+"bbs": "BD10060032",
+"name": "Gaurnadi",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.24285,
+22.96981
+],
+"bbox": [
+90.1355,
+22.8854,
+90.3592,
+23.0745
+],
+"area_sqkm": 147.9,
+"pop": 188144,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.002.006",
+"bbs": "BD10060036",
+"name": "Hijla",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.55182,
+22.9628
+],
+"bbox": [
+90.4078,
+22.8707,
+90.7015,
+23.0814
+],
+"area_sqkm": 363.3,
+"pop": 113637,
+"pop_name": "Hizla"
+},
+{
+"pcode": "BGD.001.002.007",
+"bbs": "BD10060051",
+"name": "Barishal Sadar (Kotwali)",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.42409,
+22.71488
+],
+"bbox": [
+90.2687,
+22.6165,
+90.531,
+22.817
+],
+"area_sqkm": 242.9,
+"pop": 577395,
+"pop_name": "Barisal Sadar (Kotwali)"
+},
+{
+"pcode": "BGD.001.002.008",
+"bbs": "BD10060062",
+"name": "Mehendiganj",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.51901,
+22.81597
+],
+"bbox": [
+90.3909,
+22.6323,
+90.6815,
+22.9295
+],
+"area_sqkm": 406.7,
+"pop": 282058,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.002.009",
+"bbs": "BD10060069",
+"name": "Muladi",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.376,
+22.95515
+],
+"bbox": [
+90.2882,
+22.7957,
+90.4579,
+23.0589
+],
+"area_sqkm": 229.8,
+"pop": 157209,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.002.010",
+"bbs": "BD10060094",
+"name": "Ujirpur",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.16497,
+22.86575
+],
+"bbox": [
+90.0172,
+22.751,
+90.2948,
+22.9341
+],
+"area_sqkm": 246.6,
+"pop": 216257,
+"pop_name": "Wazirpur"
+},
+{
+"pcode": "BGD.001.002.011",
+"bbs": "BD10065000",
+"name": "Barishal City Corporation",
+"district": "Barishal",
+"division": "Barishal",
+"centroid": [
+90.34234,
+22.70207
+],
+"bbox": [
+90.3013,
+22.6438,
+90.3892,
+22.7556
+],
+"area_sqkm": 58.5,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.003.001",
+"bbs": "BD10090018",
+"name": "Bhola Sadar",
+"district": "Bhola",
+"division": "Barishal",
+"centroid": [
+90.63054,
+22.70724
+],
+"bbox": [
+90.5227,
+22.542,
+90.7254,
+22.8685
+],
+"area_sqkm": 435.5,
+"pop": 433401,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.003.002",
+"bbs": "BD10090021",
+"name": "Borhanuddin",
+"district": "Bhola",
+"division": "Barishal",
+"centroid": [
+90.71538,
+22.48541
+],
+"bbox": [
+90.5842,
+22.3938,
+90.8428,
+22.5644
+],
+"area_sqkm": 286.8,
+"pop": 211425,
+"pop_name": "Burhanuddin"
+},
+{
+"pcode": "BGD.001.003.003",
+"bbs": "BD10090025",
+"name": "Charfasson",
+"district": "Bhola",
+"division": "Barishal",
+"centroid": [
+90.70873,
+22.13691
+],
+"bbox": [
+90.571,
+21.8586,
+90.8505,
+22.2686
+],
+"area_sqkm": 530.7,
+"pop": 483161,
+"pop_name": "Char Fasson"
+},
+{
+"pcode": "BGD.001.003.004",
+"bbs": "BD10090029",
+"name": "Daulatkhan",
+"district": "Bhola",
+"division": "Barishal",
+"centroid": [
+90.74548,
+22.64209
+],
+"bbox": [
+90.6568,
+22.5343,
+90.8795,
+22.8061
+],
+"area_sqkm": 306.6,
+"pop": 155067,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.003.005",
+"bbs": "BD10090054",
+"name": "Lalmohan",
+"district": "Bhola",
+"division": "Barishal",
+"centroid": [
+90.74408,
+22.31596
+],
+"bbox": [
+90.6313,
+22.1945,
+90.8443,
+22.4263
+],
+"area_sqkm": 294.9,
+"pop": 277232,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.003.006",
+"bbs": "BD10090065",
+"name": "Monpura",
+"district": "Bhola",
+"division": "Barishal",
+"centroid": [
+90.96253,
+22.21881
+],
+"bbox": [
+90.9097,
+22.1156,
+90.9995,
+22.4193
+],
+"area_sqkm": 98.2,
+"pop": 83874,
+"pop_name": "Manpura"
+},
+{
+"pcode": "BGD.001.003.007",
+"bbs": "BD10090091",
+"name": "Tazumuddin",
+"district": "Bhola",
+"division": "Barishal",
+"centroid": [
+90.84465,
+22.47076
+],
+"bbox": [
+90.7687,
+22.3432,
+90.9706,
+22.5708
+],
+"area_sqkm": 236.6,
+"pop": 127955,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.004.001",
+"bbs": "BD10420040",
+"name": "Jhalokathi Sadar",
+"district": "Jhalokati",
+"division": "Barishal",
+"centroid": [
+90.19275,
+22.67978
+],
+"bbox": [
+90.0946,
+22.5773,
+90.2747,
+22.7864
+],
+"area_sqkm": 204.0,
+"pop": 223846,
+"pop_name": "Jhalokati Sadar"
+},
+{
+"pcode": "BGD.001.004.002",
+"bbs": "BD10420043",
+"name": "Kanthalia",
+"district": "Jhalokati",
+"division": "Barishal",
+"centroid": [
+90.10206,
+22.41941
+],
+"bbox": [
+90.0177,
+22.3352,
+90.188,
+22.5108
+],
+"area_sqkm": 158.6,
+"pop": 111767,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.004.003",
+"bbs": "BD10420073",
+"name": "Nalchhity",
+"district": "Jhalokati",
+"division": "Barishal",
+"centroid": [
+90.27149,
+22.60103
+],
+"bbox": [
+90.1862,
+22.4926,
+90.3844,
+22.689
+],
+"area_sqkm": 209.5,
+"pop": 163729,
+"pop_name": "Nalchity"
+},
+{
+"pcode": "BGD.001.004.004",
+"bbs": "BD10420084",
+"name": "Rajapur",
+"district": "Jhalokati",
+"division": "Barishal",
+"centroid": [
+90.13094,
+22.54966
+],
+"bbox": [
+90.0542,
+22.4774,
+90.2066,
+22.6285
+],
+"area_sqkm": 163.6,
+"pop": 139981,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.005.001",
+"bbs": "BD10780038",
+"name": "Bauphal",
+"district": "Patuakhali",
+"division": "Barishal",
+"centroid": [
+90.54648,
+22.43735
+],
+"bbox": [
+90.4163,
+22.3066,
+90.6645,
+22.5935
+],
+"area_sqkm": 487.7,
+"pop": 287882,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.005.002",
+"bbs": "BD10780052",
+"name": "Dashmina",
+"district": "Patuakhali",
+"division": "Barishal",
+"centroid": [
+90.55146,
+22.28167
+],
+"bbox": [
+90.4685,
+22.113,
+90.6619,
+22.3701
+],
+"area_sqkm": 224.3,
+"pop": 124123,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.005.003",
+"bbs": "BD10780055",
+"name": "Dumki",
+"district": "Patuakhali",
+"division": "Barishal",
+"centroid": [
+90.37305,
+22.44825
+],
+"bbox": [
+90.2876,
+22.3868,
+90.4547,
+22.5011
+],
+"area_sqkm": 94.4,
+"pop": 66965,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.005.004",
+"bbs": "BD10780057",
+"name": "Galachipa",
+"district": "Patuakhali",
+"division": "Barishal",
+"centroid": [
+90.42332,
+22.20138
+],
+"bbox": [
+90.3288,
+21.9883,
+90.5856,
+22.3461
+],
+"area_sqkm": 432.6,
+"pop": 385766,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.005.005",
+"bbs": "BD10780066",
+"name": "Kalapara",
+"district": "Patuakhali",
+"division": "Barishal",
+"centroid": [
+90.21928,
+21.93838
+],
+"bbox": [
+90.0836,
+21.7993,
+90.3778,
+22.1114
+],
+"area_sqkm": 442.2,
+"pop": 270460,
+"pop_name": "Kala Para"
+},
+{
+"pcode": "BGD.001.005.006",
+"bbs": "BD10780076",
+"name": "Mirzaganj",
+"district": "Patuakhali",
+"division": "Barishal",
+"centroid": [
+90.21741,
+22.35551
+],
+"bbox": [
+90.1379,
+22.2206,
+90.3103,
+22.4764
+],
+"area_sqkm": 176.4,
+"pop": 119443,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.005.007",
+"bbs": "BD10780095",
+"name": "Patuakhali Sadar",
+"district": "Patuakhali",
+"division": "Barishal",
+"centroid": [
+90.32932,
+22.33453
+],
+"bbox": [
+90.2053,
+22.2132,
+90.4723,
+22.4425
+],
+"area_sqkm": 366.0,
+"pop": 293670,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.005.008",
+"bbs": "BD10780097",
+"name": "Rangabali",
+"district": "Patuakhali",
+"division": "Barishal",
+"centroid": [
+90.43862,
+21.96526
+],
+"bbox": [
+90.3122,
+21.7692,
+90.6011,
+22.0844
+],
+"area_sqkm": 279.6,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.006.001",
+"bbs": "BD10790014",
+"name": "Bhandaria",
+"district": "Pirojpur",
+"division": "Barishal",
+"centroid": [
+90.01975,
+22.45182
+],
+"bbox": [
+89.8999,
+22.3619,
+90.1331,
+22.5507
+],
+"area_sqkm": 165.8,
+"pop": 133385,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.006.002",
+"bbs": "BD10790047",
+"name": "Kawkhali",
+"district": "Pirojpur",
+"division": "Barishal",
+"centroid": [
+90.05726,
+22.60625
+],
+"bbox": [
+90.0191,
+22.5157,
+90.1101,
+22.67
+],
+"area_sqkm": 80.6,
+"pop": 62523,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.006.003",
+"bbs": "BD10790058",
+"name": "Mathbaria",
+"district": "Pirojpur",
+"division": "Barishal",
+"centroid": [
+89.95094,
+22.28545
+],
+"bbox": [
+89.8574,
+22.1567,
+90.0559,
+22.4034
+],
+"area_sqkm": 342.5,
+"pop": 248570,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.006.004",
+"bbs": "BD10790076",
+"name": "Nazirpur",
+"district": "Pirojpur",
+"division": "Barishal",
+"centroid": [
+89.97482,
+22.76994
+],
+"bbox": [
+89.8601,
+22.6693,
+90.055,
+22.869
+],
+"area_sqkm": 227.9,
+"pop": 172800,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.006.005",
+"bbs": "BD10790080",
+"name": "Pirojpur Sadar",
+"district": "Pirojpur",
+"division": "Barishal",
+"centroid": [
+89.97935,
+22.6092
+],
+"bbox": [
+89.8867,
+22.4972,
+90.0372,
+22.6934
+],
+"area_sqkm": 163.6,
+"pop": 165418,
+"pop_name": null
+},
+{
+"pcode": "BGD.001.006.006",
+"bbs": "BD10790087",
+"name": "Nesarabad (Swarupkathi)",
+"district": "Pirojpur",
+"division": "Barishal",
+"centroid": [
+90.08564,
+22.72143
+],
+"bbox": [
+89.996,
+22.6507,
+90.1891,
+22.8096
+],
+"area_sqkm": 182.6,
+"pop": 198891,
+"pop_name": "Nesarabad (Swarupkati)"
+},
+{
+"pcode": "BGD.001.006.007",
+"bbs": "BD10790090",
+"name": "Indurkani",
+"district": "Pirojpur",
+"division": "Barishal",
+"centroid": [
+89.93354,
+22.46433
+],
+"bbox": [
+89.8689,
+22.3793,
+89.9974,
+22.5425
+],
+"area_sqkm": 100.5,
+"pop": 78139,
+"pop_name": "Zianagar"
+},
+{
+"pcode": "BGD.002.001.001",
+"bbs": "BD20030004",
+"name": "Alikadam",
+"district": "Bandarban",
+"division": "Chattogram",
+"centroid": [
+92.40369,
+21.59545
+],
+"bbox": [
+92.2375,
+21.3502,
+92.5512,
+21.8324
+],
+"area_sqkm": 787.6,
+"pop": 67960,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.001.002",
+"bbs": "BD20030014",
+"name": "Bandarban Sadar",
+"district": "Bandarban",
+"division": "Chattogram",
+"centroid": [
+92.22858,
+22.16093
+],
+"bbox": [
+92.1367,
+21.9417,
+92.3286,
+22.3512
+],
+"area_sqkm": 523.5,
+"pop": 110735,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.001.003",
+"bbs": "BD20030051",
+"name": "Lama",
+"district": "Bandarban",
+"division": "Chattogram",
+"centroid": [
+92.21156,
+21.81029
+],
+"bbox": [
+92.0621,
+21.6184,
+92.3736,
+21.9827
+],
+"area_sqkm": 703.6,
+"pop": 149028,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.001.004",
+"bbs": "BD20030073",
+"name": "Naikkhongchhari",
+"district": "Bandarban",
+"division": "Chattogram",
+"centroid": [
+92.24318,
+21.46825
+],
+"bbox": [
+92.1277,
+21.1805,
+92.3836,
+21.6427
+],
+"area_sqkm": 531.0,
+"pop": 75087,
+"pop_name": "Naikhongchhari"
+},
+{
+"pcode": "BGD.002.001.005",
+"bbs": "BD20030089",
+"name": "Rowangchhari",
+"district": "Bandarban",
+"division": "Chattogram",
+"centroid": [
+92.35191,
+22.1994
+],
+"bbox": [
+92.223,
+22.0012,
+92.4916,
+22.3456
+],
+"area_sqkm": 440.7,
+"pop": 31825,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.001.006",
+"bbs": "BD20030091",
+"name": "Ruma",
+"district": "Bandarban",
+"division": "Chattogram",
+"centroid": [
+92.44855,
+22.00778
+],
+"bbox": [
+92.3087,
+21.8602,
+92.603,
+22.1875
+],
+"area_sqkm": 634.4,
+"pop": 30513,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.001.007",
+"bbs": "BD20030095",
+"name": "Thanchi",
+"district": "Bandarban",
+"division": "Chattogram",
+"centroid": [
+92.53407,
+21.64159
+],
+"bbox": [
+92.3339,
+21.2415,
+92.6807,
+21.933
+],
+"area_sqkm": 995.5,
+"pop": 32249,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.002.001",
+"bbs": "BD20120002",
+"name": "Akhaura",
+"district": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+91.19018,
+23.84064
+],
+"bbox": [
+91.1064,
+23.7852,
+91.2541,
+23.9132
+],
+"area_sqkm": 92.2,
+"pop": 155383,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.002.002",
+"bbs": "BD20120004",
+"name": "Banchharampur",
+"district": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+90.80732,
+23.78053
+],
+"bbox": [
+90.7212,
+23.6835,
+90.8888,
+23.8662
+],
+"area_sqkm": 206.1,
+"pop": 306027,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.002.003",
+"bbs": "BD20120007",
+"name": "Bijoynagar",
+"district": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+91.22745,
+23.99134
+],
+"bbox": [
+91.1161,
+23.8895,
+91.3136,
+24.0954
+],
+"area_sqkm": 226.2,
+"pop": 311675,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.002.004",
+"bbs": "BD20120013",
+"name": "Brahmanbaria Sadar",
+"district": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+91.11595,
+23.94993
+],
+"bbox": [
+91.0263,
+23.8455,
+91.205,
+24.0555
+],
+"area_sqkm": 216.6,
+"pop": 632439,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.002.005",
+"bbs": "BD20120033",
+"name": "Ashuganj",
+"district": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+91.01834,
+24.01814
+],
+"bbox": [
+90.969,
+23.964,
+91.0715,
+24.0738
+],
+"area_sqkm": 77.6,
+"pop": 217509,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.002.006",
+"bbs": "BD20120063",
+"name": "Kasba",
+"district": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+91.12803,
+23.76162
+],
+"bbox": [
+91.035,
+23.6563,
+91.2244,
+23.8652
+],
+"area_sqkm": 203.8,
+"pop": 363026,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.002.007",
+"bbs": "BD20120085",
+"name": "Nabinagar",
+"district": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+90.97967,
+23.86327
+],
+"bbox": [
+90.8377,
+23.7539,
+91.098,
+23.9787
+],
+"area_sqkm": 361.4,
+"pop": 559663,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.002.008",
+"bbs": "BD20120090",
+"name": "Nasirnagar",
+"district": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+91.18713,
+24.18226
+],
+"bbox": [
+91.0198,
+24.0758,
+91.329,
+24.269
+],
+"area_sqkm": 315.9,
+"pop": 361973,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.002.009",
+"bbs": "BD20120094",
+"name": "Sarail",
+"district": "Brahmanbaria",
+"division": "Chattogram",
+"centroid": [
+91.11324,
+24.10251
+],
+"bbox": [
+90.984,
+23.9953,
+91.2475,
+24.1879
+],
+"area_sqkm": 223.6,
+"pop": 353636,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.003.001",
+"bbs": "BD20130022",
+"name": "Chandpur Sadar",
+"district": "Chandpur",
+"division": "Chattogram",
+"centroid": [
+90.65137,
+23.23175
+],
+"bbox": [
+90.5546,
+23.1209,
+90.7948,
+23.3425
+],
+"area_sqkm": 319.6,
+"pop": 474987,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.003.002",
+"bbs": "BD20130045",
+"name": "Faridganj",
+"district": "Chandpur",
+"division": "Chattogram",
+"centroid": [
+90.7619,
+23.14416
+],
+"bbox": [
+90.6779,
+23.0409,
+90.8737,
+23.2329
+],
+"area_sqkm": 235.4,
+"pop": 400836,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.003.003",
+"bbs": "BD20130047",
+"name": "Haimchar",
+"district": "Chandpur",
+"division": "Chattogram",
+"centroid": [
+90.61717,
+23.07661
+],
+"bbox": [
+90.5272,
+22.983,
+90.6917,
+23.1446
+],
+"area_sqkm": 167.8,
+"pop": 89652,
+"pop_name": "Haim Char"
+},
+{
+"pcode": "BGD.002.003.004",
+"bbs": "BD20130049",
+"name": "Hajiganj",
+"district": "Chandpur",
+"division": "Chattogram",
+"centroid": [
+90.83748,
+23.2578
+],
+"bbox": [
+90.7385,
+23.1568,
+90.9335,
+23.3305
+],
+"area_sqkm": 191.5,
+"pop": 360037,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.003.005",
+"bbs": "BD20130058",
+"name": "Kachua",
+"district": "Chandpur",
+"division": "Chattogram",
+"centroid": [
+90.88289,
+23.35927
+],
+"bbox": [
+90.7905,
+23.2435,
+91.0147,
+23.473
+],
+"area_sqkm": 237.8,
+"pop": 424846,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.003.006",
+"bbs": "BD20130076",
+"name": "Matlab Dakkhin",
+"district": "Chandpur",
+"division": "Chattogram",
+"centroid": [
+90.74731,
+23.34815
+],
+"bbox": [
+90.6646,
+23.2571,
+90.817,
+23.4478
+],
+"area_sqkm": 130.2,
+"pop": 201832,
+"pop_name": "Matlab Dakshin"
+},
+{
+"pcode": "BGD.002.003.007",
+"bbs": "BD20130079",
+"name": "Matlab Uttar",
+"district": "Chandpur",
+"division": "Chattogram",
+"centroid": [
+90.64106,
+23.41013
+],
+"bbox": [
+90.5385,
+23.3133,
+90.7546,
+23.5044
+],
+"area_sqkm": 283.2,
+"pop": 268901,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.003.008",
+"bbs": "BD20130095",
+"name": "Shahrasti",
+"district": "Chandpur",
+"division": "Chattogram",
+"centroid": [
+90.95692,
+23.20588
+],
+"bbox": [
+90.8739,
+23.1295,
+91.0282,
+23.2864
+],
+"area_sqkm": 154.3,
+"pop": 247388,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.001",
+"bbs": "BD20150004",
+"name": "Anwara",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.88119,
+22.19863
+],
+"bbox": [
+91.8123,
+22.1136,
+91.9678,
+22.2605
+],
+"area_sqkm": 154.3,
+"pop": 282458,
+"pop_name": "Anowara"
+},
+{
+"pcode": "BGD.002.004.002",
+"bbs": "BD20150008",
+"name": "Banshkhali",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.93949,
+22.01885
+],
+"bbox": [
+91.8505,
+21.8579,
+92.041,
+22.1797
+],
+"area_sqkm": 352.2,
+"pop": 455591,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.003",
+"bbs": "BD20150012",
+"name": "Boalkhali",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.96622,
+22.37729
+],
+"bbox": [
+91.8718,
+22.3325,
+92.0826,
+22.4263
+],
+"area_sqkm": 139.4,
+"pop": 236960,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.004",
+"bbs": "BD20150018",
+"name": "Chandanaish",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+92.06454,
+22.2124
+],
+"bbox": [
+91.9436,
+22.1289,
+92.1542,
+22.3144
+],
+"area_sqkm": 199.9,
+"pop": 273259,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.005",
+"bbs": "BD20150033",
+"name": "Fatikchhari",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.74838,
+22.75674
+],
+"bbox": [
+91.6163,
+22.5574,
+91.9435,
+22.9919
+],
+"area_sqkm": 763.4,
+"pop": 605817,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.006",
+"bbs": "BD20150037",
+"name": "Hathazari",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.79785,
+22.5262
+],
+"bbox": [
+91.6861,
+22.4007,
+91.8837,
+22.6384
+],
+"area_sqkm": 228.1,
+"pop": 441202,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.007",
+"bbs": "BD20150039",
+"name": "Karnaphuli",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.84601,
+22.2872
+],
+"bbox": [
+91.7981,
+22.2383,
+91.8834,
+22.3319
+],
+"area_sqkm": 50.7,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.008",
+"bbs": "BD20150047",
+"name": "Lohagara",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+92.11205,
+21.98607
+],
+"bbox": [
+91.9994,
+21.9018,
+92.2181,
+22.0804
+],
+"area_sqkm": 260.1,
+"pop": 280130,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.009",
+"bbs": "BD20150053",
+"name": "Mirsarai",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.55613,
+22.8153
+],
+"bbox": [
+91.4437,
+22.6639,
+91.6542,
+22.9761
+],
+"area_sqkm": 434.9,
+"pop": 412311,
+"pop_name": "Mirsharai"
+},
+{
+"pcode": "BGD.002.004.010",
+"bbs": "BD20150061",
+"name": "Patiya",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.98742,
+22.29314
+],
+"bbox": [
+91.8616,
+22.2194,
+92.1155,
+22.3595
+],
+"area_sqkm": 253.6,
+"pop": 528842,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.011",
+"bbs": "BD20150070",
+"name": "Rangunia",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+92.06835,
+22.46618
+],
+"bbox": [
+91.965,
+22.3016,
+92.1575,
+22.6272
+],
+"area_sqkm": 354.2,
+"pop": 370687,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.012",
+"bbs": "BD20150074",
+"name": "Raozan",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.91728,
+22.51965
+],
+"bbox": [
+91.8395,
+22.4049,
+91.9899,
+22.668
+],
+"area_sqkm": 243.8,
+"pop": 303513,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.013",
+"bbs": "BD20150078",
+"name": "Sandwip",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.48487,
+22.49203
+],
+"bbox": [
+91.3126,
+22.3872,
+91.5651,
+22.7164
+],
+"area_sqkm": 263.9,
+"pop": 250027,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.014",
+"bbs": "BD20150082",
+"name": "Satkania",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+92.05951,
+22.10593
+],
+"bbox": [
+91.9351,
+22.012,
+92.1734,
+22.2069
+],
+"area_sqkm": 276.3,
+"pop": 420932,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.015",
+"bbs": "BD20150086",
+"name": "Sitakunda",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.68831,
+22.55658
+],
+"bbox": [
+91.5618,
+22.3685,
+91.7941,
+22.6983
+],
+"area_sqkm": 236.5,
+"pop": 432771,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.004.016",
+"bbs": "BD20151600",
+"name": "Chattogram City Corporation",
+"district": "Chattogram",
+"division": "Chattogram",
+"centroid": [
+91.81293,
+22.35088
+],
+"bbox": [
+91.7516,
+22.2259,
+91.8934,
+22.4665
+],
+"area_sqkm": 181.0,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.001",
+"bbs": "BD20190009",
+"name": "Barura",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.04003,
+23.35689
+],
+"bbox": [
+90.9551,
+23.2286,
+91.1392,
+23.4577
+],
+"area_sqkm": 246.5,
+"pop": 450678,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.002",
+"bbs": "BD20190015",
+"name": "Brahmanpara",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.09668,
+23.64681
+],
+"bbox": [
+91.0392,
+23.5546,
+91.1665,
+23.7401
+],
+"area_sqkm": 129.8,
+"pop": 222001,
+"pop_name": "Brahman Para"
+},
+{
+"pcode": "BGD.002.005.003",
+"bbs": "BD20190018",
+"name": "Burichang",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.11916,
+23.53675
+],
+"bbox": [
+91.0306,
+23.4609,
+91.2081,
+23.6174
+],
+"area_sqkm": 173.9,
+"pop": 339093,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.004",
+"bbs": "BD20190027",
+"name": "Chandina",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+90.94482,
+23.44628
+],
+"bbox": [
+90.8482,
+23.3426,
+91.0614,
+23.5105
+],
+"area_sqkm": 200.0,
+"pop": 386125,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.005",
+"bbs": "BD20190031",
+"name": "Chauddagram",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.2771,
+23.22305
+],
+"bbox": [
+91.1893,
+23.0498,
+91.3689,
+23.3683
+],
+"area_sqkm": 259.1,
+"pop": 497759,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.006",
+"bbs": "BD20190033",
+"name": "Sadar Dakkhin",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.20281,
+23.38763
+],
+"bbox": [
+91.1111,
+23.348,
+91.305,
+23.45
+],
+"area_sqkm": 113.0,
+"pop": 668009,
+"pop_name": "Comilla Sadar Dakshin"
+},
+{
+"pcode": "BGD.002.005.007",
+"bbs": "BD20190036",
+"name": "Daudkandi",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+90.7731,
+23.50294
+],
+"bbox": [
+90.6853,
+23.4137,
+90.8817,
+23.5912
+],
+"area_sqkm": 219.0,
+"pop": 401979,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.008",
+"bbs": "BD20190040",
+"name": "Debidwar",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+90.99809,
+23.57975
+],
+"bbox": [
+90.8909,
+23.482,
+91.0725,
+23.7079
+],
+"area_sqkm": 239.3,
+"pop": 473397,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.009",
+"bbs": "BD20190054",
+"name": "Homna",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+90.8115,
+23.68
+],
+"bbox": [
+90.733,
+23.6195,
+90.8829,
+23.7555
+],
+"area_sqkm": 124.1,
+"pop": 212838,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.010",
+"bbs": "BD20190067",
+"name": "Adarsha Sadar",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.16637,
+23.46911
+],
+"bbox": [
+91.0591,
+23.4095,
+91.2554,
+23.5267
+],
+"area_sqkm": 109.3,
+"pop": 832102,
+"pop_name": "Comilla Adarsha Sadar"
+},
+{
+"pcode": "BGD.002.005.011",
+"bbs": "BD20190072",
+"name": "Laksam",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.10488,
+23.23144
+],
+"bbox": [
+91.0256,
+23.1654,
+91.1829,
+23.3168
+],
+"area_sqkm": 140.6,
+"pop": 249023,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.012",
+"bbs": "BD20190073",
+"name": "Lalmai",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.15944,
+23.29767
+],
+"bbox": [
+91.0845,
+23.2247,
+91.2219,
+23.362
+],
+"area_sqkm": 120.1,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.013",
+"bbs": "BD20190074",
+"name": "Manoharganj",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.06671,
+23.13847
+],
+"bbox": [
+90.9796,
+23.0673,
+91.146,
+23.2181
+],
+"area_sqkm": 163.3,
+"pop": 206970,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.014",
+"bbs": "BD20190075",
+"name": "Meghna",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+90.69021,
+23.62584
+],
+"bbox": [
+90.6252,
+23.5542,
+90.766,
+23.683
+],
+"area_sqkm": 110.0,
+"pop": 125794,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.015",
+"bbs": "BD20190081",
+"name": "Muradnagar",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+90.94281,
+23.6781
+],
+"bbox": [
+90.8503,
+23.5061,
+91.0673,
+23.7963
+],
+"area_sqkm": 341.7,
+"pop": 562567,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.016",
+"bbs": "BD20190087",
+"name": "Nangalkot",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.2091,
+23.14025
+],
+"bbox": [
+91.119,
+23.0545,
+91.2965,
+23.249
+],
+"area_sqkm": 235.3,
+"pop": 422315,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.017",
+"bbs": "BD20190094",
+"name": "Titas",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+90.79551,
+23.59091
+],
+"bbox": [
+90.7034,
+23.5414,
+90.8726,
+23.6423
+],
+"area_sqkm": 110.8,
+"pop": 212093,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.005.018",
+"bbs": "BD20195000",
+"name": "Cumilla City Corporation",
+"district": "Cumilla",
+"division": "Chattogram",
+"centroid": [
+91.18335,
+23.43375
+],
+"bbox": [
+91.1165,
+23.3862,
+91.2417,
+23.486
+],
+"area_sqkm": 52.3,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.006.001",
+"bbs": "BD20220016",
+"name": "Chakaria",
+"district": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+92.05257,
+21.74164
+],
+"bbox": [
+91.9389,
+21.5743,
+92.2128,
+21.922
+],
+"area_sqkm": 485.3,
+"pop": 594140,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.006.002",
+"bbs": "BD20220024",
+"name": "Coxs Bazar Sadar",
+"district": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+92.01104,
+21.45046
+],
+"bbox": [
+91.9488,
+21.3937,
+92.0779,
+21.5455
+],
+"area_sqkm": 115.6,
+"pop": 592661,
+"pop_name": "Cox's Bazar Sadar"
+},
+{
+"pcode": "BGD.002.006.003",
+"bbs": "BD20220032",
+"name": "Eidgaon",
+"district": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+92.05895,
+21.55666
+],
+"bbox": [
+91.995,
+21.4994,
+92.133,
+21.6121
+],
+"area_sqkm": 87.5,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.006.004",
+"bbs": "BD20220045",
+"name": "Kutubdia",
+"district": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+91.86431,
+21.84616
+],
+"bbox": [
+91.8319,
+21.7377,
+91.8957,
+21.9235
+],
+"area_sqkm": 65.4,
+"pop": 141324,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.006.005",
+"bbs": "BD20220049",
+"name": "Maheshkhali",
+"district": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+91.93426,
+21.60862
+],
+"bbox": [
+91.8402,
+21.4695,
+92.0195,
+21.7656
+],
+"area_sqkm": 233.1,
+"pop": 391363,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.006.006",
+"bbs": "BD20220056",
+"name": "Pekua",
+"district": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+91.95431,
+21.82588
+],
+"bbox": [
+91.8918,
+21.7181,
+92.0233,
+21.9043
+],
+"area_sqkm": 123.9,
+"pop": 214811,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.006.007",
+"bbs": "BD20220066",
+"name": "Ramu",
+"district": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+92.12071,
+21.43924
+],
+"bbox": [
+91.9989,
+21.2899,
+92.2475,
+21.6034
+],
+"area_sqkm": 382.6,
+"pop": 343258,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.006.008",
+"bbs": "BD20220090",
+"name": "Teknaf",
+"district": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+92.21686,
+21.00264
+],
+"bbox": [
+92.0888,
+20.5852,
+92.3599,
+21.1582
+],
+"area_sqkm": 277.4,
+"pop": 341051,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.006.009",
+"bbs": "BD20220094",
+"name": "Ukhia",
+"district": "Cox's Bazar",
+"division": "Chattogram",
+"centroid": [
+92.11605,
+21.22889
+],
+"bbox": [
+92.043,
+21.0852,
+92.2022,
+21.3492
+],
+"area_sqkm": 254.4,
+"pop": 271664,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.007.001",
+"bbs": "BD20300014",
+"name": "Chhagalnaiya",
+"district": "Feni",
+"division": "Chattogram",
+"centroid": [
+91.50662,
+23.01738
+],
+"bbox": [
+91.4316,
+22.9002,
+91.5789,
+23.1099
+],
+"area_sqkm": 131.8,
+"pop": 196906,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.007.002",
+"bbs": "BD20300025",
+"name": "Daganbhuiyan",
+"district": "Feni",
+"division": "Chattogram",
+"centroid": [
+91.29997,
+22.97203
+],
+"bbox": [
+91.2483,
+22.8843,
+91.3688,
+23.0612
+],
+"area_sqkm": 141.1,
+"pop": 276039,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.007.003",
+"bbs": "BD20300029",
+"name": "Feni Sadar",
+"district": "Feni",
+"division": "Chattogram",
+"centroid": [
+91.41487,
+22.99226
+],
+"bbox": [
+91.3052,
+22.9076,
+91.5136,
+23.0701
+],
+"area_sqkm": 214.3,
+"pop": 633078,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.007.004",
+"bbs": "BD20300041",
+"name": "Fulgazi",
+"district": "Feni",
+"division": "Chattogram",
+"centroid": [
+91.43874,
+23.11747
+],
+"bbox": [
+91.3828,
+23.0415,
+91.51,
+23.1831
+],
+"area_sqkm": 103.2,
+"pop": 123286,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.007.005",
+"bbs": "BD20300051",
+"name": "Parashuram",
+"district": "Feni",
+"division": "Chattogram",
+"centroid": [
+91.43288,
+23.20287
+],
+"bbox": [
+91.3775,
+23.1325,
+91.4941,
+23.2675
+],
+"area_sqkm": 101.3,
+"pop": 104215,
+"pop_name": "Parshuram"
+},
+{
+"pcode": "BGD.002.007.006",
+"bbs": "BD20300094",
+"name": "Sonagazi",
+"district": "Feni",
+"division": "Chattogram",
+"centroid": [
+91.39533,
+22.8655
+],
+"bbox": [
+91.3088,
+22.7549,
+91.4773,
+22.9609
+],
+"area_sqkm": 208.1,
+"pop": 281442,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.008.001",
+"bbs": "BD20460043",
+"name": "Dighinala",
+"district": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+92.05932,
+23.41455
+],
+"bbox": [
+91.9367,
+23.0952,
+92.1996,
+23.7331
+],
+"area_sqkm": 878.0,
+"pop": 110687,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.008.002",
+"bbs": "BD20460047",
+"name": "Guimara",
+"district": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+91.92264,
+22.95816
+],
+"bbox": [
+91.824,
+22.8635,
+92.0009,
+23.0419
+],
+"area_sqkm": 224.9,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.008.003",
+"bbs": "BD20460049",
+"name": "Khagrachhari Sadar",
+"district": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+91.99834,
+23.1584
+],
+"bbox": [
+91.9097,
+23.0405,
+92.0913,
+23.2811
+],
+"area_sqkm": 271.3,
+"pop": 131238,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.008.004",
+"bbs": "BD20460061",
+"name": "Lakkhichhari",
+"district": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+91.93108,
+22.78362
+],
+"bbox": [
+91.8562,
+22.6875,
+92.0014,
+22.8851
+],
+"area_sqkm": 210.8,
+"pop": 30076,
+"pop_name": "Lakshmichhari"
+},
+{
+"pcode": "BGD.002.008.005",
+"bbs": "BD20460065",
+"name": "Mahalchhari",
+"district": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+92.04946,
+22.98351
+],
+"bbox": [
+91.971,
+22.8492,
+92.131,
+23.087
+],
+"area_sqkm": 234.1,
+"pop": 56323,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.008.006",
+"bbs": "BD20460067",
+"name": "Manikchhari",
+"district": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+91.82678,
+22.85187
+],
+"bbox": [
+91.745,
+22.7664,
+91.9054,
+22.925
+],
+"area_sqkm": 181.7,
+"pop": 73583,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.008.007",
+"bbs": "BD20460070",
+"name": "Matiranga",
+"district": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+91.85821,
+23.15155
+],
+"bbox": [
+91.7672,
+22.9794,
+91.9775,
+23.3853
+],
+"area_sqkm": 469.1,
+"pop": 145552,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.008.008",
+"bbs": "BD20460077",
+"name": "Panchhari",
+"district": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+91.92301,
+23.34453
+],
+"bbox": [
+91.8309,
+23.2259,
+92.0149,
+23.4796
+],
+"area_sqkm": 344.2,
+"pop": 56645,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.008.009",
+"bbs": "BD20460080",
+"name": "Ramgarh",
+"district": "Khagrachhari",
+"division": "Chattogram",
+"centroid": [
+91.77596,
+22.95398
+],
+"bbox": [
+91.7085,
+22.8703,
+91.8651,
+23.0356
+],
+"area_sqkm": 148.9,
+"pop": 93553,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.009.001",
+"bbs": "BD20510033",
+"name": "Kamalnagar",
+"district": "Lakshmipur",
+"division": "Chattogram",
+"centroid": [
+90.85375,
+22.75744
+],
+"bbox": [
+90.7559,
+22.6713,
+90.9773,
+22.848
+],
+"area_sqkm": 237.2,
+"pop": 266322,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.009.002",
+"bbs": "BD20510043",
+"name": "Lakshmipur Sadar",
+"district": "Lakshmipur",
+"division": "Chattogram",
+"centroid": [
+90.8439,
+22.91127
+],
+"bbox": [
+90.6606,
+22.7894,
+91.002,
+23.0464
+],
+"area_sqkm": 553.0,
+"pop": 787764,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.009.003",
+"bbs": "BD20510058",
+"name": "Raipur",
+"district": "Lakshmipur",
+"division": "Chattogram",
+"centroid": [
+90.73153,
+23.00469
+],
+"bbox": [
+90.6518,
+22.9117,
+90.8329,
+23.0759
+],
+"area_sqkm": 183.6,
+"pop": 308258,
+"pop_name": "Roypur"
+},
+{
+"pcode": "BGD.002.009.004",
+"bbs": "BD20510065",
+"name": "Ramganj",
+"district": "Lakshmipur",
+"division": "Chattogram",
+"centroid": [
+90.87273,
+23.09675
+],
+"bbox": [
+90.7863,
+23.012,
+90.9631,
+23.1683
+],
+"area_sqkm": 169.4,
+"pop": 272423,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.009.005",
+"bbs": "BD20510073",
+"name": "Ramgati",
+"district": "Lakshmipur",
+"division": "Chattogram",
+"centroid": [
+90.92224,
+22.6249
+],
+"bbox": [
+90.7799,
+22.4934,
+91.0235,
+22.7358
+],
+"area_sqkm": 359.9,
+"pop": 311825,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.010.001",
+"bbs": "BD20750007",
+"name": "Begumganj",
+"district": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+91.09426,
+22.93091
+],
+"bbox": [
+90.9822,
+22.872,
+91.2149,
+22.9909
+],
+"area_sqkm": 237.2,
+"pop": 604367,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.010.002",
+"bbs": "BD20750010",
+"name": "Chatkhil",
+"district": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+90.96372,
+23.05333
+],
+"bbox": [
+90.888,
+22.972,
+91.0394,
+23.1335
+],
+"area_sqkm": 137.6,
+"pop": 241763,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.010.003",
+"bbs": "BD20750021",
+"name": "Companiganj",
+"district": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+91.26592,
+22.78598
+],
+"bbox": [
+91.1421,
+22.6394,
+91.3887,
+22.9132
+],
+"area_sqkm": 275.2,
+"pop": 282390,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.010.004",
+"bbs": "BD20750036",
+"name": "Hatiya",
+"district": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+91.10903,
+22.25462
+],
+"bbox": [
+90.9315,
+22.023,
+91.2103,
+22.5778
+],
+"area_sqkm": 510.3,
+"pop": 587699,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.010.005",
+"bbs": "BD20750047",
+"name": "Kabirhat",
+"district": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+91.19933,
+22.81088
+],
+"bbox": [
+91.134,
+22.733,
+91.2577,
+22.8872
+],
+"area_sqkm": 136.6,
+"pop": 254578,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.010.006",
+"bbs": "BD20750080",
+"name": "Senbag",
+"district": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+91.21267,
+22.99064
+],
+"bbox": [
+91.1232,
+22.8742,
+91.2652,
+23.0828
+],
+"area_sqkm": 165.8,
+"pop": 280163,
+"pop_name": "Senbagh"
+},
+{
+"pcode": "BGD.002.010.007",
+"bbs": "BD20750083",
+"name": "Sonaimuri",
+"district": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+91.07783,
+23.02629
+],
+"bbox": [
+90.9936,
+22.9721,
+91.2016,
+23.1005
+],
+"area_sqkm": 168.8,
+"pop": 359988,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.010.008",
+"bbs": "BD20750085",
+"name": "Subarnachar",
+"district": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+91.11849,
+22.64253
+],
+"bbox": [
+90.9759,
+22.4097,
+91.3178,
+22.7481
+],
+"area_sqkm": 457.9,
+"pop": 374237,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.010.009",
+"bbs": "BD20750087",
+"name": "Noakhali Sadar",
+"district": "Noakhali",
+"division": "Chattogram",
+"centroid": [
+91.04871,
+22.80833
+],
+"bbox": [
+90.8888,
+22.7172,
+91.1714,
+22.8949
+],
+"area_sqkm": 349.0,
+"pop": 679823,
+"pop_name": "Noakhali Sadar (Sudharam)"
+},
+{
+"pcode": "BGD.002.011.001",
+"bbs": "BD20840007",
+"name": "Baghaichhari",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.2339,
+23.38341
+],
+"bbox": [
+92.0655,
+23.0045,
+92.3878,
+23.7372
+],
+"area_sqkm": 1455.7,
+"pop": 116171,
+"pop_name": "Baghai Chhari"
+},
+{
+"pcode": "BGD.002.011.002",
+"bbs": "BD20840021",
+"name": "Barkal",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.34373,
+22.82955
+],
+"bbox": [
+92.1981,
+22.6453,
+92.4755,
+23.1137
+],
+"area_sqkm": 648.1,
+"pop": 54946,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.011.003",
+"bbs": "BD20840025",
+"name": "Kawkhali",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.01227,
+22.62349
+],
+"bbox": [
+91.9267,
+22.4894,
+92.1271,
+22.7268
+],
+"area_sqkm": 237.9,
+"pop": 71490,
+"pop_name": "Kawkhali (Betbunia)"
+},
+{
+"pcode": "BGD.002.011.004",
+"bbs": "BD20840029",
+"name": "Belaichhari",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.48099,
+22.2599
+],
+"bbox": [
+92.2879,
+21.8482,
+92.6337,
+22.5427
+],
+"area_sqkm": 736.0,
+"pop": 32565,
+"pop_name": "Belai Chhari"
+},
+{
+"pcode": "BGD.002.011.005",
+"bbs": "BD20840036",
+"name": "Kaptai",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.20166,
+22.46237
+],
+"bbox": [
+92.1014,
+22.3583,
+92.3122,
+22.5889
+],
+"area_sqkm": 252.6,
+"pop": 50505,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.011.006",
+"bbs": "BD20840047",
+"name": "Jurachhari",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.45425,
+22.55964
+],
+"bbox": [
+92.3217,
+22.3508,
+92.5624,
+22.7488
+],
+"area_sqkm": 635.0,
+"pop": 33711,
+"pop_name": "Jurai Chhari"
+},
+{
+"pcode": "BGD.002.011.007",
+"bbs": "BD20840058",
+"name": "Langadu",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.21665,
+22.97009
+],
+"bbox": [
+92.0884,
+22.821,
+92.3332,
+23.1182
+],
+"area_sqkm": 494.2,
+"pop": 94677,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.011.008",
+"bbs": "BD20840075",
+"name": "Naniarchar",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.07263,
+22.83366
+],
+"bbox": [
+91.9746,
+22.7174,
+92.1893,
+22.9668
+],
+"area_sqkm": 336.5,
+"pop": 46608,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.011.009",
+"bbs": "BD20840078",
+"name": "Rajasthali",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.24458,
+22.37158
+],
+"bbox": [
+92.1014,
+22.3106,
+92.3631,
+22.4389
+],
+"area_sqkm": 148.2,
+"pop": 29004,
+"pop_name": null
+},
+{
+"pcode": "BGD.002.011.010",
+"bbs": "BD20840087",
+"name": "Rangamati Sadar",
+"district": "Rangamati",
+"division": "Chattogram",
+"centroid": [
+92.20136,
+22.64512
+],
+"bbox": [
+92.0069,
+22.4949,
+92.3906,
+22.8388
+],
+"area_sqkm": 621.8,
+"pop": 152571,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.001.001",
+"bbs": "BD30260014",
+"name": "Dhamrai",
+"district": "Dhaka",
+"division": "Dhaka",
+"centroid": [
+90.1408,
+23.93898
+],
+"bbox": [
+90.0046,
+23.8268,
+90.2451,
+24.0457
+],
+"area_sqkm": 305.4,
+"pop": 469375,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.001.002",
+"bbs": "BD30260018",
+"name": "Dohar",
+"district": "Dhaka",
+"division": "Dhaka",
+"centroid": [
+90.10841,
+23.60158
+],
+"bbox": [
+90.006,
+23.5267,
+90.2082,
+23.6683
+],
+"area_sqkm": 142.8,
+"pop": 258972,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.001.003",
+"bbs": "BD30260038",
+"name": "Keraniganj",
+"district": "Dhaka",
+"division": "Dhaka",
+"centroid": [
+90.34366,
+23.69433
+],
+"bbox": [
+90.218,
+23.6138,
+90.4727,
+23.7769
+],
+"area_sqkm": 183.8,
+"pop": 1023874,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.001.004",
+"bbs": "BD30260062",
+"name": "Nawabganj",
+"district": "Dhaka",
+"division": "Dhaka",
+"centroid": [
+90.1608,
+23.67243
+],
+"bbox": [
+90.0179,
+23.5693,
+90.2865,
+23.7469
+],
+"area_sqkm": 248.1,
+"pop": 327706,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.001.005",
+"bbs": "BD30260072",
+"name": "Savar",
+"district": "Dhaka",
+"division": "Dhaka",
+"centroid": [
+90.28057,
+23.87995
+],
+"bbox": [
+90.1821,
+23.7408,
+90.353,
+24.0324
+],
+"area_sqkm": 285.5,
+"pop": 3401314,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.001.006",
+"bbs": "BD30262000",
+"name": "Dhaka South City Corporation",
+"district": "Dhaka",
+"division": "Dhaka",
+"centroid": [
+90.43742,
+23.72675
+],
+"bbox": [
+90.3517,
+23.6692,
+90.512,
+23.7853
+],
+"area_sqkm": 98.9,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.001.007",
+"bbs": "BD30262500",
+"name": "Dhaka North City Corporation",
+"district": "Dhaka",
+"division": "Dhaka",
+"centroid": [
+90.40619,
+23.82078
+],
+"bbox": [
+90.3289,
+23.7389,
+90.4904,
+23.9007
+],
+"area_sqkm": 205.3,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.002.001",
+"bbs": "BD30290003",
+"name": "Alfadanga",
+"district": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+89.67033,
+23.29513
+],
+"bbox": [
+89.5985,
+23.2111,
+89.7511,
+23.3834
+],
+"area_sqkm": 130.1,
+"pop": 111524,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.002.002",
+"bbs": "BD30290010",
+"name": "Bhanga",
+"district": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+90.01,
+23.3891
+],
+"bbox": [
+89.9133,
+23.2875,
+90.1034,
+23.4766
+],
+"area_sqkm": 218.4,
+"pop": 277265,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.002.003",
+"bbs": "BD30290018",
+"name": "Boalmari",
+"district": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+89.69242,
+23.39868
+],
+"bbox": [
+89.6008,
+23.2895,
+89.7937,
+23.5068
+],
+"area_sqkm": 262.8,
+"pop": 270242,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.002.004",
+"bbs": "BD30290021",
+"name": "Char Bhadrasan",
+"district": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+89.98013,
+23.59005
+],
+"bbox": [
+89.8933,
+23.5307,
+90.1108,
+23.6443
+],
+"area_sqkm": 136.9,
+"pop": 49003,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.002.005",
+"bbs": "BD30290047",
+"name": "Faridpur Sadar",
+"district": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+89.81272,
+23.59743
+],
+"bbox": [
+89.691,
+23.4715,
+89.9338,
+23.7212
+],
+"area_sqkm": 394.4,
+"pop": 512805,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.002.006",
+"bbs": "BD30290056",
+"name": "Madhukhali",
+"district": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+89.61113,
+23.5411
+],
+"bbox": [
+89.4885,
+23.4609,
+89.7442,
+23.6115
+],
+"area_sqkm": 236.9,
+"pop": 213286,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.002.007",
+"bbs": "BD30290062",
+"name": "Nagarkanda",
+"district": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+89.89562,
+23.43433
+],
+"bbox": [
+89.8281,
+23.3082,
+89.9653,
+23.5587
+],
+"area_sqkm": 194.0,
+"pop": 258976,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.002.008",
+"bbs": "BD30290084",
+"name": "Sadarpur",
+"district": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+90.05093,
+23.49841
+],
+"bbox": [
+89.9171,
+23.3783,
+90.1809,
+23.5689
+],
+"area_sqkm": 274.0,
+"pop": 174045,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.002.009",
+"bbs": "BD30290090",
+"name": "Saltha",
+"district": "Faridpur",
+"division": "Dhaka",
+"centroid": [
+89.80079,
+23.41805
+],
+"bbox": [
+89.7267,
+23.3109,
+89.8845,
+23.5057
+],
+"area_sqkm": 190.1,
+"pop": 151012,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.003.001",
+"bbs": "BD30330030",
+"name": "Gazipur Sadar",
+"district": "Gazipur",
+"division": "Dhaka",
+"centroid": [
+90.40254,
+24.12584
+],
+"bbox": [
+90.3327,
+23.9364,
+90.5155,
+24.1777
+],
+"area_sqkm": 138.0,
+"pop": 3925199,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.003.002",
+"bbs": "BD30330032",
+"name": "Kaliakair",
+"district": "Gazipur",
+"division": "Dhaka",
+"centroid": [
+90.26555,
+24.10221
+],
+"bbox": [
+90.148,
+24.0009,
+90.3594,
+24.2499
+],
+"area_sqkm": 311.4,
+"pop": 887089,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.003.003",
+"bbs": "BD30330034",
+"name": "Kaliganj",
+"district": "Gazipur",
+"division": "Dhaka",
+"centroid": [
+90.55523,
+23.96482
+],
+"bbox": [
+90.4608,
+23.8471,
+90.6597,
+24.0469
+],
+"area_sqkm": 221.9,
+"pop": 281915,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.003.004",
+"bbs": "BD30330036",
+"name": "Kapasia",
+"district": "Gazipur",
+"division": "Dhaka",
+"centroid": [
+90.60046,
+24.1478
+],
+"bbox": [
+90.4965,
+24.0269,
+90.705,
+24.2716
+],
+"area_sqkm": 361.8,
+"pop": 347907,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.003.005",
+"bbs": "BD30330086",
+"name": "Sreepur",
+"district": "Gazipur",
+"division": "Dhaka",
+"centroid": [
+90.44363,
+24.20581
+],
+"bbox": [
+90.2935,
+24.0124,
+90.5536,
+24.341
+],
+"area_sqkm": 462.0,
+"pop": 712701,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.003.006",
+"bbs": "BD30333300",
+"name": "Gazipur City Corporation",
+"district": "Gazipur",
+"division": "Dhaka",
+"centroid": [
+90.38474,
+23.98319
+],
+"bbox": [
+90.2508,
+23.8776,
+90.4941,
+24.1019
+],
+"area_sqkm": 319.7,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.004.001",
+"bbs": "BD30350032",
+"name": "Gopalganj Sadar",
+"district": "Gopalganj",
+"division": "Dhaka",
+"centroid": [
+89.84767,
+23.06056
+],
+"bbox": [
+89.6701,
+22.92,
+89.9741,
+23.2047
+],
+"area_sqkm": 383.2,
+"pop": 351296,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.004.002",
+"bbs": "BD30350043",
+"name": "Kashiani",
+"district": "Gopalganj",
+"division": "Dhaka",
+"centroid": [
+89.79519,
+23.19131
+],
+"bbox": [
+89.6787,
+23.0816,
+89.9249,
+23.3134
+],
+"area_sqkm": 291.5,
+"pop": 176835,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.004.003",
+"bbs": "BD30350051",
+"name": "Kotalipara",
+"district": "Gopalganj",
+"division": "Dhaka",
+"centroid": [
+90.0202,
+23.01052
+],
+"bbox": [
+89.9194,
+22.8569,
+90.1439,
+23.1386
+],
+"area_sqkm": 368.8,
+"pop": 222334,
+"pop_name": "Kotali Para"
+},
+{
+"pcode": "BGD.003.004.004",
+"bbs": "BD30350058",
+"name": "Muksudpur",
+"district": "Gopalganj",
+"division": "Dhaka",
+"centroid": [
+89.91576,
+23.26615
+],
+"bbox": [
+89.7951,
+23.1711,
+90.0317,
+23.361
+],
+"area_sqkm": 311.0,
+"pop": 275758,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.004.005",
+"bbs": "BD30350091",
+"name": "Tungipara",
+"district": "Gopalganj",
+"division": "Dhaka",
+"centroid": [
+89.90224,
+22.9236
+],
+"bbox": [
+89.8321,
+22.846,
+89.9715,
+23.0033
+],
+"area_sqkm": 131.4,
+"pop": 97230,
+"pop_name": "Tungi Para"
+},
+{
+"pcode": "BGD.003.005.001",
+"bbs": "BD30480002",
+"name": "Austagram",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+91.1225,
+24.32359
+],
+"bbox": [
+90.9882,
+24.211,
+91.2567,
+24.4333
+],
+"area_sqkm": 303.0,
+"pop": 152402,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.002",
+"bbs": "BD30480006",
+"name": "Bajitpur",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.94846,
+24.22662
+],
+"bbox": [
+90.8225,
+24.1595,
+91.0521,
+24.293
+],
+"area_sqkm": 188.7,
+"pop": 284301,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.003",
+"bbs": "BD30480011",
+"name": "Bhairab",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.9812,
+24.10221
+],
+"bbox": [
+90.8923,
+24.0353,
+91.0511,
+24.1772
+],
+"area_sqkm": 118.9,
+"pop": 348881,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.004",
+"bbs": "BD30480027",
+"name": "Hossainpur",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.66335,
+24.44833
+],
+"bbox": [
+90.5756,
+24.387,
+90.7345,
+24.5149
+],
+"area_sqkm": 120.8,
+"pop": 200880,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.005",
+"bbs": "BD30480033",
+"name": "Itna",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+91.08405,
+24.55093
+],
+"bbox": [
+90.9411,
+24.4493,
+91.2339,
+24.6465
+],
+"area_sqkm": 390.2,
+"pop": 170622,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.006",
+"bbs": "BD30480042",
+"name": "Karimganj",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.89635,
+24.45434
+],
+"bbox": [
+90.7977,
+24.3727,
+91.012,
+24.5344
+],
+"area_sqkm": 199.7,
+"pop": 307979,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.007",
+"bbs": "BD30480045",
+"name": "Katiadi",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.82085,
+24.29522
+],
+"bbox": [
+90.7192,
+24.1732,
+90.9147,
+24.3825
+],
+"area_sqkm": 215.7,
+"pop": 336508,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.008",
+"bbs": "BD30480049",
+"name": "Kishoreganj Sadar",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.78326,
+24.42595
+],
+"bbox": [
+90.7133,
+24.3481,
+90.8722,
+24.5285
+],
+"area_sqkm": 177.1,
+"pop": 476400,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.009",
+"bbs": "BD30480054",
+"name": "Kuliarchar",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.88661,
+24.15311
+],
+"bbox": [
+90.8199,
+24.0949,
+90.961,
+24.218
+],
+"area_sqkm": 105.0,
+"pop": 204663,
+"pop_name": "Kuliar Char"
+},
+{
+"pcode": "BGD.003.005.010",
+"bbs": "BD30480059",
+"name": "Mithamain",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+91.1109,
+24.43315
+],
+"bbox": [
+90.9959,
+24.359,
+91.2434,
+24.4951
+],
+"area_sqkm": 221.9,
+"pop": 115555,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.011",
+"bbs": "BD30480076",
+"name": "Nikli",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.96094,
+24.33828
+],
+"bbox": [
+90.876,
+24.2515,
+91.0452,
+24.45
+],
+"area_sqkm": 201.3,
+"pop": 142964,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.012",
+"bbs": "BD30480079",
+"name": "Pakundia",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.69366,
+24.32149
+],
+"bbox": [
+90.6194,
+24.2359,
+90.765,
+24.3947
+],
+"area_sqkm": 176.1,
+"pop": 251520,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.005.013",
+"bbs": "BD30480092",
+"name": "Tarail",
+"district": "Kishoreganj",
+"division": "Dhaka",
+"centroid": [
+90.89054,
+24.55087
+],
+"bbox": [
+90.8005,
+24.489,
+90.9805,
+24.6151
+],
+"area_sqkm": 144.9,
+"pop": 158196,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.006.001",
+"bbs": "BD30540018",
+"name": "Dasar",
+"district": "Madaripur",
+"division": "Dhaka",
+"centroid": [
+90.16068,
+23.09204
+],
+"bbox": [
+90.1086,
+23.0267,
+90.2264,
+23.1447
+],
+"area_sqkm": 78.7,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.006.002",
+"bbs": "BD30540040",
+"name": "Kalkini",
+"district": "Madaripur",
+"division": "Dhaka",
+"centroid": [
+90.28068,
+23.06702
+],
+"bbox": [
+90.1976,
+22.9627,
+90.3552,
+23.1706
+],
+"area_sqkm": 208.9,
+"pop": 260723,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.006.003",
+"bbs": "BD30540054",
+"name": "Madaripur Sadar",
+"district": "Madaripur",
+"division": "Dhaka",
+"centroid": [
+90.1784,
+23.19122
+],
+"bbox": [
+90.0788,
+23.1114,
+90.2905,
+23.278
+],
+"area_sqkm": 263.3,
+"pop": 343097,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.006.004",
+"bbs": "BD30540080",
+"name": "Rajoir",
+"district": "Madaripur",
+"division": "Dhaka",
+"centroid": [
+90.03857,
+23.20208
+],
+"bbox": [
+89.9352,
+23.1053,
+90.1242,
+23.3432
+],
+"area_sqkm": 236.6,
+"pop": 228718,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.006.005",
+"bbs": "BD30540087",
+"name": "Shibchar",
+"district": "Madaripur",
+"division": "Dhaka",
+"centroid": [
+90.17595,
+23.3732
+],
+"bbox": [
+90.0788,
+23.2511,
+90.2873,
+23.4993
+],
+"area_sqkm": 366.4,
+"pop": 295370,
+"pop_name": "Shib Char"
+},
+{
+"pcode": "BGD.003.007.001",
+"bbs": "BD30560010",
+"name": "Daulatpur",
+"district": "Manikganj",
+"division": "Dhaka",
+"centroid": [
+89.79864,
+23.95619
+],
+"bbox": [
+89.6871,
+23.895,
+89.9505,
+24.0349
+],
+"area_sqkm": 210.6,
+"pop": 171338,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.007.002",
+"bbs": "BD30560022",
+"name": "Ghior",
+"district": "Manikganj",
+"division": "Dhaka",
+"centroid": [
+89.90388,
+23.87441
+],
+"bbox": [
+89.8145,
+23.7853,
+89.9879,
+23.9422
+],
+"area_sqkm": 145.6,
+"pop": 147507,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.007.003",
+"bbs": "BD30560028",
+"name": "Harirampur",
+"district": "Manikganj",
+"division": "Dhaka",
+"centroid": [
+89.94588,
+23.72067
+],
+"bbox": [
+89.8361,
+23.6262,
+90.0439,
+23.8017
+],
+"area_sqkm": 263.5,
+"pop": 104974,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.007.004",
+"bbs": "BD30560046",
+"name": "Manikganj Sadar",
+"district": "Manikganj",
+"division": "Dhaka",
+"centroid": [
+90.02995,
+23.83666
+],
+"bbox": [
+89.9421,
+23.7113,
+90.1273,
+23.9246
+],
+"area_sqkm": 217.8,
+"pop": 353720,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.007.005",
+"bbs": "BD30560070",
+"name": "Saturia",
+"district": "Manikganj",
+"division": "Dhaka",
+"centroid": [
+90.00104,
+23.95848
+],
+"bbox": [
+89.9147,
+23.8867,
+90.0843,
+24.0357
+],
+"area_sqkm": 138.7,
+"pop": 181871,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.007.006",
+"bbs": "BD30560078",
+"name": "Shibalay",
+"district": "Manikganj",
+"division": "Dhaka",
+"centroid": [
+89.81083,
+23.83837
+],
+"bbox": [
+89.6976,
+23.732,
+89.9308,
+23.9152
+],
+"area_sqkm": 198.9,
+"pop": 183913,
+"pop_name": "Shibalaya"
+},
+{
+"pcode": "BGD.003.007.007",
+"bbs": "BD30560082",
+"name": "Singair",
+"district": "Manikganj",
+"division": "Dhaka",
+"centroid": [
+90.15404,
+23.78336
+],
+"bbox": [
+90.0509,
+23.7073,
+90.257,
+23.8684
+],
+"area_sqkm": 218.4,
+"pop": 320490,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.008.001",
+"bbs": "BD30590024",
+"name": "Gazaria",
+"district": "Munshiganj",
+"division": "Dhaka",
+"centroid": [
+90.62902,
+23.54723
+],
+"bbox": [
+90.5637,
+23.4899,
+90.7076,
+23.6192
+],
+"area_sqkm": 137.3,
+"pop": 174063,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.008.002",
+"bbs": "BD30590044",
+"name": "Louhajang",
+"district": "Munshiganj",
+"division": "Dhaka",
+"centroid": [
+90.34353,
+23.46916
+],
+"bbox": [
+90.2213,
+23.409,
+90.4316,
+23.5311
+],
+"area_sqkm": 139.8,
+"pop": 142533,
+"pop_name": "Lohajang"
+},
+{
+"pcode": "BGD.003.008.003",
+"bbs": "BD30590056",
+"name": "Munshiganj Sadar",
+"district": "Munshiganj",
+"division": "Dhaka",
+"centroid": [
+90.52607,
+23.48747
+],
+"bbox": [
+90.4677,
+23.3797,
+90.5842,
+23.5811
+],
+"area_sqkm": 162.3,
+"pop": 433819,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.008.004",
+"bbs": "BD30590074",
+"name": "Sirajdikhan",
+"district": "Munshiganj",
+"division": "Dhaka",
+"centroid": [
+90.35802,
+23.59765
+],
+"bbox": [
+90.2464,
+23.4996,
+90.4425,
+23.6736
+],
+"area_sqkm": 179.4,
+"pop": 332157,
+"pop_name": "Serajdikhan"
+},
+{
+"pcode": "BGD.003.008.005",
+"bbs": "BD30590084",
+"name": "Sreenagar",
+"district": "Munshiganj",
+"division": "Dhaka",
+"centroid": [
+90.26358,
+23.54637
+],
+"bbox": [
+90.1589,
+23.4755,
+90.3675,
+23.6331
+],
+"area_sqkm": 201.1,
+"pop": 284124,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.008.006",
+"bbs": "BD30590094",
+"name": "Tongibari",
+"district": "Munshiganj",
+"division": "Dhaka",
+"centroid": [
+90.45276,
+23.47479
+],
+"bbox": [
+90.3919,
+23.3982,
+90.5083,
+23.5597
+],
+"area_sqkm": 113.6,
+"pop": 194287,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.009.001",
+"bbs": "BD30670002",
+"name": "Araihazar",
+"district": "Narayanganj",
+"division": "Dhaka",
+"centroid": [
+90.66936,
+23.76432
+],
+"bbox": [
+90.5823,
+23.6648,
+90.7416,
+23.8763
+],
+"area_sqkm": 179.1,
+"pop": 411534,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.009.002",
+"bbs": "BD30670004",
+"name": "Sonargaon",
+"district": "Narayanganj",
+"division": "Dhaka",
+"centroid": [
+90.5943,
+23.67465
+],
+"bbox": [
+90.5114,
+23.5361,
+90.6771,
+23.7649
+],
+"area_sqkm": 180.2,
+"pop": 513065,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.009.003",
+"bbs": "BD30670006",
+"name": "Bandar",
+"district": "Narayanganj",
+"division": "Dhaka",
+"centroid": [
+90.54551,
+23.64094
+],
+"bbox": [
+90.5165,
+23.5727,
+90.5791,
+23.71
+],
+"area_sqkm": 44.8,
+"pop": 380543,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.009.004",
+"bbs": "BD30670058",
+"name": "Narayanganj Sadar",
+"district": "Narayanganj",
+"division": "Dhaka",
+"centroid": [
+90.46967,
+23.6127
+],
+"bbox": [
+90.4292,
+23.55,
+90.515,
+23.6938
+],
+"area_sqkm": 68.6,
+"pop": 1969285,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.009.005",
+"bbs": "BD30670068",
+"name": "Rupganj",
+"district": "Narayanganj",
+"division": "Dhaka",
+"centroid": [
+90.54003,
+23.81243
+],
+"bbox": [
+90.4708,
+23.7116,
+90.6135,
+23.8956
+],
+"area_sqkm": 184.9,
+"pop": 694127,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.009.006",
+"bbs": "BD30674400",
+"name": "Narayanganj City Corporation",
+"district": "Narayanganj",
+"division": "Dhaka",
+"centroid": [
+90.51036,
+23.65271
+],
+"bbox": [
+90.477,
+23.5715,
+90.5466,
+23.7109
+],
+"area_sqkm": 48.7,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.010.001",
+"bbs": "BD30680007",
+"name": "Belabo",
+"district": "Narsingdi",
+"division": "Dhaka",
+"centroid": [
+90.84873,
+24.10146
+],
+"bbox": [
+90.7669,
+24.0326,
+90.9651,
+24.1919
+],
+"area_sqkm": 120.2,
+"pop": 212463,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.010.002",
+"bbs": "BD30680052",
+"name": "Manohardi",
+"district": "Narsingdi",
+"division": "Dhaka",
+"centroid": [
+90.73076,
+24.1608
+],
+"bbox": [
+90.6374,
+24.0648,
+90.8062,
+24.2528
+],
+"area_sqkm": 194.1,
+"pop": 297524,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.010.003",
+"bbs": "BD30680060",
+"name": "Narsingdi Sadar",
+"district": "Narsingdi",
+"division": "Dhaka",
+"centroid": [
+90.70802,
+23.86912
+],
+"bbox": [
+90.5954,
+23.7618,
+90.8427,
+23.9607
+],
+"area_sqkm": 222.6,
+"pop": 839680,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.010.004",
+"bbs": "BD30680063",
+"name": "Palash",
+"district": "Narsingdi",
+"division": "Dhaka",
+"centroid": [
+90.64991,
+23.95637
+],
+"bbox": [
+90.5611,
+23.8847,
+90.7217,
+24.0523
+],
+"area_sqkm": 95.0,
+"pop": 229750,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.010.005",
+"bbs": "BD30680064",
+"name": "Raipura",
+"district": "Narsingdi",
+"division": "Dhaka",
+"centroid": [
+90.87209,
+23.96195
+],
+"bbox": [
+90.7413,
+23.8644,
+90.9867,
+24.0639
+],
+"area_sqkm": 322.0,
+"pop": 610367,
+"pop_name": "Roypura"
+},
+{
+"pcode": "BGD.003.010.006",
+"bbs": "BD30680076",
+"name": "Shibpur",
+"district": "Narsingdi",
+"division": "Dhaka",
+"centroid": [
+90.74701,
+24.02765
+],
+"bbox": [
+90.6369,
+23.9382,
+90.835,
+24.1086
+],
+"area_sqkm": 209.3,
+"pop": 335303,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.011.001",
+"bbs": "BD30820007",
+"name": "Baliakandi",
+"district": "Rajbari",
+"division": "Dhaka",
+"centroid": [
+89.5517,
+23.65064
+],
+"bbox": [
+89.4371,
+23.5617,
+89.668,
+23.7408
+],
+"area_sqkm": 231.9,
+"pop": 220633,
+"pop_name": "Balia Kandi"
+},
+{
+"pcode": "BGD.003.011.002",
+"bbs": "BD30820029",
+"name": "Goalanda",
+"district": "Rajbari",
+"division": "Dhaka",
+"centroid": [
+89.76518,
+23.75576
+],
+"bbox": [
+89.6806,
+23.6779,
+89.8497,
+23.8359
+],
+"area_sqkm": 145.4,
+"pop": 102280,
+"pop_name": "Goalandaghat"
+},
+{
+"pcode": "BGD.003.011.003",
+"bbs": "BD30820047",
+"name": "Kalukhali",
+"district": "Rajbari",
+"division": "Dhaka",
+"centroid": [
+89.47528,
+23.74189
+],
+"bbox": [
+89.3626,
+23.656,
+89.5898,
+23.8268
+],
+"area_sqkm": 169.7,
+"pop": 168421,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.011.004",
+"bbs": "BD30820073",
+"name": "Pangsha",
+"district": "Rajbari",
+"division": "Dhaka",
+"centroid": [
+89.38778,
+23.78899
+],
+"bbox": [
+89.2965,
+23.6668,
+89.4996,
+23.9089
+],
+"area_sqkm": 256.8,
+"pop": 264276,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.011.005",
+"bbs": "BD30820076",
+"name": "Rajbari Sadar",
+"district": "Rajbari",
+"division": "Dhaka",
+"centroid": [
+89.65606,
+23.71718
+],
+"bbox": [
+89.5206,
+23.581,
+89.7577,
+23.8169
+],
+"area_sqkm": 325.8,
+"pop": 357848,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.012.001",
+"bbs": "BD30860014",
+"name": "Bhedarganj",
+"district": "Shariatpur",
+"division": "Dhaka",
+"centroid": [
+90.51357,
+23.24774
+],
+"bbox": [
+90.3805,
+23.1472,
+90.5956,
+23.3959
+],
+"area_sqkm": 278.4,
+"pop": 257654,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.012.002",
+"bbs": "BD30860025",
+"name": "Damudya",
+"district": "Shariatpur",
+"division": "Dhaka",
+"centroid": [
+90.42264,
+23.1399
+],
+"bbox": [
+90.3446,
+23.0997,
+90.504,
+23.1874
+],
+"area_sqkm": 98.3,
+"pop": 95868,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.012.003",
+"bbs": "BD30860036",
+"name": "Gosairhat",
+"district": "Shariatpur",
+"division": "Dhaka",
+"centroid": [
+90.45695,
+23.08168
+],
+"bbox": [
+90.3357,
+23.0067,
+90.5671,
+23.1724
+],
+"area_sqkm": 180.6,
+"pop": 195394,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.012.004",
+"bbs": "BD30860065",
+"name": "Naria",
+"district": "Shariatpur",
+"division": "Dhaka",
+"centroid": [
+90.42766,
+23.30576
+],
+"bbox": [
+90.3133,
+23.2151,
+90.5112,
+23.4148
+],
+"area_sqkm": 230.5,
+"pop": 226340,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.012.005",
+"bbs": "BD30860069",
+"name": "Shariatpur Sadar",
+"district": "Shariatpur",
+"division": "Dhaka",
+"centroid": [
+90.3167,
+23.21884
+],
+"bbox": [
+90.2341,
+23.1366,
+90.3971,
+23.3018
+],
+"area_sqkm": 174.0,
+"pop": 212015,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.012.006",
+"bbs": "BD30860094",
+"name": "Zajira",
+"district": "Shariatpur",
+"division": "Dhaka",
+"centroid": [
+90.32369,
+23.36558
+],
+"bbox": [
+90.2299,
+23.262,
+90.4384,
+23.4461
+],
+"area_sqkm": 240.8,
+"pop": 200901,
+"pop_name": "Zanjira"
+},
+{
+"pcode": "BGD.003.013.001",
+"bbs": "BD30930009",
+"name": "Basail",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+90.04024,
+24.23384
+],
+"bbox": [
+89.9655,
+24.1652,
+90.1239,
+24.3103
+],
+"area_sqkm": 156.6,
+"pop": 151132,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.002",
+"bbs": "BD30930019",
+"name": "Bhuanpur",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+89.81589,
+24.4772
+],
+"bbox": [
+89.7367,
+24.3859,
+89.8945,
+24.5811
+],
+"area_sqkm": 228.6,
+"pop": 179074,
+"pop_name": "Bhuapur"
+},
+{
+"pcode": "BGD.003.013.003",
+"bbs": "BD30930023",
+"name": "Delduar",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+89.93896,
+24.14751
+],
+"bbox": [
+89.8516,
+24.0547,
+90.0329,
+24.231
+],
+"area_sqkm": 171.8,
+"pop": 218601,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.004",
+"bbs": "BD30930025",
+"name": "Dhanbari",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+89.9335,
+24.68753
+],
+"bbox": [
+89.8424,
+24.6202,
+90.012,
+24.7615
+],
+"area_sqkm": 135.9,
+"pop": 189093,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.005",
+"bbs": "BD30930028",
+"name": "Ghatail",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+90.05305,
+24.4737
+],
+"bbox": [
+89.8729,
+24.3894,
+90.2461,
+24.5695
+],
+"area_sqkm": 453.1,
+"pop": 451376,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.006",
+"bbs": "BD30930038",
+"name": "Gopalpur",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+89.90182,
+24.57242
+],
+"bbox": [
+89.8108,
+24.4798,
+89.9923,
+24.6561
+],
+"area_sqkm": 192.6,
+"pop": 218078,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.007",
+"bbs": "BD30930047",
+"name": "Kalihati",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+89.94674,
+24.35969
+],
+"bbox": [
+89.7531,
+24.2857,
+90.1165,
+24.4295
+],
+"area_sqkm": 299.7,
+"pop": 428372,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.008",
+"bbs": "BD30930057",
+"name": "Madhupur",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+90.06228,
+24.65013
+],
+"bbox": [
+89.9388,
+24.5207,
+90.1576,
+24.787
+],
+"area_sqkm": 374.5,
+"pop": 318681,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.009",
+"bbs": "BD30930066",
+"name": "Mirzapur",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+90.1072,
+24.11806
+],
+"bbox": [
+89.9622,
+24.0196,
+90.2526,
+24.2207
+],
+"area_sqkm": 370.2,
+"pop": 435458,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.010",
+"bbs": "BD30930076",
+"name": "Nagarpur",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+89.87547,
+24.05063
+],
+"bbox": [
+89.7645,
+23.9659,
+90.0174,
+24.1739
+],
+"area_sqkm": 256.4,
+"pop": 308406,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.011",
+"bbs": "BD30930085",
+"name": "Sakhipur",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+90.17486,
+24.30626
+],
+"bbox": [
+90.0551,
+24.1813,
+90.305,
+24.4325
+],
+"area_sqkm": 435.1,
+"pop": 307465,
+"pop_name": null
+},
+{
+"pcode": "BGD.003.013.012",
+"bbs": "BD30930095",
+"name": "Tangail Sadar",
+"district": "Tangail",
+"division": "Dhaka",
+"centroid": [
+89.86705,
+24.25962
+],
+"bbox": [
+89.7645,
+24.1567,
+89.9859,
+24.3627
+],
+"area_sqkm": 298.2,
+"pop": 598627,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.001.001",
+"bbs": "BD40010008",
+"name": "Bagerhat Sadar",
+"district": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.76267,
+22.67613
+],
+"bbox": [
+89.6396,
+22.5558,
+89.862,
+22.7925
+],
+"area_sqkm": 315.4,
+"pop": 262658,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.001.002",
+"bbs": "BD40010014",
+"name": "Chitalmari",
+"district": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.86525,
+22.81114
+],
+"bbox": [
+89.7645,
+22.7218,
+89.9491,
+22.889
+],
+"area_sqkm": 194.3,
+"pop": 130548,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.001.003",
+"bbs": "BD40010034",
+"name": "Fakirhat",
+"district": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.6661,
+22.74262
+],
+"bbox": [
+89.569,
+22.6456,
+89.7787,
+22.824
+],
+"area_sqkm": 159.2,
+"pop": 134344,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.001.004",
+"bbs": "BD40010038",
+"name": "Kachua",
+"district": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.87395,
+22.65214
+],
+"bbox": [
+89.8239,
+22.5603,
+89.9374,
+22.7506
+],
+"area_sqkm": 125.0,
+"pop": 88862,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.001.005",
+"bbs": "BD40010056",
+"name": "Mollahat",
+"district": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.77299,
+22.88418
+],
+"bbox": [
+89.6953,
+22.794,
+89.8534,
+22.9845
+],
+"area_sqkm": 180.8,
+"pop": 129248,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.001.006",
+"bbs": "BD40010058",
+"name": "Mongla",
+"district": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.67759,
+22.4095
+],
+"bbox": [
+89.5434,
+21.7533,
+89.7742,
+22.5773
+],
+"area_sqkm": 1211.7,
+"pop": 117555,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.001.007",
+"bbs": "BD40010060",
+"name": "Morelganj",
+"district": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.83422,
+22.48332
+],
+"bbox": [
+89.6953,
+22.3372,
+89.9672,
+22.6154
+],
+"area_sqkm": 442.7,
+"pop": 230860,
+"pop_name": "Morrelganj"
+},
+{
+"pcode": "BGD.004.001.008",
+"bbs": "BD40010073",
+"name": "Rampal",
+"district": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.65136,
+22.59031
+],
+"bbox": [
+89.531,
+22.4989,
+89.7855,
+22.682
+],
+"area_sqkm": 277.7,
+"pop": 125545,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.001.009",
+"bbs": "BD40010077",
+"name": "Sharankhola",
+"district": "Bagerhat",
+"division": "Khulna",
+"centroid": [
+89.78586,
+21.95491
+],
+"bbox": [
+89.7169,
+21.8075,
+89.8919,
+22.3962
+],
+"area_sqkm": 645.8,
+"pop": 118476,
+"pop_name": "Sarankhola"
+},
+{
+"pcode": "BGD.004.002.001",
+"bbs": "BD40180007",
+"name": "Alamdanga",
+"district": "Chuadanga",
+"division": "Khulna",
+"centroid": [
+88.90825,
+23.72952
+],
+"bbox": [
+88.7733,
+23.6151,
+89.0164,
+23.8378
+],
+"area_sqkm": 366.0,
+"pop": 372174,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.002.002",
+"bbs": "BD40180023",
+"name": "Chuadanga Sadar",
+"district": "Chuadanga",
+"division": "Khulna",
+"centroid": [
+88.88545,
+23.58946
+],
+"bbox": [
+88.7836,
+23.4856,
+89.0077,
+23.6919
+],
+"area_sqkm": 296.4,
+"pop": 339950,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.002.003",
+"bbs": "BD40180031",
+"name": "Damurhuda",
+"district": "Chuadanga",
+"division": "Khulna",
+"centroid": [
+88.73979,
+23.59207
+],
+"bbox": [
+88.6353,
+23.4781,
+88.8265,
+23.7014
+],
+"area_sqkm": 303.8,
+"pop": 316068,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.002.004",
+"bbs": "BD40180055",
+"name": "Jibannagar",
+"district": "Chuadanga",
+"division": "Khulna",
+"centroid": [
+88.85038,
+23.44296
+],
+"bbox": [
+88.7497,
+23.3692,
+88.9463,
+23.5159
+],
+"area_sqkm": 199.3,
+"pop": 188187,
+"pop_name": "Jiban Nagar"
+},
+{
+"pcode": "BGD.004.003.001",
+"bbs": "BD40410004",
+"name": "Abhaynagar",
+"district": "Jashore",
+"division": "Khulna",
+"centroid": [
+89.41968,
+23.0177
+],
+"bbox": [
+89.3046,
+22.9232,
+89.5621,
+23.115
+],
+"area_sqkm": 245.7,
+"pop": 285326,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.003.002",
+"bbs": "BD40410009",
+"name": "Bagharpara",
+"district": "Jashore",
+"division": "Khulna",
+"centroid": [
+89.33539,
+23.24253
+],
+"bbox": [
+89.2126,
+23.1344,
+89.431,
+23.3723
+],
+"area_sqkm": 272.9,
+"pop": 231365,
+"pop_name": "Bagher Para"
+},
+{
+"pcode": "BGD.004.003.003",
+"bbs": "BD40410011",
+"name": "Chaugachha",
+"district": "Jashore",
+"division": "Khulna",
+"centroid": [
+89.02343,
+23.26334
+],
+"bbox": [
+88.8913,
+23.1704,
+89.131,
+23.3749
+],
+"area_sqkm": 271.2,
+"pop": 243094,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.003.004",
+"bbs": "BD40410023",
+"name": "Jhikargachha",
+"district": "Jashore",
+"division": "Khulna",
+"centroid": [
+89.05428,
+23.06873
+],
+"bbox": [
+88.984,
+22.9288,
+89.1549,
+23.2109
+],
+"area_sqkm": 307.2,
+"pop": 316198,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.003.005",
+"bbs": "BD40410038",
+"name": "Keshabpur",
+"district": "Jashore",
+"division": "Khulna",
+"centroid": [
+89.23153,
+22.88037
+],
+"bbox": [
+89.1094,
+22.7954,
+89.3581,
+22.9455
+],
+"area_sqkm": 256.8,
+"pop": 272277,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.003.006",
+"bbs": "BD40410047",
+"name": "Jashore Sadar",
+"district": "Jashore",
+"division": "Khulna",
+"centroid": [
+89.21886,
+23.18248
+],
+"bbox": [
+89.1001,
+23.0713,
+89.3889,
+23.3266
+],
+"area_sqkm": 436.7,
+"pop": 826664,
+"pop_name": "Kotwali"
+},
+{
+"pcode": "BGD.004.003.007",
+"bbs": "BD40410061",
+"name": "Manirampur",
+"district": "Jashore",
+"division": "Khulna",
+"centroid": [
+89.21986,
+23.00646
+],
+"bbox": [
+89.0689,
+22.9167,
+89.3693,
+23.1071
+],
+"area_sqkm": 444.8,
+"pop": 436428,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.003.008",
+"bbs": "BD40410090",
+"name": "Sharsha",
+"district": "Jashore",
+"division": "Khulna",
+"centroid": [
+88.94103,
+23.04493
+],
+"bbox": [
+88.8449,
+22.9117,
+89.0127,
+23.2043
+],
+"area_sqkm": 341.0,
+"pop": 360865,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.004.001",
+"bbs": "BD40440014",
+"name": "Harinakundu",
+"district": "Jhenaidah",
+"division": "Khulna",
+"centroid": [
+89.07687,
+23.64351
+],
+"bbox": [
+88.9839,
+23.5489,
+89.1783,
+23.7719
+],
+"area_sqkm": 228.7,
+"pop": 218337,
+"pop_name": "Harinakunda"
+},
+{
+"pcode": "BGD.004.004.002",
+"bbs": "BD40440019",
+"name": "Jhenaidah Sadar",
+"district": "Jhenaidah",
+"division": "Khulna",
+"centroid": [
+89.15754,
+23.51639
+],
+"bbox": [
+88.941,
+23.4302,
+89.3236,
+23.5986
+],
+"area_sqkm": 466.9,
+"pop": 508603,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.004.003",
+"bbs": "BD40440033",
+"name": "Kaliganj",
+"district": "Jhenaidah",
+"division": "Khulna",
+"centroid": [
+89.15234,
+23.36959
+],
+"bbox": [
+89.0399,
+23.2751,
+89.2724,
+23.4683
+],
+"area_sqkm": 309.7,
+"pop": 303406,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.004.004",
+"bbs": "BD40440042",
+"name": "Kotchandpur",
+"district": "Jhenaidah",
+"division": "Khulna",
+"centroid": [
+89.00142,
+23.44497
+],
+"bbox": [
+88.9187,
+23.3707,
+89.0914,
+23.5363
+],
+"area_sqkm": 164.4,
+"pop": 143776,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.004.005",
+"bbs": "BD40440071",
+"name": "Maheshpur",
+"district": "Jhenaidah",
+"division": "Khulna",
+"centroid": [
+88.85979,
+23.32019
+],
+"bbox": [
+88.6962,
+23.2188,
+89.0347,
+23.4209
+],
+"area_sqkm": 419.1,
+"pop": 358677,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.004.006",
+"bbs": "BD40440080",
+"name": "Shailkupa",
+"district": "Jhenaidah",
+"division": "Khulna",
+"centroid": [
+89.24262,
+23.66362
+],
+"bbox": [
+89.1076,
+23.5659,
+89.3766,
+23.7647
+],
+"area_sqkm": 376.1,
+"pop": 377553,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.001",
+"bbs": "BD40470012",
+"name": "Batiaghata",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.51492,
+22.71334
+],
+"bbox": [
+89.3985,
+22.6082,
+89.6097,
+22.8103
+],
+"area_sqkm": 237.4,
+"pop": 203470,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.002",
+"bbs": "BD40470017",
+"name": "Dacope",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.53083,
+22.3003
+],
+"bbox": [
+89.4007,
+21.7134,
+89.6245,
+22.6496
+],
+"area_sqkm": 825.1,
+"pop": 139191,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.003",
+"bbs": "BD40470030",
+"name": "Dumuria",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.39803,
+22.80576
+],
+"bbox": [
+89.246,
+22.6568,
+89.5376,
+22.935
+],
+"area_sqkm": 456.1,
+"pop": 319868,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.004",
+"bbs": "BD40470040",
+"name": "Dighalia",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.56031,
+22.92534
+],
+"bbox": [
+89.4787,
+22.8509,
+89.6144,
+22.9929
+],
+"area_sqkm": 86.3,
+"pop": 104386,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.005",
+"bbs": "BD40470053",
+"name": "Koyra",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.31195,
+22.3949
+],
+"bbox": [
+89.2373,
+21.6961,
+89.5195,
+22.5224
+],
+"area_sqkm": 1217.9,
+"pop": 185422,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.006",
+"bbs": "BD40470064",
+"name": "Paikgachha",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.3402,
+22.59007
+],
+"bbox": [
+89.2355,
+22.4651,
+89.4612,
+22.7173
+],
+"area_sqkm": 378.3,
+"pop": 235058,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.007",
+"bbs": "BD40470069",
+"name": "Phultala",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.45417,
+22.94831
+],
+"bbox": [
+89.3853,
+22.9002,
+89.5195,
+23.0117
+],
+"area_sqkm": 76.8,
+"pop": 87593,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.008",
+"bbs": "BD40470075",
+"name": "Rupsa",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.63623,
+22.81923
+],
+"bbox": [
+89.554,
+22.752,
+89.7179,
+22.8871
+],
+"area_sqkm": 119.6,
+"pop": 183805,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.009",
+"bbs": "BD40470094",
+"name": "Terokhada",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.65512,
+22.91397
+],
+"bbox": [
+89.5644,
+22.8315,
+89.7551,
+22.9838
+],
+"area_sqkm": 189.4,
+"pop": 117494,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.005.010",
+"bbs": "BD40473300",
+"name": "Khulna City Corporation",
+"district": "Khulna",
+"division": "Khulna",
+"centroid": [
+89.54114,
+22.83732
+],
+"bbox": [
+89.4925,
+22.7671,
+89.5855,
+22.9093
+],
+"area_sqkm": 46.6,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.006.001",
+"bbs": "BD40500015",
+"name": "Bheramara",
+"district": "Kushtia",
+"division": "Khulna",
+"centroid": [
+88.98116,
+24.05628
+],
+"bbox": [
+88.9091,
+23.9866,
+89.0583,
+24.1312
+],
+"area_sqkm": 151.2,
+"pop": 219372,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.006.002",
+"bbs": "BD40500039",
+"name": "Daulatpur",
+"district": "Kushtia",
+"division": "Khulna",
+"centroid": [
+88.83582,
+24.03422
+],
+"bbox": [
+88.6937,
+23.8686,
+88.9703,
+24.2195
+],
+"area_sqkm": 482.3,
+"pop": 446683,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.006.003",
+"bbs": "BD40500063",
+"name": "Khoksa",
+"district": "Kushtia",
+"division": "Khulna",
+"centroid": [
+89.3004,
+23.81084
+],
+"bbox": [
+89.2436,
+23.7367,
+89.3638,
+23.8935
+],
+"area_sqkm": 106.6,
+"pop": 141441,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.006.004",
+"bbs": "BD40500071",
+"name": "Kumarkhali",
+"district": "Kushtia",
+"division": "Khulna",
+"centroid": [
+89.21034,
+23.85818
+],
+"bbox": [
+89.1377,
+23.7408,
+89.3174,
+23.9896
+],
+"area_sqkm": 267.9,
+"pop": 347554,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.006.005",
+"bbs": "BD40500079",
+"name": "Kushtia Sadar",
+"district": "Kushtia",
+"division": "Khulna",
+"centroid": [
+89.08979,
+23.82448
+],
+"bbox": [
+88.9883,
+23.6934,
+89.1925,
+23.9676
+],
+"area_sqkm": 319.7,
+"pop": 575570,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.006.006",
+"bbs": "BD40500094",
+"name": "Mirpur",
+"district": "Kushtia",
+"division": "Khulna",
+"centroid": [
+88.98617,
+23.89716
+],
+"bbox": [
+88.8583,
+23.7834,
+89.1017,
+24.0095
+],
+"area_sqkm": 310.1,
+"pop": 368671,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.007.001",
+"bbs": "BD40550057",
+"name": "Magura Sadar",
+"district": "Magura",
+"division": "Khulna",
+"centroid": [
+89.41243,
+23.45188
+],
+"bbox": [
+89.2876,
+23.3105,
+89.5242,
+23.5702
+],
+"area_sqkm": 401.6,
+"pop": 419891,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.007.002",
+"bbs": "BD40550066",
+"name": "Mohammadpur",
+"district": "Magura",
+"division": "Khulna",
+"centroid": [
+89.55069,
+23.40009
+],
+"bbox": [
+89.4796,
+23.2782,
+89.6205,
+23.5133
+],
+"area_sqkm": 226.4,
+"pop": 219609,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.007.003",
+"bbs": "BD40550085",
+"name": "Shalikha",
+"district": "Magura",
+"division": "Khulna",
+"centroid": [
+89.35927,
+23.34769
+],
+"bbox": [
+89.2441,
+23.2568,
+89.4911,
+23.4442
+],
+"area_sqkm": 229.2,
+"pop": 174068,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.007.004",
+"bbs": "BD40550095",
+"name": "Sreepur",
+"district": "Magura",
+"division": "Khulna",
+"centroid": [
+89.42412,
+23.59766
+],
+"bbox": [
+89.3384,
+23.5159,
+89.5395,
+23.6842
+],
+"area_sqkm": 185.1,
+"pop": 169861,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.008.001",
+"bbs": "BD40570047",
+"name": "Gangni",
+"district": "Meherpur",
+"division": "Khulna",
+"centroid": [
+88.77062,
+23.85752
+],
+"bbox": [
+88.6419,
+23.7361,
+88.8839,
+23.9753
+],
+"area_sqkm": 340.8,
+"pop": 320301,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.008.002",
+"bbs": "BD40570060",
+"name": "Mujibnagar",
+"district": "Meherpur",
+"division": "Khulna",
+"centroid": [
+88.62052,
+23.66804
+],
+"bbox": [
+88.5583,
+23.6002,
+88.7081,
+23.7461
+],
+"area_sqkm": 114.1,
+"pop": 104884,
+"pop_name": "Mujib Nagar"
+},
+{
+"pcode": "BGD.004.008.003",
+"bbs": "BD40570087",
+"name": "Meherpur Sadar",
+"district": "Meherpur",
+"division": "Khulna",
+"centroid": [
+88.66122,
+23.76546
+],
+"bbox": [
+88.5561,
+23.6667,
+88.7845,
+23.8769
+],
+"area_sqkm": 264.8,
+"pop": 271783,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.009.001",
+"bbs": "BD40650028",
+"name": "Kalia",
+"district": "Narail",
+"division": "Khulna",
+"centroid": [
+89.64163,
+23.02925
+],
+"bbox": [
+89.5017,
+22.9552,
+89.8034,
+23.1111
+],
+"area_sqkm": 300.8,
+"pop": 222518,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.009.002",
+"bbs": "BD40650052",
+"name": "Lohagara",
+"district": "Narail",
+"division": "Khulna",
+"centroid": [
+89.62418,
+23.20425
+],
+"bbox": [
+89.4779,
+23.08,
+89.7655,
+23.3214
+],
+"area_sqkm": 292.2,
+"pop": 225128,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.009.003",
+"bbs": "BD40650076",
+"name": "Narail Sadar",
+"district": "Narail",
+"division": "Khulna",
+"centroid": [
+89.4951,
+23.15494
+],
+"bbox": [
+89.3757,
+23.0311,
+89.6136,
+23.2873
+],
+"area_sqkm": 390.9,
+"pop": 262499,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.010.001",
+"bbs": "BD40870004",
+"name": "Ashashuni",
+"district": "Satkhira",
+"division": "Khulna",
+"centroid": [
+89.18685,
+22.5214
+],
+"bbox": [
+89.0433,
+22.3442,
+89.2856,
+22.6544
+],
+"area_sqkm": 372.8,
+"pop": 277232,
+"pop_name": "Assasuni"
+},
+{
+"pcode": "BGD.004.010.002",
+"bbs": "BD40870025",
+"name": "Debhata",
+"district": "Satkhira",
+"division": "Khulna",
+"centroid": [
+89.01419,
+22.59665
+],
+"bbox": [
+88.9383,
+22.5171,
+89.1053,
+22.6708
+],
+"area_sqkm": 172.2,
+"pop": 126061,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.010.003",
+"bbs": "BD40870043",
+"name": "Kalaroa",
+"district": "Satkhira",
+"division": "Khulna",
+"centroid": [
+89.03073,
+22.88053
+],
+"bbox": [
+88.8954,
+22.8075,
+89.1418,
+22.9462
+],
+"area_sqkm": 231.9,
+"pop": 244413,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.010.004",
+"bbs": "BD40870047",
+"name": "Kaliganj",
+"district": "Satkhira",
+"division": "Khulna",
+"centroid": [
+89.06252,
+22.44746
+],
+"bbox": [
+88.9723,
+22.319,
+89.1632,
+22.5661
+],
+"area_sqkm": 329.3,
+"pop": 281774,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.010.005",
+"bbs": "BD40870082",
+"name": "Satkhira Sadar",
+"district": "Satkhira",
+"division": "Khulna",
+"centroid": [
+89.0384,
+22.72019
+],
+"bbox": [
+88.9117,
+22.5871,
+89.1722,
+22.8298
+],
+"area_sqkm": 399.0,
+"pop": 497522,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.010.006",
+"bbs": "BD40870086",
+"name": "Shyamnagar",
+"district": "Satkhira",
+"division": "Khulna",
+"centroid": [
+89.12288,
+22.2966
+],
+"bbox": [
+89.0062,
+21.6527,
+89.3602,
+22.4042
+],
+"area_sqkm": 1486.2,
+"pop": 306639,
+"pop_name": null
+},
+{
+"pcode": "BGD.004.010.007",
+"bbs": "BD40870090",
+"name": "Tala",
+"district": "Satkhira",
+"division": "Khulna",
+"centroid": [
+89.21059,
+22.7399
+],
+"bbox": [
+89.0868,
+22.621,
+89.3318,
+22.8377
+],
+"area_sqkm": 338.6,
+"pop": 290204,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.001.001",
+"bbs": "BD45390007",
+"name": "Bakshiganj",
+"district": "Jamalpur",
+"division": "Mymensingh",
+"centroid": [
+89.85211,
+25.21438
+],
+"bbox": [
+89.7767,
+25.1074,
+89.9468,
+25.3081
+],
+"area_sqkm": 205.5,
+"pop": 260781,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.001.002",
+"bbs": "BD45390015",
+"name": "Dewanganj",
+"district": "Jamalpur",
+"division": "Mymensingh",
+"centroid": [
+89.76639,
+25.26806
+],
+"bbox": [
+89.6665,
+25.1083,
+89.8415,
+25.4353
+],
+"area_sqkm": 261.6,
+"pop": 279358,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.001.003",
+"bbs": "BD45390029",
+"name": "Islampur",
+"district": "Jamalpur",
+"division": "Mymensingh",
+"centroid": [
+89.76306,
+25.07564
+],
+"bbox": [
+89.6391,
+24.9747,
+89.9257,
+25.1634
+],
+"area_sqkm": 342.2,
+"pop": 292969,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.001.004",
+"bbs": "BD45390036",
+"name": "Jamalpur Sadar",
+"district": "Jamalpur",
+"division": "Mymensingh",
+"centroid": [
+90.01524,
+24.84276
+],
+"bbox": [
+89.8137,
+24.7228,
+90.2021,
+24.9607
+],
+"area_sqkm": 488.8,
+"pop": 636573,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.001.005",
+"bbs": "BD45390058",
+"name": "Madarganj",
+"district": "Jamalpur",
+"division": "Mymensingh",
+"centroid": [
+89.74179,
+24.88511
+],
+"bbox": [
+89.6638,
+24.7921,
+89.8349,
+24.979
+],
+"area_sqkm": 223.6,
+"pop": 286809,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.001.006",
+"bbs": "BD45390061",
+"name": "Melandaha",
+"district": "Jamalpur",
+"division": "Mymensingh",
+"centroid": [
+89.82799,
+24.95599
+],
+"bbox": [
+89.7024,
+24.8489,
+89.9134,
+25.0839
+],
+"area_sqkm": 268.7,
+"pop": 320717,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.001.007",
+"bbs": "BD45390085",
+"name": "Sarishabari",
+"district": "Jamalpur",
+"division": "Mymensingh",
+"centroid": [
+89.83061,
+24.72155
+],
+"bbox": [
+89.7211,
+24.5705,
+89.9321,
+24.846
+],
+"area_sqkm": 261.6,
+"pop": 318699,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.001",
+"bbs": "BD45610013",
+"name": "Bhaluka",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.3539,
+24.38162
+],
+"bbox": [
+90.2205,
+24.2776,
+90.5001,
+24.4811
+],
+"area_sqkm": 446.5,
+"pop": 590699,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.002",
+"bbs": "BD45610016",
+"name": "Dhobaura",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.52564,
+25.10132
+],
+"bbox": [
+90.4015,
+25.0097,
+90.62,
+25.178
+],
+"area_sqkm": 257.6,
+"pop": 215470,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.003",
+"bbs": "BD45610020",
+"name": "Fulbaria",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.25616,
+24.58684
+],
+"bbox": [
+90.13,
+24.4412,
+90.3602,
+24.7223
+],
+"area_sqkm": 396.6,
+"pop": 488571,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.004",
+"bbs": "BD45610022",
+"name": "Gafargaon",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.54993,
+24.39366
+],
+"bbox": [
+90.4413,
+24.2477,
+90.6521,
+24.5472
+],
+"area_sqkm": 397.5,
+"pop": 427578,
+"pop_name": "Gaffargaon"
+},
+{
+"pcode": "BGD.005.002.005",
+"bbs": "BD45610023",
+"name": "Gouripur",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.58615,
+24.75654
+],
+"bbox": [
+90.453,
+24.6373,
+90.725,
+24.8945
+],
+"area_sqkm": 282.9,
+"pop": 355188,
+"pop_name": "Gauripur"
+},
+{
+"pcode": "BGD.005.002.006",
+"bbs": "BD45610024",
+"name": "Haluaghat",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.35208,
+25.08434
+],
+"bbox": [
+90.2332,
+24.9868,
+90.4922,
+25.1976
+],
+"area_sqkm": 350.3,
+"pop": 298714,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.007",
+"bbs": "BD45610031",
+"name": "Ishwarganj",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.59951,
+24.64475
+],
+"bbox": [
+90.4627,
+24.559,
+90.7611,
+24.7271
+],
+"area_sqkm": 278.2,
+"pop": 402245,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.008",
+"bbs": "BD45610052",
+"name": "Mymensingh Sadar",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.34577,
+24.78467
+],
+"bbox": [
+90.1828,
+24.6377,
+90.5082,
+24.8969
+],
+"area_sqkm": 282.3,
+"pop": 859858,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.009",
+"bbs": "BD45610065",
+"name": "Muktagachha",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.20554,
+24.74427
+],
+"bbox": [
+90.0777,
+24.6041,
+90.3362,
+24.8592
+],
+"area_sqkm": 313.6,
+"pop": 453297,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.010",
+"bbs": "BD45610072",
+"name": "Nandail",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.67678,
+24.54947
+],
+"bbox": [
+90.5144,
+24.4669,
+90.8224,
+24.637
+],
+"area_sqkm": 327.2,
+"pop": 418727,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.011",
+"bbs": "BD45610081",
+"name": "Fulpur",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.35294,
+24.95294
+],
+"bbox": [
+90.2285,
+24.8595,
+90.5241,
+25.0223
+],
+"area_sqkm": 284.8,
+"pop": 664868,
+"pop_name": "Phulpur"
+},
+{
+"pcode": "BGD.005.002.012",
+"bbs": "BD45610088",
+"name": "Tarakanda",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.4634,
+24.86413
+],
+"bbox": [
+90.3421,
+24.7365,
+90.5551,
+24.9659
+],
+"area_sqkm": 281.0,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.013",
+"bbs": "BD45610094",
+"name": "Trishal",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.41044,
+24.5637
+],
+"bbox": [
+90.2941,
+24.451,
+90.5437,
+24.6786
+],
+"area_sqkm": 336.1,
+"pop": 453763,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.002.014",
+"bbs": "BD45614000",
+"name": "Mymensingh City Corporation",
+"district": "Mymensingh",
+"division": "Mymensingh",
+"centroid": [
+90.40581,
+24.74981
+],
+"bbox": [
+90.331,
+24.6809,
+90.4706,
+24.8053
+],
+"area_sqkm": 99.3,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.003.001",
+"bbs": "BD45720004",
+"name": "Atpara",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+90.87707,
+24.79396
+],
+"bbox": [
+90.7779,
+24.7236,
+90.9894,
+24.8663
+],
+"area_sqkm": 193.8,
+"pop": 151226,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.003.002",
+"bbs": "BD45720009",
+"name": "Barhatta",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+90.88506,
+24.92234
+],
+"bbox": [
+90.7658,
+24.8452,
+90.9988,
+25.0041
+],
+"area_sqkm": 221.2,
+"pop": 198270,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.003.003",
+"bbs": "BD45720018",
+"name": "Durgapur",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+90.68333,
+25.08937
+],
+"bbox": [
+90.5885,
+24.984,
+90.799,
+25.1975
+],
+"area_sqkm": 278.2,
+"pop": 245325,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.003.004",
+"bbs": "BD45720038",
+"name": "Khaliajuri",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+91.12182,
+24.70498
+],
+"bbox": [
+90.9998,
+24.6025,
+91.2434,
+24.8406
+],
+"area_sqkm": 292.7,
+"pop": 111536,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.003.005",
+"bbs": "BD45720040",
+"name": "Kalmakanda",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+90.85756,
+25.07721
+],
+"bbox": [
+90.7453,
+24.9569,
+90.9742,
+25.1862
+],
+"area_sqkm": 382.0,
+"pop": 304287,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.003.006",
+"bbs": "BD45720047",
+"name": "Kendua",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+90.80217,
+24.67804
+],
+"bbox": [
+90.6938,
+24.5746,
+90.9172,
+24.7808
+],
+"area_sqkm": 311.2,
+"pop": 309468,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.003.007",
+"bbs": "BD45720056",
+"name": "Madan",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+90.96699,
+24.67829
+],
+"bbox": [
+90.8493,
+24.6014,
+91.0721,
+24.7525
+],
+"area_sqkm": 226.3,
+"pop": 160842,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.003.008",
+"bbs": "BD45720063",
+"name": "Mohanganj",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+91.02336,
+24.82791
+],
+"bbox": [
+90.9145,
+24.7404,
+91.1297,
+24.9081
+],
+"area_sqkm": 242.3,
+"pop": 188406,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.003.009",
+"bbs": "BD45720074",
+"name": "Netrakona Sadar",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+90.73811,
+24.88719
+],
+"bbox": [
+90.6461,
+24.7602,
+90.8411,
+25.0273
+],
+"area_sqkm": 334.6,
+"pop": 405375,
+"pop_name": "Netrokona Sadar"
+},
+{
+"pcode": "BGD.005.003.010",
+"bbs": "BD45720083",
+"name": "Purbadhala",
+"district": "Netrakona",
+"division": "Mymensingh",
+"centroid": [
+90.60294,
+24.93402
+],
+"bbox": [
+90.493,
+24.7914,
+90.7282,
+25.0456
+],
+"area_sqkm": 317.1,
+"pop": 330717,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.004.001",
+"bbs": "BD45890037",
+"name": "Jhenaigati",
+"district": "Sherpur",
+"division": "Mymensingh",
+"centroid": [
+90.05418,
+25.18216
+],
+"bbox": [
+89.9702,
+25.0695,
+90.1342,
+25.2745
+],
+"area_sqkm": 202.8,
+"pop": 158080,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.004.002",
+"bbs": "BD45890067",
+"name": "Nakla",
+"district": "Sherpur",
+"division": "Mymensingh",
+"centroid": [
+90.18478,
+24.95798
+],
+"bbox": [
+90.1148,
+24.8831,
+90.2591,
+25.035
+],
+"area_sqkm": 171.2,
+"pop": 191411,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.004.003",
+"bbs": "BD45890070",
+"name": "Nalitabari",
+"district": "Sherpur",
+"division": "Mymensingh",
+"centroid": [
+90.18424,
+25.11717
+],
+"bbox": [
+90.0726,
+25.0184,
+90.3124,
+25.2255
+],
+"area_sqkm": 332.9,
+"pop": 236750,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.004.004",
+"bbs": "BD45890088",
+"name": "Sherpur Sadar",
+"district": "Sherpur",
+"division": "Mymensingh",
+"centroid": [
+90.02164,
+24.99084
+],
+"bbox": [
+89.8834,
+24.9035,
+90.1355,
+25.0867
+],
+"area_sqkm": 351.5,
+"pop": 527218,
+"pop_name": null
+},
+{
+"pcode": "BGD.005.004.005",
+"bbs": "BD45890090",
+"name": "Sreebardi",
+"district": "Sherpur",
+"division": "Mymensingh",
+"centroid": [
+89.95705,
+25.16452
+],
+"bbox": [
+89.8854,
+25.0521,
+90.0522,
+25.3037
+],
+"area_sqkm": 267.8,
+"pop": 265967,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.001",
+"bbs": "BD50100006",
+"name": "Adamdighi",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.05968,
+24.80009
+],
+"bbox": [
+88.9631,
+24.7155,
+89.1685,
+24.8738
+],
+"area_sqkm": 170.6,
+"pop": 194161,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.002",
+"bbs": "BD50100020",
+"name": "Bogura Sadar",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.35606,
+24.8954
+],
+"bbox": [
+89.2665,
+24.8167,
+89.4382,
+24.9862
+],
+"area_sqkm": 178.1,
+"pop": 655257,
+"pop_name": "Bogra Sadar"
+},
+{
+"pcode": "BGD.006.001.003",
+"bbs": "BD50100027",
+"name": "Dhunat",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.55016,
+24.6826
+],
+"bbox": [
+89.4606,
+24.5452,
+89.661,
+24.7981
+],
+"area_sqkm": 251.9,
+"pop": 302078,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.004",
+"bbs": "BD50100033",
+"name": "Dupchachia",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.13984,
+24.88237
+],
+"bbox": [
+89.0755,
+24.7989,
+89.21,
+24.9699
+],
+"area_sqkm": 165.5,
+"pop": 185987,
+"pop_name": "Dhupchanchia"
+},
+{
+"pcode": "BGD.006.001.005",
+"bbs": "BD50100040",
+"name": "Gabtali",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.46483,
+24.88724
+],
+"bbox": [
+89.3699,
+24.7594,
+89.5522,
+25.0249
+],
+"area_sqkm": 244.0,
+"pop": 337523,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.006",
+"bbs": "BD50100054",
+"name": "Kahaloo",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.25142,
+24.83251
+],
+"bbox": [
+89.1524,
+24.712,
+89.3203,
+24.9422
+],
+"area_sqkm": 237.8,
+"pop": 243371,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.007",
+"bbs": "BD50100067",
+"name": "Nandigram",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.22716,
+24.68118
+],
+"bbox": [
+89.1293,
+24.5794,
+89.3433,
+24.7967
+],
+"area_sqkm": 272.0,
+"pop": 185916,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.008",
+"bbs": "BD50100081",
+"name": "Sariakandi",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.61656,
+24.87891
+],
+"bbox": [
+89.5107,
+24.7372,
+89.7529,
+25.0497
+],
+"area_sqkm": 416.3,
+"pop": 293527,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.009",
+"bbs": "BD50100085",
+"name": "Shajahanpur",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.37556,
+24.76022
+],
+"bbox": [
+89.2759,
+24.6863,
+89.4934,
+24.8387
+],
+"area_sqkm": 221.3,
+"pop": 342147,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.010",
+"bbs": "BD50100088",
+"name": "Sherpur",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.42257,
+24.62868
+],
+"bbox": [
+89.323,
+24.5351,
+89.5336,
+24.7253
+],
+"area_sqkm": 297.0,
+"pop": 373316,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.011",
+"bbs": "BD50100094",
+"name": "Shibganj",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.30649,
+25.01683
+],
+"bbox": [
+89.1769,
+24.9112,
+89.4562,
+25.1227
+],
+"area_sqkm": 315.7,
+"pop": 389155,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.001.012",
+"bbs": "BD50100095",
+"name": "Sonatala",
+"district": "Bogura",
+"division": "Rajshahi",
+"centroid": [
+89.51418,
+24.99736
+],
+"bbox": [
+89.4387,
+24.9156,
+89.6026,
+25.065
+],
+"area_sqkm": 160.0,
+"pop": 199949,
+"pop_name": "Sonatola"
+},
+{
+"pcode": "BGD.006.002.001",
+"bbs": "BD50380013",
+"name": "Akkelpur",
+"district": "Joypurhat",
+"division": "Rajshahi",
+"centroid": [
+89.04203,
+24.93349
+],
+"bbox": [
+88.9896,
+24.8498,
+89.1031,
+25.0466
+],
+"area_sqkm": 140.5,
+"pop": 140338,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.002.002",
+"bbs": "BD50380047",
+"name": "Joypurhat Sadar",
+"district": "Joypurhat",
+"division": "Rajshahi",
+"centroid": [
+89.02147,
+25.10763
+],
+"bbox": [
+88.92,
+25.0214,
+89.1695,
+25.211
+],
+"area_sqkm": 236.3,
+"pop": 312941,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.002.003",
+"bbs": "BD50380058",
+"name": "Kalai",
+"district": "Joypurhat",
+"division": "Rajshahi",
+"centroid": [
+89.19884,
+25.07808
+],
+"bbox": [
+89.127,
+24.9803,
+89.283,
+25.1776
+],
+"area_sqkm": 166.1,
+"pop": 152138,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.002.004",
+"bbs": "BD50380061",
+"name": "Khetlal",
+"district": "Joypurhat",
+"division": "Rajshahi",
+"centroid": [
+89.11767,
+25.02339
+],
+"bbox": [
+89.0365,
+24.9423,
+89.1908,
+25.1271
+],
+"area_sqkm": 143.3,
+"pop": 95277,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.002.005",
+"bbs": "BD50380074",
+"name": "Panchbibi",
+"district": "Joypurhat",
+"division": "Rajshahi",
+"centroid": [
+89.07169,
+25.20509
+],
+"bbox": [
+88.94,
+25.1311,
+89.2085,
+25.2768
+],
+"area_sqkm": 280.2,
+"pop": 246337,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.001",
+"bbs": "BD50640003",
+"name": "Atrai",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.98907,
+24.62478
+],
+"bbox": [
+88.8108,
+24.534,
+89.1069,
+24.7057
+],
+"area_sqkm": 262.3,
+"pop": 198649,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.002",
+"bbs": "BD50640006",
+"name": "Badalgachhi",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.94254,
+24.96745
+],
+"bbox": [
+88.8515,
+24.883,
+89.0191,
+25.0562
+],
+"area_sqkm": 212.2,
+"pop": 208524,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.003",
+"bbs": "BD50640028",
+"name": "Dhamoirhat",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.82419,
+25.13021
+],
+"bbox": [
+88.6666,
+25.018,
+88.9453,
+25.2135
+],
+"area_sqkm": 300.2,
+"pop": 192694,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.004",
+"bbs": "BD50640047",
+"name": "Manda",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.71199,
+24.7463
+],
+"bbox": [
+88.5899,
+24.6212,
+88.8528,
+24.8774
+],
+"area_sqkm": 413.7,
+"pop": 357440,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.005",
+"bbs": "BD50640050",
+"name": "Mahadebpur",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.76366,
+24.92184
+],
+"bbox": [
+88.6346,
+24.8064,
+88.8821,
+25.0165
+],
+"area_sqkm": 391.9,
+"pop": 309497,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.006",
+"bbs": "BD50640060",
+"name": "Naogaon Sadar",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.89803,
+24.81201
+],
+"bbox": [
+88.7869,
+24.7196,
+89.007,
+24.9156
+],
+"area_sqkm": 277.2,
+"pop": 445815,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.007",
+"bbs": "BD50640069",
+"name": "Niamatpur",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.55021,
+24.83045
+],
+"bbox": [
+88.3823,
+24.6807,
+88.6644,
+24.9779
+],
+"area_sqkm": 450.5,
+"pop": 260855,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.008",
+"bbs": "BD50640075",
+"name": "Patnitala",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.71462,
+25.07749
+],
+"bbox": [
+88.5744,
+24.9874,
+88.9083,
+25.2053
+],
+"area_sqkm": 379.5,
+"pop": 246385,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.009",
+"bbs": "BD50640079",
+"name": "Porsha",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.51734,
+24.99494
+],
+"bbox": [
+88.3938,
+24.9055,
+88.6449,
+25.0877
+],
+"area_sqkm": 258.7,
+"pop": 137132,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.010",
+"bbs": "BD50640085",
+"name": "Raninagar",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+89.02015,
+24.71173
+],
+"bbox": [
+88.8454,
+24.6372,
+89.1496,
+24.792
+],
+"area_sqkm": 246.6,
+"pop": 179118,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.003.011",
+"bbs": "BD50640086",
+"name": "Sapahar",
+"district": "Naogaon",
+"division": "Rajshahi",
+"centroid": [
+88.53082,
+25.1194
+],
+"bbox": [
+88.4371,
+25.0112,
+88.6267,
+25.213
+],
+"area_sqkm": 244.1,
+"pop": 174920,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.004.001",
+"bbs": "BD50690009",
+"name": "Bagatipara",
+"district": "Natore",
+"division": "Rajshahi",
+"centroid": [
+88.9479,
+24.31325
+],
+"bbox": [
+88.8448,
+24.2467,
+89.0438,
+24.3642
+],
+"area_sqkm": 139.3,
+"pop": 138564,
+"pop_name": "Bagati Para"
+},
+{
+"pcode": "BGD.006.004.002",
+"bbs": "BD50690015",
+"name": "Baraigram",
+"district": "Natore",
+"division": "Rajshahi",
+"centroid": [
+89.14997,
+24.27324
+],
+"bbox": [
+89.0207,
+24.1606,
+89.2907,
+24.3561
+],
+"area_sqkm": 307.7,
+"pop": 307658,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.004.003",
+"bbs": "BD50690041",
+"name": "Gurudaspur",
+"district": "Natore",
+"division": "Rajshahi",
+"centroid": [
+89.20539,
+24.37373
+],
+"bbox": [
+89.0674,
+24.3051,
+89.3209,
+24.4436
+],
+"area_sqkm": 200.6,
+"pop": 227880,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.004.004",
+"bbs": "BD50690044",
+"name": "Lalpur",
+"district": "Natore",
+"division": "Rajshahi",
+"centroid": [
+88.98572,
+24.19979
+],
+"bbox": [
+88.8617,
+24.1063,
+89.1183,
+24.2934
+],
+"area_sqkm": 323.2,
+"pop": 298490,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.004.005",
+"bbs": "BD50690055",
+"name": "Naldanga",
+"district": "Natore",
+"division": "Rajshahi",
+"centroid": [
+88.97561,
+24.506
+],
+"bbox": [
+88.8814,
+24.4399,
+89.0657,
+24.5856
+],
+"area_sqkm": 175.6,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.004.006",
+"bbs": "BD50690063",
+"name": "Natore Sadar",
+"district": "Natore",
+"division": "Rajshahi",
+"centroid": [
+88.98996,
+24.3971
+],
+"bbox": [
+88.8503,
+24.3223,
+89.1063,
+24.4692
+],
+"area_sqkm": 229.4,
+"pop": 469455,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.004.007",
+"bbs": "BD50690091",
+"name": "Singra",
+"district": "Natore",
+"division": "Rajshahi",
+"centroid": [
+89.18431,
+24.52441
+],
+"bbox": [
+89.0394,
+24.4031,
+89.3378,
+24.6883
+],
+"area_sqkm": 529.4,
+"pop": 398275,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.005.001",
+"bbs": "BD50700018",
+"name": "Bholahat",
+"district": "Chapainababganj",
+"division": "Rajshahi",
+"centroid": [
+88.20974,
+24.89728
+],
+"bbox": [
+88.1375,
+24.8092,
+88.2646,
+24.9617
+],
+"area_sqkm": 124.1,
+"pop": 111279,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.005.002",
+"bbs": "BD50700037",
+"name": "Gomastapur",
+"district": "Chapainababganj",
+"division": "Rajshahi",
+"centroid": [
+88.35541,
+24.85859
+],
+"bbox": [
+88.2208,
+24.7422,
+88.4947,
+24.9699
+],
+"area_sqkm": 318.9,
+"pop": 305289,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.005.003",
+"bbs": "BD50700056",
+"name": "Nachole",
+"district": "Chapainababganj",
+"division": "Rajshahi",
+"centroid": [
+88.39632,
+24.72706
+],
+"bbox": [
+88.2726,
+24.6333,
+88.5123,
+24.8399
+],
+"area_sqkm": 283.3,
+"pop": 155945,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.005.004",
+"bbs": "BD50700066",
+"name": "Chapainawabganj Sadar",
+"district": "Chapainababganj",
+"division": "Rajshahi",
+"centroid": [
+88.25785,
+24.56525
+],
+"bbox": [
+88.086,
+24.4162,
+88.4236,
+24.717
+],
+"area_sqkm": 439.1,
+"pop": 600686,
+"pop_name": "Nawabganj Sadar"
+},
+{
+"pcode": "BGD.006.005.005",
+"bbs": "BD50700088",
+"name": "Shibganj",
+"district": "Chapainababganj",
+"division": "Rajshahi",
+"centroid": [
+88.15497,
+24.70503
+],
+"bbox": [
+88.0086,
+24.572,
+88.2988,
+24.8673
+],
+"area_sqkm": 525.2,
+"pop": 663774,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.006.001",
+"bbs": "BD50760005",
+"name": "Atgharia",
+"district": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.28275,
+24.10742
+],
+"bbox": [
+89.162,
+24.0405,
+89.4224,
+24.1981
+],
+"area_sqkm": 181.9,
+"pop": 174653,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.006.002",
+"bbs": "BD50760016",
+"name": "Bera",
+"district": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.65718,
+23.94252
+],
+"bbox": [
+89.5846,
+23.8093,
+89.7358,
+24.0986
+],
+"area_sqkm": 266.9,
+"pop": 273481,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.006.003",
+"bbs": "BD50760019",
+"name": "Bhangura",
+"district": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.39639,
+24.23893
+],
+"bbox": [
+89.3232,
+24.1363,
+89.4791,
+24.342
+],
+"area_sqkm": 134.8,
+"pop": 151445,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.006.004",
+"bbs": "BD50760022",
+"name": "Chatmohar",
+"district": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.30322,
+24.2241
+],
+"bbox": [
+89.1919,
+24.102,
+89.3925,
+24.3539
+],
+"area_sqkm": 305.4,
+"pop": 342435,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.006.005",
+"bbs": "BD50760033",
+"name": "Faridpur",
+"district": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.44948,
+24.15813
+],
+"bbox": [
+89.3597,
+24.0871,
+89.5388,
+24.2193
+],
+"area_sqkm": 139.8,
+"pop": 130768,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.006.006",
+"bbs": "BD50760039",
+"name": "Ishwardi",
+"district": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.09434,
+24.08017
+],
+"bbox": [
+88.9953,
+23.9628,
+89.1893,
+24.1717
+],
+"area_sqkm": 269.2,
+"pop": 321618,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.006.007",
+"bbs": "BD50760055",
+"name": "Pabna Sadar",
+"district": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.28112,
+23.99489
+],
+"bbox": [
+89.1376,
+23.879,
+89.4197,
+24.0937
+],
+"area_sqkm": 430.0,
+"pop": 711571,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.006.008",
+"bbs": "BD50760072",
+"name": "Santhia",
+"district": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.5159,
+24.04343
+],
+"bbox": [
+89.4036,
+23.9563,
+89.6266,
+24.1427
+],
+"area_sqkm": 330.7,
+"pop": 431293,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.006.009",
+"bbs": "BD50760083",
+"name": "Sujanagar",
+"district": "Pabna",
+"division": "Rajshahi",
+"centroid": [
+89.51401,
+23.89783
+],
+"bbox": [
+89.3785,
+23.8063,
+89.6439,
+23.9993
+],
+"area_sqkm": 333.1,
+"pop": 295423,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.007.001",
+"bbs": "BD50810010",
+"name": "Bagha",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.83398,
+24.20595
+],
+"bbox": [
+88.7345,
+24.1141,
+88.9191,
+24.3154
+],
+"area_sqkm": 185.7,
+"pop": 191596,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.007.002",
+"bbs": "BD50810012",
+"name": "Bagmara",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.80923,
+24.59364
+],
+"bbox": [
+88.6724,
+24.5054,
+88.9644,
+24.6894
+],
+"area_sqkm": 366.2,
+"pop": 377269,
+"pop_name": "Baghmara"
+},
+{
+"pcode": "BGD.006.007.003",
+"bbs": "BD50810025",
+"name": "Charghat",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.77526,
+24.30115
+],
+"bbox": [
+88.6667,
+24.228,
+88.8611,
+24.3741
+],
+"area_sqkm": 174.1,
+"pop": 223484,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.007.004",
+"bbs": "BD50810031",
+"name": "Durgapur",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.7609,
+24.46828
+],
+"bbox": [
+88.665,
+24.3834,
+88.8601,
+24.5327
+],
+"area_sqkm": 199.5,
+"pop": 197780,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.007.005",
+"bbs": "BD50810034",
+"name": "Godagari",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.41492,
+24.48311
+],
+"bbox": [
+88.2918,
+24.3635,
+88.5523,
+24.6032
+],
+"area_sqkm": 490.2,
+"pop": 378776,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.007.006",
+"bbs": "BD50810053",
+"name": "Mohanpur",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.64079,
+24.55475
+],
+"bbox": [
+88.5694,
+24.4762,
+88.7148,
+24.6365
+],
+"area_sqkm": 161.9,
+"pop": 181501,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.007.007",
+"bbs": "BD50810072",
+"name": "Paba",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.60034,
+24.40225
+],
+"bbox": [
+88.4691,
+24.2934,
+88.7123,
+24.5132
+],
+"area_sqkm": 304.9,
+"pop": 364470,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.007.008",
+"bbs": "BD50810082",
+"name": "Puthia",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.82736,
+24.41149
+],
+"bbox": [
+88.6995,
+24.3333,
+88.9285,
+24.5222
+],
+"area_sqkm": 196.1,
+"pop": 218538,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.007.009",
+"bbs": "BD50810094",
+"name": "Tanore",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.53091,
+24.61986
+],
+"bbox": [
+88.398,
+24.4828,
+88.6344,
+24.7203
+],
+"area_sqkm": 297.2,
+"pop": 202374,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.007.010",
+"bbs": "BD50816600",
+"name": "Rajshahi City Corporation",
+"district": "Rajshahi",
+"division": "Rajshahi",
+"centroid": [
+88.60875,
+24.38077
+],
+"bbox": [
+88.5416,
+24.3495,
+88.6661,
+24.417
+],
+"area_sqkm": 46.5,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.008.001",
+"bbs": "BD50880011",
+"name": "Belkuchi",
+"district": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.70148,
+24.29793
+],
+"bbox": [
+89.6156,
+24.2144,
+89.7927,
+24.3788
+],
+"area_sqkm": 164.5,
+"pop": 396987,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.008.002",
+"bbs": "BD50880027",
+"name": "Chouhali",
+"district": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.75744,
+24.13945
+],
+"bbox": [
+89.678,
+24.0116,
+89.8263,
+24.2873
+],
+"area_sqkm": 253.4,
+"pop": 157055,
+"pop_name": "Chauhali"
+},
+{
+"pcode": "BGD.006.008.003",
+"bbs": "BD50880044",
+"name": "Kamarkhanda",
+"district": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.64226,
+24.37751
+],
+"bbox": [
+89.5825,
+24.3017,
+89.6977,
+24.454
+],
+"area_sqkm": 92.1,
+"pop": 143944,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.008.004",
+"bbs": "BD50880050",
+"name": "Kazipur",
+"district": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.68891,
+24.67159
+],
+"bbox": [
+89.546,
+24.5499,
+89.801,
+24.7825
+],
+"area_sqkm": 372.4,
+"pop": 268936,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.008.005",
+"bbs": "BD50880061",
+"name": "Rayganj",
+"district": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.51526,
+24.49221
+],
+"bbox": [
+89.3894,
+24.4094,
+89.6229,
+24.5635
+],
+"area_sqkm": 265.0,
+"pop": 364847,
+"pop_name": "Royganj"
+},
+{
+"pcode": "BGD.006.008.006",
+"bbs": "BD50880067",
+"name": "Shahjadpur",
+"district": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.63072,
+24.16297
+],
+"bbox": [
+89.5144,
+24.0585,
+89.7649,
+24.2676
+],
+"area_sqkm": 324.6,
+"pop": 644419,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.008.007",
+"bbs": "BD50880078",
+"name": "Sirajganj Sadar",
+"district": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.68961,
+24.49427
+],
+"bbox": [
+89.5986,
+24.3545,
+89.7903,
+24.6155
+],
+"area_sqkm": 325.5,
+"pop": 613241,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.008.008",
+"bbs": "BD50880089",
+"name": "Tarash",
+"district": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.3578,
+24.44537
+],
+"bbox": [
+89.248,
+24.3377,
+89.4547,
+24.5635
+],
+"area_sqkm": 300.1,
+"pop": 224154,
+"pop_name": null
+},
+{
+"pcode": "BGD.006.008.009",
+"bbs": "BD50880094",
+"name": "Ullapara",
+"district": "Sirajganj",
+"division": "Rajshahi",
+"centroid": [
+89.51823,
+24.32785
+],
+"bbox": [
+89.3964,
+24.1985,
+89.6414,
+24.4391
+],
+"area_sqkm": 414.3,
+"pop": 629080,
+"pop_name": "Ullah Para"
+},
+{
+"pcode": "BGD.007.001.001",
+"bbs": "BD55270010",
+"name": "Birampur",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.96318,
+25.37989
+],
+"bbox": [
+88.8379,
+25.301,
+89.0777,
+25.4909
+],
+"area_sqkm": 214.7,
+"pop": 186369,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.002",
+"bbs": "BD55270012",
+"name": "Birganj",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.62578,
+25.92942
+],
+"bbox": [
+88.4923,
+25.8064,
+88.7351,
+26.0641
+],
+"area_sqkm": 414.7,
+"pop": 360289,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.003",
+"bbs": "BD55270017",
+"name": "Birol",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.54734,
+25.647
+],
+"bbox": [
+88.4445,
+25.5083,
+88.6452,
+25.7657
+],
+"area_sqkm": 350.3,
+"pop": 275969,
+"pop_name": "Biral"
+},
+{
+"pcode": "BGD.007.001.004",
+"bbs": "BD55270021",
+"name": "Bochaganj",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.45332,
+25.78621
+],
+"bbox": [
+88.3826,
+25.6645,
+88.528,
+25.9082
+],
+"area_sqkm": 223.2,
+"pop": 169073,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.005",
+"bbs": "BD55270030",
+"name": "Chirirbandar",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.78325,
+25.66681
+],
+"bbox": [
+88.6959,
+25.5164,
+88.8766,
+25.8056
+],
+"area_sqkm": 315.4,
+"pop": 309454,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.006",
+"bbs": "BD55270038",
+"name": "Fulbari",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.90087,
+25.47143
+],
+"bbox": [
+88.8019,
+25.3893,
+88.9892,
+25.5634
+],
+"area_sqkm": 233.0,
+"pop": 196687,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.007",
+"bbs": "BD55270043",
+"name": "Ghoraghat",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+89.21475,
+25.28733
+],
+"bbox": [
+89.1353,
+25.2229,
+89.3032,
+25.373
+],
+"area_sqkm": 152.6,
+"pop": 129452,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.008",
+"bbs": "BD55270047",
+"name": "Hakimpur",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+89.06128,
+25.29278
+],
+"bbox": [
+88.9732,
+25.2406,
+89.15,
+25.3497
+],
+"area_sqkm": 101.0,
+"pop": 99182,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.009",
+"bbs": "BD55270056",
+"name": "Kaharole",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.5985,
+25.80246
+],
+"bbox": [
+88.5001,
+25.7394,
+88.7241,
+25.8838
+],
+"area_sqkm": 205.8,
+"pop": 166954,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.010",
+"bbs": "BD55270060",
+"name": "Khansama",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.7646,
+25.8717
+],
+"bbox": [
+88.7029,
+25.7798,
+88.8445,
+26.0184
+],
+"area_sqkm": 179.9,
+"pop": 188346,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.011",
+"bbs": "BD55270064",
+"name": "Dinajpur Sadar",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.67574,
+25.60835
+],
+"bbox": [
+88.5669,
+25.4712,
+88.7702,
+25.7905
+],
+"area_sqkm": 354.8,
+"pop": 532297,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.001.012",
+"bbs": "BD55270069",
+"name": "Nababganj",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+89.09056,
+25.42089
+],
+"bbox": [
+88.9806,
+25.2998,
+89.2168,
+25.5608
+],
+"area_sqkm": 316.7,
+"pop": 247346,
+"pop_name": "Nawabganj"
+},
+{
+"pcode": "BGD.007.001.013",
+"bbs": "BD55270077",
+"name": "Parbatipur",
+"district": "Dinajpur",
+"division": "Rangpur",
+"centroid": [
+88.92297,
+25.61977
+],
+"bbox": [
+88.814,
+25.5074,
+89.1049,
+25.7773
+],
+"area_sqkm": 396.5,
+"pop": 394123,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.002.001",
+"bbs": "BD55320021",
+"name": "Fulchhari",
+"district": "Gaibandha",
+"division": "Rangpur",
+"centroid": [
+89.65326,
+25.25379
+],
+"bbox": [
+89.5593,
+25.0912,
+89.7569,
+25.3857
+],
+"area_sqkm": 310.7,
+"pop": 192103,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.002.002",
+"bbs": "BD55320024",
+"name": "Gaibandha Sadar",
+"district": "Gaibandha",
+"division": "Rangpur",
+"centroid": [
+89.56562,
+25.35002
+],
+"bbox": [
+89.4268,
+25.22,
+89.7444,
+25.4467
+],
+"area_sqkm": 324.3,
+"pop": 468018,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.002.003",
+"bbs": "BD55320030",
+"name": "Gobindaganj",
+"district": "Gaibandha",
+"division": "Rangpur",
+"centroid": [
+89.36973,
+25.15773
+],
+"bbox": [
+89.1842,
+25.0427,
+89.5317,
+25.2538
+],
+"area_sqkm": 461.6,
+"pop": 551352,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.002.004",
+"bbs": "BD55320067",
+"name": "Palashbari",
+"district": "Gaibandha",
+"division": "Rangpur",
+"centroid": [
+89.39175,
+25.26506
+],
+"bbox": [
+89.2563,
+25.1989,
+89.5297,
+25.3136
+],
+"area_sqkm": 185.5,
+"pop": 246772,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.002.005",
+"bbs": "BD55320082",
+"name": "Sadullapur",
+"district": "Gaibandha",
+"division": "Rangpur",
+"centroid": [
+89.42569,
+25.39485
+],
+"bbox": [
+89.3323,
+25.2923,
+89.5093,
+25.5078
+],
+"area_sqkm": 228.6,
+"pop": 297142,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.002.006",
+"bbs": "BD55320088",
+"name": "Saghata",
+"district": "Gaibandha",
+"division": "Rangpur",
+"centroid": [
+89.56345,
+25.12519
+],
+"bbox": [
+89.4854,
+25.0361,
+89.6567,
+25.2383
+],
+"area_sqkm": 233.4,
+"pop": 273941,
+"pop_name": "Saghatta"
+},
+{
+"pcode": "BGD.007.002.007",
+"bbs": "BD55320091",
+"name": "Sundarganj",
+"district": "Gaibandha",
+"division": "Rangpur",
+"centroid": [
+89.56183,
+25.51016
+],
+"bbox": [
+89.4011,
+25.3973,
+89.7042,
+25.644
+],
+"area_sqkm": 406.4,
+"pop": 516341,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.003.001",
+"bbs": "BD55490006",
+"name": "Bhurungamari",
+"district": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.69361,
+26.11597
+],
+"bbox": [
+89.5908,
+26.0265,
+89.7989,
+26.2345
+],
+"area_sqkm": 230.1,
+"pop": 262803,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.003.002",
+"bbs": "BD55490008",
+"name": "Rajibpur",
+"district": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.76418,
+25.4443
+],
+"bbox": [
+89.6879,
+25.3745,
+89.8348,
+25.5214
+],
+"area_sqkm": 113.7,
+"pop": 81402,
+"pop_name": "Char Rajibpur"
+},
+{
+"pcode": "BGD.007.003.003",
+"bbs": "BD55490009",
+"name": "Chilmari",
+"district": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.71821,
+25.56394
+],
+"bbox": [
+89.6253,
+25.4474,
+89.8044,
+25.6624
+],
+"area_sqkm": 243.6,
+"pop": 126189,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.003.004",
+"bbs": "BD55490018",
+"name": "Phulbari",
+"district": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.57138,
+25.94797
+],
+"bbox": [
+89.4745,
+25.8741,
+89.6554,
+26.0375
+],
+"area_sqkm": 162.1,
+"pop": 176129,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.003.005",
+"bbs": "BD55490052",
+"name": "Kurigram Sadar",
+"district": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.69145,
+25.82726
+],
+"bbox": [
+89.5715,
+25.7481,
+89.8347,
+25.9166
+],
+"area_sqkm": 274.0,
+"pop": 364887,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.003.006",
+"bbs": "BD55490061",
+"name": "Nageshwari",
+"district": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.73937,
+25.95983
+],
+"bbox": [
+89.5921,
+25.8515,
+89.8869,
+26.0725
+],
+"area_sqkm": 415.6,
+"pop": 467995,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.003.007",
+"bbs": "BD55490077",
+"name": "Rajarhat",
+"district": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.5416,
+25.78741
+],
+"bbox": [
+89.4505,
+25.7169,
+89.6289,
+25.8885
+],
+"area_sqkm": 163.3,
+"pop": 188895,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.003.008",
+"bbs": "BD55490079",
+"name": "Roumari",
+"district": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.82802,
+25.59291
+],
+"bbox": [
+89.7711,
+25.4416,
+89.882,
+25.7197
+],
+"area_sqkm": 200.0,
+"pop": 224981,
+"pop_name": "Raumari"
+},
+{
+"pcode": "BGD.007.003.009",
+"bbs": "BD55490094",
+"name": "Ulipur",
+"district": "Kurigram",
+"division": "Rangpur",
+"centroid": [
+89.66865,
+25.68966
+],
+"bbox": [
+89.5078,
+25.5555,
+89.8413,
+25.8196
+],
+"area_sqkm": 464.9,
+"pop": 416380,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.004.001",
+"bbs": "BD55520002",
+"name": "Aditmari",
+"district": "Lalmonirhat",
+"division": "Rangpur",
+"centroid": [
+89.36809,
+25.94281
+],
+"bbox": [
+89.2771,
+25.8512,
+89.4577,
+26.0458
+],
+"area_sqkm": 189.4,
+"pop": 237901,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.004.002",
+"bbs": "BD55520033",
+"name": "Hatibandha",
+"district": "Lalmonirhat",
+"division": "Rangpur",
+"centroid": [
+89.14372,
+26.12036
+],
+"bbox": [
+89.0214,
+25.987,
+89.2824,
+26.2599
+],
+"area_sqkm": 287.4,
+"pop": 255248,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.004.003",
+"bbs": "BD55520039",
+"name": "Kaliganj",
+"district": "Lalmonirhat",
+"division": "Rangpur",
+"centroid": [
+89.24157,
+25.98557
+],
+"bbox": [
+89.1217,
+25.8904,
+89.366,
+26.0589
+],
+"area_sqkm": 237.3,
+"pop": 267567,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.004.004",
+"bbs": "BD55520055",
+"name": "Lalmonirhat Sadar",
+"district": "Lalmonirhat",
+"division": "Rangpur",
+"centroid": [
+89.45339,
+25.87882
+],
+"bbox": [
+89.3355,
+25.7891,
+89.5755,
+26.0016
+],
+"area_sqkm": 262.8,
+"pop": 369860,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.004.005",
+"bbs": "BD55520070",
+"name": "Patgram",
+"district": "Lalmonirhat",
+"division": "Rangpur",
+"centroid": [
+89.02538,
+26.34728
+],
+"bbox": [
+88.9047,
+26.2195,
+89.1362,
+26.459
+],
+"area_sqkm": 260.0,
+"pop": 237976,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.005.001",
+"bbs": "BD55730012",
+"name": "Dimla",
+"district": "Nilphamari",
+"division": "Rangpur",
+"centroid": [
+88.97381,
+26.17318
+],
+"bbox": [
+88.8614,
+26.0694,
+89.102,
+26.2885
+],
+"area_sqkm": 333.5,
+"pop": 349456,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.005.002",
+"bbs": "BD55730015",
+"name": "Domar",
+"district": "Nilphamari",
+"division": "Rangpur",
+"centroid": [
+88.82549,
+26.1594
+],
+"bbox": [
+88.7583,
+26.0308,
+88.899,
+26.3101
+],
+"area_sqkm": 251.1,
+"pop": 278137,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.005.003",
+"bbs": "BD55730036",
+"name": "Jaldhaka",
+"district": "Nilphamari",
+"division": "Rangpur",
+"centroid": [
+88.99362,
+26.03119
+],
+"bbox": [
+88.8627,
+25.9544,
+89.1432,
+26.1208
+],
+"area_sqkm": 308.1,
+"pop": 410608,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.005.004",
+"bbs": "BD55730045",
+"name": "Kishoreganj",
+"district": "Nilphamari",
+"division": "Rangpur",
+"centroid": [
+89.03314,
+25.898
+],
+"bbox": [
+88.9495,
+25.8153,
+89.1179,
+25.9877
+],
+"area_sqkm": 208.2,
+"pop": 256213,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.005.005",
+"bbs": "BD55730064",
+"name": "Nilphamari Sadar",
+"district": "Nilphamari",
+"division": "Rangpur",
+"centroid": [
+88.85474,
+25.94205
+],
+"bbox": [
+88.7349,
+25.8098,
+88.9785,
+26.0582
+],
+"area_sqkm": 373.8,
+"pop": 491704,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.005.006",
+"bbs": "BD55730085",
+"name": "Saidpur",
+"district": "Nilphamari",
+"division": "Rangpur",
+"centroid": [
+88.9205,
+25.80367
+],
+"bbox": [
+88.8428,
+25.7354,
+89.0085,
+25.8654
+],
+"area_sqkm": 121.7,
+"pop": 289940,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.006.001",
+"bbs": "BD55770004",
+"name": "Atowari",
+"district": "Panchagarh",
+"division": "Rangpur",
+"centroid": [
+88.42488,
+26.25066
+],
+"bbox": [
+88.3195,
+26.1775,
+88.5501,
+26.3766
+],
+"area_sqkm": 207.1,
+"pop": 149958,
+"pop_name": "Atwari"
+},
+{
+"pcode": "BGD.007.006.002",
+"bbs": "BD55770025",
+"name": "Boda",
+"district": "Panchagarh",
+"division": "Rangpur",
+"centroid": [
+88.61729,
+26.23392
+],
+"bbox": [
+88.4667,
+26.0852,
+88.766,
+26.3319
+],
+"area_sqkm": 330.8,
+"pop": 258904,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.006.003",
+"bbs": "BD55770034",
+"name": "Debiganj",
+"district": "Panchagarh",
+"division": "Rangpur",
+"centroid": [
+88.71737,
+26.12695
+],
+"bbox": [
+88.6248,
+26.0065,
+88.7972,
+26.2636
+],
+"area_sqkm": 303.7,
+"pop": 263159,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.006.004",
+"bbs": "BD55770073",
+"name": "Panchagarh Sadar",
+"district": "Panchagarh",
+"division": "Rangpur",
+"centroid": [
+88.58043,
+26.36917
+],
+"bbox": [
+88.4346,
+26.2644,
+88.75,
+26.4874
+],
+"area_sqkm": 334.7,
+"pop": 311428,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.006.005",
+"bbs": "BD55770090",
+"name": "Tentulia",
+"district": "Panchagarh",
+"division": "Rangpur",
+"centroid": [
+88.43,
+26.51309
+],
+"bbox": [
+88.3308,
+26.4054,
+88.5342,
+26.6342
+],
+"area_sqkm": 188.8,
+"pop": 144518,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.007.001",
+"bbs": "BD55850003",
+"name": "Badarganj",
+"district": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.05492,
+25.66777
+],
+"bbox": [
+88.9278,
+25.5368,
+89.1592,
+25.7631
+],
+"area_sqkm": 301.3,
+"pop": 308400,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.007.002",
+"bbs": "BD55850027",
+"name": "Gangachara",
+"district": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.20096,
+25.88015
+],
+"bbox": [
+89.0886,
+25.8079,
+89.3503,
+25.9693
+],
+"area_sqkm": 245.0,
+"pop": 328933,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.007.003",
+"bbs": "BD55850042",
+"name": "Kaunia",
+"district": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.39372,
+25.76638
+],
+"bbox": [
+89.2965,
+25.7023,
+89.4984,
+25.8275
+],
+"area_sqkm": 148.0,
+"pop": 231268,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.007.004",
+"bbs": "BD55850049",
+"name": "Rangpur Sadar",
+"district": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.15061,
+25.75122
+],
+"bbox": [
+89.0823,
+25.6523,
+89.2376,
+25.8626
+],
+"area_sqkm": 137.9,
+"pop": 831907,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.007.005",
+"bbs": "BD55850058",
+"name": "Mithapukur",
+"district": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.26092,
+25.57212
+],
+"bbox": [
+89.0998,
+25.4346,
+89.4498,
+25.6833
+],
+"area_sqkm": 518.1,
+"pop": 552331,
+"pop_name": "Mitha Pukur"
+},
+{
+"pcode": "BGD.007.007.006",
+"bbs": "BD55850073",
+"name": "Pirgachha",
+"district": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.42227,
+25.66502
+],
+"bbox": [
+89.3051,
+25.5537,
+89.5336,
+25.7537
+],
+"area_sqkm": 264.3,
+"pop": 317742,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.007.007",
+"bbs": "BD55850076",
+"name": "Pirganj",
+"district": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.2747,
+25.4258
+],
+"bbox": [
+89.1345,
+25.3,
+89.4071,
+25.524
+],
+"area_sqkm": 412.0,
+"pop": 412973,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.007.008",
+"bbs": "BD55850092",
+"name": "Taraganj",
+"district": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.03331,
+25.78337
+],
+"bbox": [
+88.9389,
+25.7282,
+89.1097,
+25.8366
+],
+"area_sqkm": 129.2,
+"pop": 163813,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.007.009",
+"bbs": "BD55857500",
+"name": "Rangpur City Corporation",
+"district": "Rangpur",
+"division": "Rangpur",
+"centroid": [
+89.24423,
+25.75323
+],
+"bbox": [
+89.1553,
+25.6661,
+89.3247,
+25.8365
+],
+"area_sqkm": 207.3,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.008.001",
+"bbs": "BD55940008",
+"name": "Baliadangi",
+"district": "Thakurgaon",
+"division": "Rangpur",
+"centroid": [
+88.2635,
+26.10815
+],
+"bbox": [
+88.1585,
+25.9899,
+88.3681,
+26.204
+],
+"area_sqkm": 279.9,
+"pop": 215937,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.008.002",
+"bbs": "BD55940051",
+"name": "Haripur",
+"district": "Thakurgaon",
+"division": "Rangpur",
+"centroid": [
+88.15448,
+25.87876
+],
+"bbox": [
+88.0855,
+25.7758,
+88.2407,
+25.9997
+],
+"area_sqkm": 200.3,
+"pop": 164474,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.008.003",
+"bbs": "BD55940082",
+"name": "Pirganj",
+"district": "Thakurgaon",
+"division": "Rangpur",
+"centroid": [
+88.36798,
+25.8426
+],
+"bbox": [
+88.2509,
+25.6678,
+88.5082,
+25.9799
+],
+"area_sqkm": 353.0,
+"pop": 264354,
+"pop_name": null
+},
+{
+"pcode": "BGD.007.008.004",
+"bbs": "BD55940086",
+"name": "Ranishankail",
+"district": "Thakurgaon",
+"division": "Rangpur",
+"centroid": [
+88.24582,
+25.94079
+],
+"bbox": [
+88.1343,
+25.8061,
+88.3476,
+26.0596
+],
+"area_sqkm": 291.2,
+"pop": 242378,
+"pop_name": "Ranisankail"
+},
+{
+"pcode": "BGD.007.008.005",
+"bbs": "BD55940094",
+"name": "Thakurgaon Sadar",
+"district": "Thakurgaon",
+"division": "Rangpur",
+"centroid": [
+88.46375,
+26.07173
+],
+"bbox": [
+88.3033,
+25.9044,
+88.6412,
+26.2039
+],
+"area_sqkm": 680.6,
+"pop": 645554,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.001.001",
+"bbs": "BD60360002",
+"name": "Ajmiriganj",
+"district": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.28139,
+24.55351
+],
+"bbox": [
+91.1507,
+24.4641,
+91.3813,
+24.6603
+],
+"area_sqkm": 179.6,
+"pop": 126736,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.001.002",
+"bbs": "BD60360005",
+"name": "Bahubal",
+"district": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.54464,
+24.36139
+],
+"bbox": [
+91.4642,
+24.2561,
+91.6298,
+24.4747
+],
+"area_sqkm": 263.8,
+"pop": 226612,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.001.003",
+"bbs": "BD60360011",
+"name": "Baniachong",
+"district": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.36686,
+24.49883
+],
+"bbox": [
+91.2147,
+24.3531,
+91.4976,
+24.6981
+],
+"area_sqkm": 514.1,
+"pop": 399926,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.001.004",
+"bbs": "BD60360026",
+"name": "Chunarughat",
+"district": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.51533,
+24.18079
+],
+"bbox": [
+91.3716,
+24.0732,
+91.6527,
+24.2839
+],
+"area_sqkm": 498.9,
+"pop": 328747,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.001.005",
+"bbs": "BD60360044",
+"name": "Habiganj Sadar",
+"district": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.41578,
+24.35093
+],
+"bbox": [
+91.3087,
+24.2705,
+91.5025,
+24.456
+],
+"area_sqkm": 188.6,
+"pop": 381143,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.001.006",
+"bbs": "BD60360068",
+"name": "Lakhai",
+"district": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.26089,
+24.29851
+],
+"bbox": [
+91.1583,
+24.2242,
+91.3473,
+24.3787
+],
+"area_sqkm": 191.2,
+"pop": 178256,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.001.007",
+"bbs": "BD60360071",
+"name": "Madhabpur",
+"district": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.33731,
+24.12063
+],
+"bbox": [
+91.2617,
+23.9754,
+91.4083,
+24.2697
+],
+"area_sqkm": 279.7,
+"pop": 360537,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.001.008",
+"bbs": "BD60360077",
+"name": "Nabiganj",
+"district": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.54818,
+24.57072
+],
+"bbox": [
+91.3945,
+24.4245,
+91.6696,
+24.6828
+],
+"area_sqkm": 441.5,
+"pop": 402086,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.001.009",
+"bbs": "BD60360087",
+"name": "Shayestaganj",
+"district": "Habiganj",
+"division": "Sylhet",
+"centroid": [
+91.40682,
+24.27498
+],
+"bbox": [
+91.3367,
+24.2435,
+91.4758,
+24.3023
+],
+"area_sqkm": 47.5,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.002.001",
+"bbs": "BD60580014",
+"name": "Baralekha",
+"district": "Moulvibazar",
+"division": "Sylhet",
+"centroid": [
+92.17643,
+24.70878
+],
+"bbox": [
+92.0262,
+24.5874,
+92.2962,
+24.8365
+],
+"area_sqkm": 384.6,
+"pop": 272340,
+"pop_name": "Barlekha"
+},
+{
+"pcode": "BGD.008.002.002",
+"bbs": "BD60580035",
+"name": "Juri",
+"district": "Moulvibazar",
+"division": "Sylhet",
+"centroid": [
+92.14408,
+24.55403
+],
+"bbox": [
+92.0525,
+24.381,
+92.2402,
+24.6741
+],
+"area_sqkm": 242.4,
+"pop": 186995,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.002.003",
+"bbs": "BD60580056",
+"name": "Kamalganj",
+"district": "Moulvibazar",
+"division": "Sylhet",
+"centroid": [
+91.86099,
+24.31557
+],
+"bbox": [
+91.7653,
+24.135,
+91.9427,
+24.4672
+],
+"area_sqkm": 423.0,
+"pop": 281177,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.002.004",
+"bbs": "BD60580065",
+"name": "Kulaura",
+"district": "Moulvibazar",
+"division": "Sylhet",
+"centroid": [
+92.0152,
+24.48939
+],
+"bbox": [
+91.9023,
+24.3219,
+92.1296,
+24.6543
+],
+"area_sqkm": 504.8,
+"pop": 452153,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.002.005",
+"bbs": "BD60580074",
+"name": "Moulvibazar Sadar",
+"district": "Moulvibazar",
+"division": "Sylhet",
+"centroid": [
+91.71317,
+24.4994
+],
+"bbox": [
+91.6093,
+24.4003,
+91.8323,
+24.6343
+],
+"area_sqkm": 345.3,
+"pop": 403956,
+"pop_name": "Maulvi Bazar Sadar"
+},
+{
+"pcode": "BGD.008.002.006",
+"bbs": "BD60580080",
+"name": "Rajnagar",
+"district": "Moulvibazar",
+"division": "Sylhet",
+"centroid": [
+91.86352,
+24.56523
+],
+"bbox": [
+91.7351,
+24.4348,
+91.9725,
+24.6644
+],
+"area_sqkm": 347.3,
+"pop": 271288,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.002.007",
+"bbs": "BD60580083",
+"name": "Sreemangal",
+"district": "Moulvibazar",
+"division": "Sylhet",
+"centroid": [
+91.69901,
+24.30199
+],
+"bbox": [
+91.6002,
+24.1413,
+91.8001,
+24.4733
+],
+"area_sqkm": 432.1,
+"pop": 350075,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.003.001",
+"bbs": "BD60900018",
+"name": "Bishwambharpur",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.31526,
+25.109
+],
+"bbox": [
+91.2208,
+25.0185,
+91.4005,
+25.1865
+],
+"area_sqkm": 190.3,
+"pop": 188244,
+"pop_name": "Bishwambarpur"
+},
+{
+"pcode": "BGD.008.003.002",
+"bbs": "BD60900023",
+"name": "Chhatak",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.61452,
+24.94888
+],
+"bbox": [
+91.4836,
+24.8107,
+91.7346,
+25.1498
+],
+"area_sqkm": 438.9,
+"pop": 457201,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.003.003",
+"bbs": "BD60900029",
+"name": "Derai",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.33608,
+24.78742
+],
+"bbox": [
+91.1603,
+24.6517,
+91.4708,
+24.8909
+],
+"area_sqkm": 399.1,
+"pop": 283624,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.003.004",
+"bbs": "BD60900032",
+"name": "Dharmapasha",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.0638,
+24.94425
+],
+"bbox": [
+90.9407,
+24.8132,
+91.1663,
+25.0493
+],
+"area_sqkm": 274.0,
+"pop": 264172,
+"pop_name": "Dharampasha"
+},
+{
+"pcode": "BGD.008.003.005",
+"bbs": "BD60900033",
+"name": "Dowarabazar",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.56119,
+25.07172
+],
+"bbox": [
+91.4458,
+24.9632,
+91.6904,
+25.1765
+],
+"area_sqkm": 275.1,
+"pop": 283998,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.003.006",
+"bbs": "BD60900047",
+"name": "Jagannathpur",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.55672,
+24.75017
+],
+"bbox": [
+91.4414,
+24.6472,
+91.6763,
+24.8464
+],
+"area_sqkm": 368.6,
+"pop": 288115,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.003.007",
+"bbs": "BD60900050",
+"name": "Jamalganj",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.20326,
+24.95589
+],
+"bbox": [
+91.0832,
+24.7935,
+91.3138,
+25.0734
+],
+"area_sqkm": 334.4,
+"pop": 194986,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.003.008",
+"bbs": "BD60900063",
+"name": "Madhyanagar",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.01332,
+25.09016
+],
+"bbox": [
+90.929,
+24.9897,
+91.1074,
+25.1923
+],
+"area_sqkm": 227.4,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.003.009",
+"bbs": "BD60900086",
+"name": "Shalla",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.25886,
+24.68747
+],
+"bbox": [
+91.137,
+24.5702,
+91.3827,
+24.8096
+],
+"area_sqkm": 258.1,
+"pop": 122748,
+"pop_name": "Sulla"
+},
+{
+"pcode": "BGD.008.003.010",
+"bbs": "BD60900087",
+"name": "Shantiganj",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.40778,
+24.91238
+],
+"bbox": [
+91.2714,
+24.8305,
+91.5277,
+25.0148
+],
+"area_sqkm": 311.5,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.003.011",
+"bbs": "BD60900089",
+"name": "Sunamganj Sadar",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.39994,
+25.05386
+],
+"bbox": [
+91.2761,
+24.9402,
+91.5272,
+25.1713
+],
+"area_sqkm": 276.4,
+"pop": 342502,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.003.012",
+"bbs": "BD60900092",
+"name": "Tahirpur",
+"district": "Sunamganj",
+"division": "Sylhet",
+"centroid": [
+91.16382,
+25.12918
+],
+"bbox": [
+91.022,
+25.0283,
+91.2921,
+25.2064
+],
+"area_sqkm": 314.1,
+"pop": 293773,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.001",
+"bbs": "BD60910008",
+"name": "Balaganj",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.82992,
+24.68865
+],
+"bbox": [
+91.6938,
+24.5954,
+91.9183,
+24.7731
+],
+"area_sqkm": 170.6,
+"pop": 389331,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.002",
+"bbs": "BD60910017",
+"name": "Beanibazar",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+92.15949,
+24.84933
+],
+"bbox": [
+92.0653,
+24.7564,
+92.2543,
+24.952
+],
+"area_sqkm": 246.2,
+"pop": 295772,
+"pop_name": "Beani Bazar"
+},
+{
+"pcode": "BGD.008.004.003",
+"bbs": "BD60910020",
+"name": "Bishwanath",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.72814,
+24.83471
+],
+"bbox": [
+91.6338,
+24.7402,
+91.8158,
+24.9398
+],
+"area_sqkm": 210.5,
+"pop": 276671,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.004",
+"bbs": "BD60910027",
+"name": "Companiganj",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.77309,
+25.07977
+],
+"bbox": [
+91.6639,
+24.9725,
+91.8582,
+25.1778
+],
+"area_sqkm": 261.4,
+"pop": 264962,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.005",
+"bbs": "BD60910031",
+"name": "Dakkhin Surma",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.87713,
+24.81712
+],
+"bbox": [
+91.7889,
+24.7251,
+91.9698,
+24.9033
+],
+"area_sqkm": 189.6,
+"pop": 401695,
+"pop_name": "Dakshin Surma"
+},
+{
+"pcode": "BGD.008.004.006",
+"bbs": "BD60910035",
+"name": "Fenchuganj",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.96304,
+24.69358
+],
+"bbox": [
+91.8923,
+24.6376,
+92.0363,
+24.7583
+],
+"area_sqkm": 112.3,
+"pop": 110545,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.007",
+"bbs": "BD60910038",
+"name": "Golapganj",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+92.01838,
+24.81047
+],
+"bbox": [
+91.9198,
+24.6969,
+92.1119,
+24.9278
+],
+"area_sqkm": 273.0,
+"pop": 366617,
+"pop_name": "Golabganj"
+},
+{
+"pcode": "BGD.008.004.008",
+"bbs": "BD60910041",
+"name": "Gowainghat",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.95899,
+25.08135
+],
+"bbox": [
+91.8101,
+24.9472,
+92.1187,
+25.1873
+],
+"area_sqkm": 485.4,
+"pop": 392829,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.009",
+"bbs": "BD60910053",
+"name": "Jaintapur",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+92.10506,
+25.05811
+],
+"bbox": [
+91.9704,
+24.9184,
+92.2299,
+25.1869
+],
+"area_sqkm": 269.9,
+"pop": 211067,
+"pop_name": "Jaintiapur"
+},
+{
+"pcode": "BGD.008.004.010",
+"bbs": "BD60910059",
+"name": "Kanaighat",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+92.21953,
+24.99339
+],
+"bbox": [
+92.0184,
+24.8851,
+92.4274,
+25.097
+],
+"area_sqkm": 402.2,
+"pop": 312245,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.011",
+"bbs": "BD60910060",
+"name": "Osmaninagar",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.73195,
+24.70336
+],
+"bbox": [
+91.6392,
+24.6064,
+91.8373,
+24.7974
+],
+"area_sqkm": 215.1,
+"pop": null,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.012",
+"bbs": "BD60910062",
+"name": "Sylhet Sadar",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.84586,
+24.94434
+],
+"bbox": [
+91.6882,
+24.8639,
+92.0096,
+25.022
+],
+"area_sqkm": 295.7,
+"pop": 1313758,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.013",
+"bbs": "BD60910094",
+"name": "Zakiganj",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+92.3687,
+24.92551
+],
+"bbox": [
+92.2078,
+24.8486,
+92.498,
+25.0058
+],
+"area_sqkm": 264.4,
+"pop": 274356,
+"pop_name": null
+},
+{
+"pcode": "BGD.008.004.014",
+"bbs": "BD60915000",
+"name": "Sylhet City Corporation",
+"district": "Sylhet",
+"division": "Sylhet",
+"centroid": [
+91.87179,
+24.89493
+],
+"bbox": [
+91.8307,
+24.8615,
+91.9072,
+24.9246
+],
+"area_sqkm": 27.1,
+"pop": null,
+"pop_name": null
+}
+],
+"population_rows_without_boundary": [
+{
+"bbs": "BD201506",
+"name": "Bayejid Bostami",
+"district": "Chittagong",
+"pop": 258795
+},
+{
+"bbs": "BD201510",
+"name": "Bakalia",
+"district": "Chittagong",
+"pop": 343573
+},
+{
+"bbs": "BD201519",
+"name": "Chandgaon",
+"district": "Chittagong",
+"pop": 364288
+},
+{
+"bbs": "BD201520",
+"name": "Chittagong Port",
+"district": "Chittagong",
+"pop": 192029
+},
+{
+"bbs": "BD201528",
+"name": "Double Mooring",
+"district": "Chittagong",
+"pop": 495663
+},
+{
+"bbs": "BD201535",
+"name": "Halishahar",
+"district": "Chittagong",
+"pop": 177651
+},
+{
+"bbs": "BD201541",
+"name": "Kotwali",
+"district": "Chittagong",
+"pop": 348006
+},
+{
+"bbs": "BD201543",
+"name": "Khulshi",
+"district": "Chittagong",
+"pop": 307277
+},
+{
+"bbs": "BD201555",
+"name": "Pahartali",
+"district": "Chittagong",
+"pop": 283642
+},
+{
+"bbs": "BD201557",
+"name": "Panchlaish",
+"district": "Chittagong",
+"pop": 321481
+},
+{
+"bbs": "BD201565",
+"name": "Patenga",
+"district": "Chittagong",
+"pop": 219687
+},
+{
+"bbs": "BD302602",
+"name": "Adabor",
+"district": "Dhaka",
+"pop": 310502
+},
+{
+"bbs": "BD302604",
+"name": "Badda",
+"district": "Dhaka",
+"pop": 1012416
+},
+{
+"bbs": "BD302605",
+"name": "Bangshal",
+"district": "Dhaka",
+"pop": 173800
+},
+{
+"bbs": "BD302606",
+"name": "Biman Bandar",
+"district": "Dhaka",
+"pop": 22935
+},
+{
+"bbs": "BD302608",
+"name": "Cantonment",
+"district": "Dhaka",
+"pop": 142268
+},
+{
+"bbs": "BD302609",
+"name": "Chak Bazar",
+"district": "Dhaka",
+"pop": 236017
+},
+{
+"bbs": "BD302610",
+"name": "Dakshinkhan",
+"district": "Dhaka",
+"pop": 378926
+},
+{
+"bbs": "BD302611",
+"name": "Darus Salam",
+"district": "Dhaka",
+"pop": 220632
+},
+{
+"bbs": "BD302612",
+"name": "Demra",
+"district": "Dhaka",
+"pop": 354332
+},
+{
+"bbs": "BD302616",
+"name": "Dhanmondi",
+"district": "Dhaka",
+"pop": 179670
+},
+{
+"bbs": "BD302624",
+"name": "Gendaria",
+"district": "Dhaka",
+"pop": 129183
+},
+{
+"bbs": "BD302626",
+"name": "Gulshan",
+"district": "Dhaka",
+"pop": 329114
+},
+{
+"bbs": "BD302628",
+"name": "Hazaribagh",
+"district": "Dhaka",
+"pop": 267860
+},
+{
+"bbs": "BD302629",
+"name": "Jatrabari",
+"district": "Dhaka",
+"pop": 693292
+},
+{
+"bbs": "BD302630",
+"name": "Kafrul",
+"district": "Dhaka",
+"pop": 531916
+},
+{
+"bbs": "BD302632",
+"name": "Kadamtali",
+"district": "Dhaka",
+"pop": 541800
+},
+{
+"bbs": "BD302633",
+"name": "Kalabagan",
+"district": "Dhaka",
+"pop": 144395
+},
+{
+"bbs": "BD302634",
+"name": "Kamrangir Char",
+"district": "Dhaka",
+"pop": 55268
+},
+{
+"bbs": "BD302636",
+"name": "Khilgaon",
+"district": "Dhaka",
+"pop": 538372
+},
+{
+"bbs": "BD302637",
+"name": "Khilkhet",
+"district": "Dhaka",
+"pop": 245557
+},
+{
+"bbs": "BD302640",
+"name": "Kotwali",
+"district": "Dhaka",
+"pop": 57720
+},
+{
+"bbs": "BD302642",
+"name": "Lalbagh",
+"district": "Dhaka",
+"pop": 559088
+},
+{
+"bbs": "BD302648",
+"name": "Mirpur",
+"district": "Dhaka",
+"pop": 693647
+},
+{
+"bbs": "BD302650",
+"name": "Mohammadpur",
+"district": "Dhaka",
+"pop": 494629
+},
+{
+"bbs": "BD302654",
+"name": "Motijheel",
+"district": "Dhaka",
+"pop": 199194
+},
+{
+"bbs": "BD302663",
+"name": "New Market",
+"district": "Dhaka",
+"pop": 60264
+},
+{
+"bbs": "BD302664",
+"name": "Pallabi",
+"district": "Dhaka",
+"pop": 1054118
+},
+{
+"bbs": "BD302665",
+"name": "Paltan",
+"district": "Dhaka",
+"pop": 56571
+},
+{
+"bbs": "BD302666",
+"name": "Ramna",
+"district": "Dhaka",
+"pop": 200402
+},
+{
+"bbs": "BD302667",
+"name": "Rampura",
+"district": "Dhaka",
+"pop": 368156
+},
+{
+"bbs": "BD302668",
+"name": "Sabujbagh",
+"district": "Dhaka",
+"pop": 475181
+},
+{
+"bbs": "BD302674",
+"name": "Shah Ali",
+"district": "Dhaka",
+"pop": 160115
+},
+{
+"bbs": "BD302675",
+"name": "Shahbagh",
+"district": "Dhaka",
+"pop": 67947
+},
+{
+"bbs": "BD302676",
+"name": "Shyampur",
+"district": "Dhaka",
+"pop": 268901
+},
+{
+"bbs": "BD302680",
+"name": "Sher-e-bangla Nagar",
+"district": "Dhaka",
+"pop": 276023
+},
+{
+"bbs": "BD302688",
+"name": "Sutrapur",
+"district": "Dhaka",
+"pop": 198110
+},
+{
+"bbs": "BD302690",
+"name": "Tejgaon",
+"district": "Dhaka",
+"pop": 136929
+},
+{
+"bbs": "BD302692",
+"name": "Tejgaon Ind. Area",
+"district": "Dhaka",
+"pop": 135518
+},
+{
+"bbs": "BD302693",
+"name": "Turag",
+"district": "Dhaka",
+"pop": 278024
+},
+{
+"bbs": "BD302695",
+"name": "Uttara",
+"district": "Dhaka",
+"pop": 266373
+},
+{
+"bbs": "BD302696",
+"name": "Uttar Khan",
+"district": "Dhaka",
+"pop": 116877
+},
+{
+"bbs": "BD404721",
+"name": "Daulatpur",
+"district": "Khulna",
+"pop": 100701
+},
+{
+"bbs": "BD404745",
+"name": "Khalishpur",
+"district": "Khulna",
+"pop": 105901
+},
+{
+"bbs": "BD404748",
+"name": "Khan Jahan Ali",
+"district": "Khulna",
+"pop": 56026
+},
+{
+"bbs": "BD404751",
+"name": "Khulna Sadar",
+"district": "Khulna",
+"pop": 188225
+},
+{
+"bbs": "BD404785",
+"name": "Sonadanga",
+"district": "Khulna",
+"pop": 154630
+},
+{
+"bbs": "BD508122",
+"name": "Boalia",
+"district": "Rajshahi",
+"pop": 245969
+},
+{
+"bbs": "BD508140",
+"name": "Matihar",
+"district": "Rajshahi",
+"pop": 72384
+},
+{
+"bbs": "BD508185",
+"name": "Rajpara",
+"district": "Rajshahi",
+"pop": 149849
+},
+{
+"bbs": "BD508190",
+"name": "Shah Makhdum",
+"district": "Rajshahi",
+"pop": 33747
+},
+{
+"bbs": "BD609027",
+"name": "Dakshin Sunamganj",
+"district": "Sunamganj",
+"pop": 225720
+}
+]
+}

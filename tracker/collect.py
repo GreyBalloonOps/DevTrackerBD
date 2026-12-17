@@ -93,13 +93,17 @@ def details(con, o, check):
     return n
 
 def plans(con, o, check, years):
-    oid, dept, n = o["office_id"], o["dept_id"], 0
-    if egp.plan_pages(egp.plan_page(dept, oid, " ", 1)) == 0: return {"plans": 0}       # no plan in any year: one request
-    for fy in years:
+    oid, dept, n, seen = o["office_id"], o["dept_id"], 0, 0
+    total = egp.plan_pages(egp.plan_page(dept, oid, " ", 1))    # one row a page, so this is the number of packages in all years
+    if total == 0: return {"plans": 0}                          # no plan in any year: one request
+    full = len(years) > 2
+    for fy in reversed(years):                                  # newest year first
+        if full and seen >= total: break                        # every package is accounted for: older years are empty
         check()
         first = egp.plan_page(dept, oid, fy, 1)
         for p in range(1, egp.plan_pages(first) + 1):
             for row in egp.parse_plans(first if p == 1 else egp.plan_page(dept, oid, fy, p), fy):
+                seen += 1
                 cur = con.execute("INSERT OR IGNORE INTO plans (app_id, fy, office_id, nature, project, package_no, description, estimated_cost_bdt, method, pe_district) VALUES (?,?,?,?,?,?,?,?,?,?)",
                                   (row["app_id"], fy, oid, row["nature"], row["project"], row["package_no"], row["description"], row["estimated_cost_bdt"], row["method"], row["pe_district"]))
                 n += cur.rowcount

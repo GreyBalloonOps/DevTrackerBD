@@ -12,6 +12,9 @@ Fresh list pages go to data/raw/update/<date>/ (a rerun on the same day resumes 
 The change log goes to data/updates/<date>.json.
 After the first update, the full list scrapers refuse to run without --rebuild, because their caches are older."""
 import datetime, json, os, re, subprocess, sys
+if os.path.exists("data/tracker.sqlite") and "--old-pipeline" not in sys.argv:
+    raise SystemExit("The national database (data/tracker.sqlite) is in use here: update with  python3 -m tracker.collect --refresh\n"
+                     "This script belongs to the first, Barishal-only pipeline and would fetch the same pages again. Pass --old-pipeline to run it anyway.")
 sys.path.insert(0, os.path.dirname(__file__))
 import egp_agency as A
 from egp_tenders import parse as parse_tenders

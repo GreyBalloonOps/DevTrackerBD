@@ -47,7 +47,7 @@ const hasFlag=w=>!state.flag||(w.fl&&(state.flag==='any'||w.fl.includes(state.fl
 const rfWhy=(w,c)=>c==='dm'?tf('rf_dm_why',{p:num(100*(w.dms||0))}):t('rf_'+c+'_why');
 function flagBox(w){
   if(!w.fl||!w.fl.length)return '';
-  return `<div class="rf"><b>⚑ ${t('rf_box')}</b>${w.fl.map(c=>`<p><strong>${t('rf_'+c)}.</strong> ${esc(rfWhy(w,c))}</p>`).join('')}<small>${t('rf_boxNote')}</small></div>`;
+  return `<div class="rf"><b>⚑ ${t('rf_box')}</b>${w.fl.map(c=>`<p><strong>${t('rf_'+c)}.</strong> ${esc(rfWhy(w,c))}</p>`).join('')}<small>${t('rf_boxNote')} <a href="${REPORT_URL}" target="_blank" rel="noopener">${t('report')}</a></small></div>`;
 }
 function flagChip(){
   const on=!!state.flag,lab=state.flag&&state.flag!=='any'?t('rf')+': '+t('rf_'+state.flag)+' ✕':t('rf');

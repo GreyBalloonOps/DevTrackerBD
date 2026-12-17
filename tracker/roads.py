@@ -12,6 +12,8 @@ from .egp import UA
 
 RSDMS, GIS, RAW = "https://rsdms.lged.gov.bd/LandingPage/", "https://gis.lged.gov.bd/GeoServerGateway/ows?", "data/raw/roads"
 
+class Unavailable(Exception): pass
+
 def get(name, url):
     path = f"{RAW}/{name}.json"
     if os.path.exists(path) and os.path.getsize(path) > 0: return json.load(open(path))
@@ -20,7 +22,7 @@ def get(name, url):
             d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=180).read().decode("utf-8", "replace")); break
         except Exception as e:
             print("  retry", name, str(e)[:80], flush=True); time.sleep(15 * (attempt + 1))
-    else: raise SystemExit(f"{name} failed four times; stopping")
+    else: raise Unavailable(f"{name} failed four times")
     os.makedirs(RAW, exist_ok=True); json.dump(d, open(path, "w")); time.sleep(random.uniform(1.5, 2.5))
     return d
 
@@ -37,7 +39,7 @@ def lged_districts(G):
 def district(con, G, name, lged_id):
     con.execute("CREATE TABLE IF NOT EXISTS road_lines (road_code TEXT PRIMARY KEY, parts TEXT)")
     upz = get(f"upazilas_{lged_id}", f"{RSDMS}GetUpazilaByDistrict?id={lged_id}")
-    n_roads = n_lines = 0; unmatched = []
+    n_roads = n_lines = 0; unmatched = []; gis_up = True
     for u in upz:
         unit = G.match_unit(u["text"], name)
         if not unit: unmatched.append(u["text"])
@@ -47,7 +49,11 @@ def district(con, G, name, lged_id):
         q = urllib.parse.urlencode({"SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature", "outputFormat": "application/json",
                                     "srsName": "EPSG:4326", "typeNames": "vd_rdl_segment", "cql_filter": f"upazila_id={u['id']}"})
         lines = {}
-        for f in get(f"segments_{u['id']}", GIS + q).get("features", []):
+        try: feats = get(f"segments_{u['id']}", GIS + q).get("features", []) if gis_up else []
+        except Unavailable:
+            gis_up = False; feats = []
+            print("  the GIS server is not answering: road lists only this time; run again later for the lines", flush=True)
+        for f in feats:
             g = f["geometry"]
             if g: lines.setdefault(str(f["properties"]["rd_code"]), []).extend([g["coordinates"]] if g["type"] == "LineString" else g["coordinates"])
         for code, parts in lines.items():

@@ -16,7 +16,7 @@ def skel(w):
     return s if len(s) >= 5 else None
 
 DISTRICT_ALIASES = {"Barishal": ["Barisal"], "Chattogram": ["Chittagong", "Chattagram", "Ctg"], "Cumilla": ["Comilla"], "Jashore": ["Jessore"], "Bogura": ["Bogra"],
-    "Jhalokati": ["Jhalakathi", "Jhalokathi", "Jhalakati", "Jhalkathi"], "Pirojpur": ["Perojpur", "Pirozpur"], "Chapainababganj": ["Chapainawabganj", "Chapai Nawabganj", "Chapai Nawbaganj", "Chapainawbaganj"],
+    "Jhalokati": ["Jhalakathi", "Jhalokathi", "Jhalakati", "Jhalkathi"], "Pirojpur": ["Perojpur", "Pirozpur"], "Chapainababganj": ["Chapainawabganj", "Chapai Nawabganj", "Chapai Nawbaganj", "Chapainawbaganj", "C. Nawabganj", "C Nawabganj"],
     "Cox's Bazar": ["Coxs Bazar", "Coxsbazar", "Cox Bazar"], "Moulvibazar": ["Maulvibazar", "Moulvi Bazar", "Maulavibazar"], "Netrakona": ["Netrokona"],
     "Khagrachhari": ["Khagrachari"], "Lakshmipur": ["Laxmipur", "Luxmipur"], "Brahmanbaria": ["B.Baria", "Bbaria", "Brahmonbaria"], "Kishoreganj": ["Kishorgonj"],
     "Munshiganj": ["Munshigonj"], "Narsingdi": ["Norsingdi", "Narshingdi", "Norsinghdi", "Norshingdi"], "Sirajganj": ["Serajganj"], "Habiganj": ["Hobiganj"], "Jhenaidah": ["Jhenidah", "Jhinaidah"],

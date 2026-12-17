@@ -58,7 +58,7 @@ for f in src:
          "sg": iso(p.get("contract_signed")), "st": iso(p.get("contract_start")), "en": iso(p.get("contract_end")),
          "ex": iso(p.get("expected_completion")), "p": pidx.get(pn), "f": funds, "dp": p.get("development_partner"),
          "m": method(p), "ps": iso(p.get("proposed_start")), "d": "Barishal",
-         "br": num(p.get("tenders_received")), "bs": num(p.get("tenders_responsive")), "cid": p.get("contractor_id"), "ca": p.get("contractor_address"), "loc": p.get("location"), "pr": p["location_precision"],
+         "br": num(p.get("tenders_received")), "bs": num(p.get("tenders_responsive")), "cid": p.get("contractor_id"), "loc": p.get("location"), "pr": p["location_precision"],
          "r": [[r["code"], r["name"], r["type"], r["length_km"]] for r in p.get("roads", [])],
          "es": (APP.get(p["tender_id"]) or {}).get("est"), "pf": (APP.get(p["tender_id"]) or {}).get("plan_fy"),
          "x": round(lon, 5), "z": round(lat, 5), "url": p["source_url"]}

@@ -65,12 +65,14 @@ CREATE INDEX IF NOT EXISTS works_contractor ON works(contractor_key);
 def connect(path=None):
     path = path or PATH
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    con = sqlite3.connect(path)
+    con = sqlite3.connect(path, timeout=120)   # wait for the collector's writes instead of failing
     con.row_factory = sqlite3.Row
     con.executescript("PRAGMA journal_mode=WAL;" + SCHEMA)
     cols = {r[1] for r in con.execute("PRAGMA table_info(works)")}
     for c, typ in (("attempt", "INTEGER"), ("retender_prev", "TEXT"), ("retender_next", "TEXT"), ("retender_flag", "TEXT")):
-        if c not in cols: con.execute(f"ALTER TABLE works ADD COLUMN {c} {typ}")   # databases made before re-tender links
+        if c not in cols:                                                          # databases made before re-tender links
+            try: con.execute(f"ALTER TABLE works ADD COLUMN {c} {typ}")
+            except sqlite3.OperationalError: pass                                  # busy: added by the next build instead
     return con
 
 def upsert(con, table, row, keys):

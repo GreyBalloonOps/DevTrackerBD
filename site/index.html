@@ -299,10 +299,11 @@ function update(keepScope){
   updateMap();
   if(typeof renderInsights==='function'&&$('insights').classList.contains('open'))renderInsights();
 }
-/* today's prices: contract values and plan estimates scaled by the consumer price index of their fiscal year (July to June) */
+/* today's prices: contract values and plan estimates scaled by the consumer price index of their fiscal year (July to June).
+   w.pm is the work's price multiplier (w.k is its type, so it must not be reused), w.vn and w.en0 the values as signed */
 const fyLabel=y=>(y-1)+'-'+String(y).slice(2);
 const priceLabel=()=>t('realIn').replace('{fy}',DATA.prices.label);
-function setPrices(on){state.real=on;for(const w of WORKS){const k=on&&w.k?w.k:1;if(w.vn)w.v=Math.round(w.vn*k);if(w.en0)w.es=Math.round(w.en0*k)}}
+function setPrices(on){state.real=on;for(const w of WORKS){const k=on&&w.pm?w.pm:1;if(w.vn)w.v=Math.round(w.vn*k);if(w.en0)w.es=Math.round(w.en0*k)}}
 const REPORT_URL='https://github.com/GreyBalloonOps/DevTrackerBD/issues/new';
 function foot(){return esc(t('foot')).replace('{date}',dateFmt(DATA.generated)).replace('{fy}',DATA.prices?DATA.prices.label:'')+` <a href="${REPORT_URL}" target="_blank" rel="noopener">${t('report')}</a>`}
 function listed(){return state.scope?current.filter(w=>state.scope.ids.has(w.id)):current}
@@ -331,7 +332,7 @@ function renderDetail(w){
    <div class="big"><div><small>${t('value')}${state.real&&w.v?' · '+priceLabel():''}</small><b>${w.v?money(w.v):'—'}</b></div><div><small>${t('upazila')}</small><b>${esc(w.u||'—')}</b></div></div>
    ${typeof flagBox==='function'?flagBox(w):''}
    ${w.s==='awarded'?`<div class="note">${t('n_awarded')}</div>`:''}
-   <dl class="kv">${row('agency',esc(w.ag))}${row('contractor',esc(w.c))}${row('project_',w.p!=null?esc(DATA.projects[w.p]):'')}${row('funds',esc(w.f))}${row('planEst',w.es?money(w.es)+(w.pf?' · '+esc(w.pf):'')+(w.v?` · ${t('ofPlan')} ${Math.round(w.v/w.es*100)}% ${t('ofPlan2')}`:''):'')}${row('partner',esc(w.dp))}${w.vn&&w.k&&w.k!==1?row(state.real?'asSigned':'inToday',money(state.real?w.vn:Math.round(w.vn*w.k))+' <span style="color:var(--muted)">· '+(state.real?t('fy')+' '+fyLabel(w.fy):priceLabel())+'</span>'):''}${typeof unitRow==='function'?unitRow(w):''}
+   <dl class="kv">${row('agency',esc(w.ag))}${row('contractor',esc(w.c))}${row('project_',w.p!=null?esc(DATA.projects[w.p]):'')}${row('funds',esc(w.f))}${row('planEst',w.es?money(w.es)+(w.pf?' · '+esc(w.pf):'')+(w.v?` · ${t('ofPlan')} ${Math.round(w.v/w.es*100)}% ${t('ofPlan2')}`:''):'')}${row('partner',esc(w.dp))}${w.vn&&w.pm&&w.pm!==1?row(state.real?'asSigned':'inToday',money(state.real?w.vn:Math.round(w.vn*w.pm))+' <span style="color:var(--muted)">· '+(state.real?t('fy')+' '+fyLabel(w.fy):priceLabel())+'</span>'):''}${typeof unitRow==='function'?unitRow(w):''}
    ${row('published',dateFmt(w.pub))}${row('awardedOn',dateFmt(w.aw))}${row('signed',dateFmt(w.sg))}${row('start',dateFmt(w.st))}${row('end',dateFmt(w.en))}${row('expected',dateFmt(w.ex))}
    ${row('roads',roads)}${row('location',esc(w.loc))}${row('office',esc(w.o))}${row('method',esc(w.m))}${row('egp',esc(w.raw))}${row('id',esc(w.id))}</dl>
    <div class="note" style="background:#eef5f5;color:#24484a">${t('n_'+w.pr)}</div>
@@ -470,7 +471,7 @@ applyI18n();setSheet('peek');
 fetch('data/works.json').then(r=>r.json()).then(d=>{
   DATA=d;WORKS=d.works;
   let x0=180,x1=-180,z0=90,z1=-90,ymin=9999,ymax=0;
-  for(const w of WORKS){BYID.set(w.id,w);w.vn=w.v;w.en0=w.es;{const dt=w.aw||w.pub;if(d.prices&&dt){w.fy=+dt.slice(0,4)+(+dt.slice(5,7)>=7?1:0);w.k=w.fy>d.prices.base?1:d.prices.f[w.fy]}}w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase();
+  for(const w of WORKS){BYID.set(w.id,w);w.vn=w.v;w.en0=w.es;{const dt=w.aw||w.pub;if(d.prices&&dt){w.fy=+dt.slice(0,4)+(+dt.slice(5,7)>=7?1:0);w.pm=w.fy>d.prices.base?1:d.prices.f[w.fy]}}w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase();
     x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);z0=Math.min(z0,w.z);z1=Math.max(z1,w.z);if(w.y){ymin=Math.min(ymin,w.y);ymax=Math.max(ymax,w.y)}}
   const ORDER=['LGED','Roads and Highways','Water Development Board','Education Engineering','Health Engineering','DPHE','City Corporation','Pourashava','Upazila Parishad','Zila Parishad'];d.agencies=ORDER.filter(a=>WORKS.some(w=>w.a===a));d.bbox=[x0,z0,x1,z1];d.ymin=ymin;d.ymax=ymax;state.y0=ymin;state.y1=ymax;
   update();initMap();

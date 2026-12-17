@@ -15,7 +15,7 @@ const USTR={
   uc_note:'দৈর্ঘ্য শিরোনাম থেকে নেওয়া, তাই একাধিক অংশের প্যাকেজ বা সেতু-ড্রেনসহ সড়কের কাজে হিসাবটি আনুমানিক। প্রস্থ, উপরিতল ও স্থানের অবস্থাও ভিন্ন হয়। বেশি সংখ্যা দরপত্রটি পড়ে দেখার কারণ, কোনো সিদ্ধান্ত নয়।'}
 };
 Object.assign(I18N.en,USTR.en);Object.assign(I18N.bn,USTR.bn);
-const ucOf=w=>w.q&&w.vn?w.vn*(w.k||1)/w.q:null;                      // always in the base year's prices
+const ucOf=w=>w.q&&w.vn?w.vn*(w.pm||1)/w.q:null;                      // always in the base year's prices
 const ucGroup=w=>(w.qu==='km'?'road':'bridge')+'_'+w.wt;
 const ucName=(g,a)=>t('uc_'+g)+(a?' · '+t('a_'+a).split(' (')[0]:'');
 const quart=v=>{const s=[...v].sort((a,b)=>a-b),n=s.length,at=p=>s[Math.min(n-1,Math.floor(p*n))];return {n,med:median(s),q1:at(.25),q3:at(.75)}};

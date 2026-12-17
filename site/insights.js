@@ -101,7 +101,7 @@ function renderInsights(){
   const years=groupBy(valued,w=>w.y).sort((a,b)=>a.key-b.key),ymax=Math.max(1,...years.map(g=>g.v));
   // types, agencies, funds, projects
   const types=groupBy(L,w=>w.k).sort((a,b)=>b.v-a.v),tmax=Math.max(1,...types.map(g=>g.v));
-  const typeRows=types.map(g=>`<div class="brow"><span class="nm">${t(g.key)}</span><span class="track" data-tip="${t(g.key)}: ${money(g.v)} · ${num(g.n)} ${t('works')}"><i style="width:${100*g.v/tmax}%;background:${TYPE_COLORS[g.key]};border-radius:0 4px 4px 0"></i></span><span class="vl">${money(g.v)}<small>${num(g.n)} ${t('works')}</small></span></div>`).join('');
+  const typeRows=types.map(g=>`<div class="brow"><span class="nm" style="white-space:normal;line-height:1.2">${t(g.key)}</span><span class="track" data-tip="${t(g.key)}: ${money(g.v)} · ${num(g.n)} ${t('works')}"><i style="width:${100*g.v/tmax}%;background:${TYPE_COLORS[g.key]};border-radius:0 4px 4px 0"></i></span><span class="vl">${money(g.v)}<small>${num(g.n)} ${t('works')}</small></span></div>`).join('');
   const agencies=groupBy(L,w=>w.a).sort((a,b)=>b.v-a.v);
   const funds=groupBy(valued,w=>w.f||'—').sort((a,b)=>b.v-a.v);
   const projects=groupBy(valued,w=>w.p).sort((a,b)=>b.v-a.v);

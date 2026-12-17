@@ -1,0 +1,227 @@
+"""Derive the `works` table: one row per tender, joined to its award, contract record, detail pages, plan package and roads,
+placed in a district and upazila, with contractor keys unified and red flags set.
+
+  python3 -m tracker.build_works            # every office
+  python3 -m tracker.build_works 278 371    # only these offices (the contractor and flag passes still cover everything)
+
+A work is a tender. Where a tender has several awarded lots, the last listed award is used (as in the first pipeline).
+"""
+import json, re, sys
+from collections import Counter, defaultdict
+from . import db
+from .places import Gazetteer
+
+KIND_RE = {"bridge": r"bridge|culvert", "school": r"school|class ?room|\bgps\b|pedp|primary|madrasa|college",
+           "health": r"hospital|health complex|clinic|medical|\buhc\b|family welfare|\bfwc\b|nursing|health cent",
+           "road": r"\broad\b|\brd\b|\bbc\b|carpeting|pavement|\bhbb\b|footpath",
+           "market": r"market|\bhat\b|bazar|growth cent|ghat", "river": r"embankment|bank protect|river bank|revetment|dredg|re-?excavation|khal|sluice|regulator|polder|erosion|closure|canal",
+           "water": r"tube ?well|water|latrine|toilet|sanitation|pipe ?line|wash ?block|drain",
+           "building": r"building|complex|office|shelter|bhaban|hall|mosque|temple|wall"}
+def kind(text, has_road):
+    """The category whose keyword appears first in the title wins ("Improvement of X School Road" is a road)."""
+    t = re.sub(r"\b(school|college|madrasa|bazar|hat|market|bridge|office|mosque|primary|gps)\b(?=[^,.;()]{0,40}\b(road|rd)\b)", " ", text.lower())
+    hits = [(m.start(), k) for k, rx in KIND_RE.items() for m in [re.search(rx, t)] if m]
+    return min(hits)[1] if hits else ("road" if has_road else "other")
+def method(p):
+    t = p.get("procurement_method") or (p.get("type_method") or "").split(",")[-1]
+    m = re.search(r"\(([A-Z]{2,7})\)", t) or re.search(r"\b([A-Z]{2,7})\b", t)
+    return m.group(1) if m else None
+def status(work_status, egp_status):
+    if work_status == "Completed": return "completed"
+    if work_status == "Ongoing": return "ongoing"
+    if egp_status == "Contract Awarded": return "awarded"
+    if egp_status in ("Live", "Being processed"): return "tendering"
+    return "closed"   # re-tendered, cancelled, rejected, terminated
+def num(x): return int(x) if x and str(x).isdigit() else None
+ckey = lambda c: re.sub(r"[^A-Z0-9]+", " ", re.sub(r"\bM/?S\b\.?|MESSRS\.?", "", (c or "").upper())).strip() or None
+pk = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())
+NA = ("NA", "Not applicable")
+BD = (88.0, 20.5, 92.7, 26.7)   # country bounding box, for coordinates printed in titles
+
+def build_office(con, G, o, roads, division_districts):
+    oid = o["office_id"]
+    rows = lambda sql: con.execute(sql, (oid,)).fetchall()
+    tenders = {r["tender_id"]: dict(r) for r in rows("SELECT * FROM tenders WHERE office_id=?")}
+    awards = {r["tender_id"]: dict(r) for r in rows("SELECT * FROM awards WHERE office_id=? ORDER BY rowid")}          # last listed lot wins
+    contracts = {r["tender_id"]: dict(r) for r in rows("SELECT * FROM contracts WHERE office_id=? ORDER BY rowid")}
+    ids = set(tenders) | set(awards)
+    if not ids: return []
+    def details(table):
+        out = {}
+        for chunk in [list(ids)[i:i + 500] for i in range(0, len(ids), 500)]:
+            for r in con.execute(f"SELECT tender_id, data FROM {table} WHERE tender_id IN ({','.join('?' * len(chunk))}) ORDER BY rowid", chunk):
+                out[r["tender_id"]] = json.loads(r["data"])
+        return out
+    tdetail, adetail = details("tender_details"), details("award_details")
+    plans = [dict(r) for r in rows("SELECT * FROM plans WHERE office_id=? ORDER BY plan_id")]
+    by_pkg, by_app = defaultdict(list), defaultdict(list)
+    for p in plans: by_pkg[pk(p["package_no"])].append(p); by_app[p["app_id"]].append(p)
+
+    out = []
+    for tid in ids:
+        t, a, c, td, ad = tenders.get(tid), awards.get(tid), contracts.get(tid), tdetail.get(tid), adetail.get(tid)
+        desc = t["description"] if t else a["title"]
+        text = " ".join(filter(None, [desc, a and a["title"], ad and ad.get("package_name"), td and td.get("package")]))
+        p = {}
+        if ad: p.update({k: ad[k] for k in ("project_name", "budget_and_funds", "development_partner", "package_no", "procurement_method", "contract_signed",
+                "proposed_start", "expected_completion", "contract_price", "contractor_id", "contractor_address", "location", "tenders_received",
+                "tenders_responsive", "package_name") if ad.get(k) and ad[k] not in NA})
+        if td:
+            for k in ("project_name", "budget_type", "source_of_funds", "development_partner", "procurement_method", "app_id", "package"):
+                if td.get(k) and td[k] not in NA and k not in p: p[k] = td[k]
+        # ---- place ----
+        district, precision = o["district"], None
+        if o["multi"]:
+            # an office covering several districts: keep the work in a district only when its text names exactly one
+            loc = " ".join(filter(None, [text, p.get("location")]))
+            loc = re.sub(r"[A-Za-z']+[ -]*(Circle|Division|Zone|Region)\b|HED, ?[A-Za-z]+", " ", loc, flags=re.I)
+            loc = re.sub(r"Dhaka[\s-]*(Metro)?[\s-]*[A-Za-z]{1,3}[\s-]*\d", " ", loc, flags=re.I)      # vehicle numbers ("Dhaka Metro-GHA-11-3363")
+            stated, named = G.stated_districts(loc), G.find_districts(loc)
+            if len(stated) == 1: district = next(iter(stated))               # "... in Barishal District"
+            elif len(stated) > 1 or len(named) > 1: district = None           # several districts: not placed in any one
+            elif named: district = next(iter(named))
+            else: district = G.first_upazila_district(loc, division_districts)  # no district named: the first upazila named decides
+            if district is None: precision = "unplaced"
+        rids = sorted({r for r in re.findall(r"(?<!\d)\d{9}(?!\d)", text) if r in roads})
+        if rids and not o["multi"] and roads[rids[0]]["district"]: district = roads[rids[0]]["district"]
+        lon = lat = upazila = None
+        ll = re.search(r"Lat\w*[\s:=-]*([0-9]{2}\.[0-9]+).{0,25}?Long\w*[\s:=-]*([0-9]{2}\.[0-9]+)", text + " " + str(p.get("location") or ""), re.I)
+        line = next((roads[r]["line"] for r in rids if roads[r]["line"]), None)
+        if district is None:
+            pass
+        elif line:
+            part = max(line, key=len); lon, lat = part[len(part) // 2]
+            precision, upazila = "road", roads[rids[0]]["upazila"]
+        elif ll and BD[1] < float(ll.group(1)) < BD[3] and BD[0] < float(ll.group(2)) < BD[2] and \
+                (lambda b: b[0] - .05 < float(ll.group(2)) < b[2] + .05 and b[1] - .05 < float(ll.group(1)) < b[3] + .05)(G.districts[district]["bbox"]):
+            lon, lat, precision = float(ll.group(2)), float(ll.group(1)), "site"
+            upazila = G.find_upazila(text, district) or o["upazila"] or (lambda d, u: u if d == district else None)(*G.at_point(lon, lat))
+        else:
+            on = o["office_name"] or ""
+            upazila = (roads[rids[0]]["upazila"] if rids else None) or G.find_upazila(text, district) or G.find_upazila(p.get("location"), district) \
+                or (G.find_upazila(re.sub(r",[^,]*$", "", on), district) if re.search("Upazila Engineer|Pourashava", on) else None) or o["upazila"]
+            u = G.unit(district, upazila) if upazila else None
+            if u: (lon, lat), precision = u["centroid"], "upazila"
+            else: (lon, lat), precision, upazila = G.districts[district]["centroid"], "district", None
+        # ---- money, dates, people ----
+        award_value, contract_amount = a and a["value_bdt"], c and c["amount_bdt"]
+        value = p.get("contract_price") or award_value or contract_amount      # award figures first: a few eCMS amounts look mis-keyed
+        title = re.sub(r"^\s*APP[ -]?ID\s*[:\-]?\s*\d+\s*", "", desc or "").strip()
+        egp_status = t["status"] if t else "Contract Awarded"
+        award_date, pub = a and a["noa_date"], (t["publish_date"] if t else a["advertised"])
+        contractor = (c and c["awarded_to"]) or (a and a["awarded_to"])
+        funds = p.get("budget_and_funds") or " ".join(filter(None, [p.get("budget_type"), p.get("source_of_funds")])) or None
+        w = {"tender_id": tid, "office_id": oid, "agency": o["agency"], "agency_type": o["agency_type"], "title": title,
+             "status": status(c and c["work_status"], egp_status), "egp_status": egp_status, "kind": kind(title, bool(rids)),
+             "method": method({"procurement_method": p.get("procurement_method"), "type_method": t and t["type_method"]}),
+             "contractor": contractor, "contractor_key": ckey(contractor), "contractor_id": (c and c["company_id"]) or p.get("contractor_id"),
+             "value_bdt": value, "year": int((award_date or pub or "0")[:4]) or None, "publish_date": pub, "award_date": award_date,
+             "signed_date": db.iso(p.get("contract_signed")), "start_date": c and c["contract_start"], "end_date": c and c["contract_end"],
+             "expected_date": db.iso(p.get("expected_completion")), "proposed_start": db.iso(p.get("proposed_start")),
+             "project": p.get("project_name"), "funds": funds, "development_partner": p.get("development_partner"),
+             "bids_received": num(p.get("tenders_received")), "bids_responsive": num(p.get("tenders_responsive")),
+             "division": G.division.get(district) or o["division"], "district": district, "upazila": upazila, "precision": precision, "lon": lon, "lat": lat,
+             "location": p.get("location"), "roads": json.dumps(rids) if rids else None,
+             "in_tender_list": int(bool(t)), "value_mismatch": int(bool(award_value and contract_amount and not 0.5 < contract_amount / award_value < 2)),
+             "source_url": f"https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id={tid}&h=t" if t else
+                           f"https://www.eprocure.gov.bd/resources/common/ViewAwardedContracts.jsp?pkgLotId={a['pkg_lot_id']}&tenderid={tid}"}
+        # ---- plan package: office + package number, else the package number at the start of the title, else APP ID + shared title words ----
+        cands = by_pkg.get(pk(p.get("package_no"))) if pk(p.get("package_no")) else None
+        if not cands:
+            head = pk((desc or "").split(" ")[0])
+            cands = by_pkg.get(head) if len(head) >= 6 else None
+        if not cands:
+            m = re.search(r"APP[\s-]*ID\s*[:\-]?\s*(\d+)", " ".join(str(x or "") for x in (desc, t and t["reference"], p.get("app_id"))), re.I)
+            app = (m.group(1) if m else None) or (str(p["app_id"]) if p.get("app_id") else None)
+            if app and app in by_app:
+                words = set(re.findall(r"[a-z]{4,}", (desc or "").lower()))
+                score = lambda q: len(words & set(re.findall(r"[a-z]{4,}", q["description"].lower())))
+                best = max(by_app[app], key=score)
+                if score(best) >= 4: cands = [best]
+        if cands:
+            q = cands[0]
+            w.update(plan_estimate_bdt=q["estimated_cost_bdt"], plan_fy=q["fy"], plan_id=q["plan_id"], plan_method=q["method"])
+        out.append(w)
+    return out
+
+def unify_contractors(con):
+    """One key per firm. A name that always appears with the same e-GP tenderer ID takes that ID, so different spellings
+    of one firm merge; a name seen with several IDs is left as it is (it may be several firms)."""
+    name_ids, id_names = defaultdict(set), defaultdict(Counter)
+    for r in con.execute("SELECT contractor, contractor_id FROM works WHERE contractor IS NOT NULL"):
+        k = ckey(r["contractor"])
+        if k and r["contractor_id"] and str(r["contractor_id"]).strip().isdigit():
+            name_ids[k].add(str(r["contractor_id"]).strip()); id_names[str(r["contractor_id"]).strip()][r["contractor"]] += 1
+    con.execute("DELETE FROM contractors")
+    agg = defaultdict(lambda: {"names": Counter(), "n": 0, "v": 0.0, "id": None})
+    updates = []
+    for r in con.execute("SELECT tender_id, contractor, contractor_id, value_bdt FROM works WHERE contractor IS NOT NULL"):
+        k = ckey(r["contractor"])
+        if not k: continue
+        cid = str(r["contractor_id"]).strip() if r["contractor_id"] and str(r["contractor_id"]).strip().isdigit() else None
+        if cid is None and len(name_ids.get(k, ())) == 1: cid = next(iter(name_ids[k]))
+        key = "id:" + cid if cid else k
+        updates.append((key, r["tender_id"]))
+        g = agg[key]; g["names"][r["contractor"]] += 1; g["n"] += 1; g["v"] += r["value_bdt"] or 0; g["id"] = cid
+    con.executemany("UPDATE works SET contractor_key=? WHERE tender_id=?", updates)
+    con.executemany("INSERT INTO contractors VALUES (?,?,?,?,?,?)",
+                    [(k, g["names"].most_common(1)[0][0], g["id"], json.dumps(sorted(g["names"]), ensure_ascii=False), g["n"], g["v"]) for k, g in agg.items()])
+    merged = sum(1 for g in agg.values() if len({ckey(n) for n in g["names"]}) > 1)
+    return len(agg), merged, sum(len(v) > 1 for v in name_ids.values())
+
+T = {"hi": 2.0, "lo": 0.5, "sd": 5, "dm_share": 0.25, "dm_min": 20}
+def set_flags(con):
+    """Red flags (see scrapers/build_flags.py for the wording): sb single bid, hi/lo price far from the plan,
+    sd 5+ awards to one contractor from one office on one day, dm a contractor with 25%+ of an office's contract value."""
+    con.execute("UPDATE works SET flags=NULL, flag_share=NULL")
+    by_office = defaultdict(list)
+    for r in con.execute("SELECT tender_id, office_id, method, bids_received, value_bdt, plan_estimate_bdt, contractor_key, award_date FROM works"):
+        by_office[r["office_id"]].append(r)
+    updates, count = [], Counter()
+    for ws in by_office.values():
+        day, val = Counter(), Counter()
+        for w in ws:
+            if w["contractor_key"] and w["award_date"]: day[(w["contractor_key"], w["award_date"])] += 1
+            if w["contractor_key"] and w["value_bdt"]: val[w["contractor_key"]] += w["value_bdt"]
+        priced, total = sum(1 for w in ws if w["contractor_key"] and w["value_bdt"]), sum(val.values())
+        for w in ws:
+            f = []
+            if w["bids_received"] == 1 and w["method"] in ("OTM", "LTM"): f.append("sb")
+            if w["value_bdt"] and w["plan_estimate_bdt"]:
+                r = w["value_bdt"] / w["plan_estimate_bdt"]
+                if r > T["hi"]: f.append("hi")
+                elif r < T["lo"]: f.append("lo")
+            if w["award_date"] and day.get((w["contractor_key"], w["award_date"]), 0) >= T["sd"]: f.append("sd")
+            share = val[w["contractor_key"]] / total if total and w["contractor_key"] in val else 0
+            dm = priced >= T["dm_min"] and share >= T["dm_share"]
+            if dm: f.append("dm")
+            if f: updates.append((",".join(f), round(share, 3) if dm else None, w["tender_id"])); count.update(f)
+    con.executemany("UPDATE works SET flags=?, flag_share=? WHERE tender_id=?", updates)
+    return len(updates), dict(count)
+
+def main(only=None):
+    con, G = db.connect(), Gazetteer()
+    roads = {r["road_code"]: {"district": r["district"], "upazila": r["upazila"], "line": None} for r in con.execute("SELECT road_code, district, upazila FROM roads")}
+    if con.execute("SELECT name FROM sqlite_master WHERE name='road_lines'").fetchone():
+        for r in con.execute("SELECT road_code, parts FROM road_lines"):
+            if r["road_code"] in roads: roads[r["road_code"]]["line"] = json.loads(r["parts"])
+    by_div = defaultdict(list)
+    for d, div in G.division.items(): by_div[div].append(d)
+    offices = [dict(r) for r in con.execute("SELECT * FROM offices")]
+    if only: offices = [o for o in offices if o["office_id"] in only]
+    n = 0
+    for o in offices:
+        ws = build_office(con, G, o, roads, by_div.get(o["division"], []))
+        con.execute("DELETE FROM works WHERE office_id=?", (o["office_id"],))
+        if ws:
+            cols = list(ws[0].keys() | {"plan_estimate_bdt", "plan_fy", "plan_id", "plan_method"})
+            con.executemany(f"INSERT OR REPLACE INTO works ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", [[w.get(c) for c in cols] for w in ws])
+        n += len(ws)
+    firms, merged, ambiguous = unify_contractors(con)
+    flagged, counts = set_flags(con)
+    con.commit()
+    print(f"works built {n} from {len(offices)} offices | contractors {firms} ({merged} merged across spellings, {ambiguous} names with several IDs left apart)")
+    print(f"flagged {flagged}: {counts}")
+    print("by precision:", dict(con.execute("SELECT precision, count(*) FROM works GROUP BY 1").fetchall()))
+
+if __name__ == "__main__": main(set(sys.argv[1:]) or None)

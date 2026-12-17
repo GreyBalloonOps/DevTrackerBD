@@ -13,6 +13,7 @@ from .egp import UA
 RSDMS, GIS, RAW = "https://rsdms.lged.gov.bd/LandingPage/", "https://gis.lged.gov.bd/GeoServerGateway/ows?", "data/raw/roads"
 
 class Unavailable(Exception): pass
+gis_up = True      # set to False for the rest of the run once the GIS server fails
 
 def get(name, url):
     path = f"{RAW}/{name}.json"
@@ -39,7 +40,8 @@ def lged_districts(G):
 def district(con, G, name, lged_id):
     con.execute("CREATE TABLE IF NOT EXISTS road_lines (road_code TEXT PRIMARY KEY, parts TEXT)")
     upz = get(f"upazilas_{lged_id}", f"{RSDMS}GetUpazilaByDistrict?id={lged_id}")
-    n_roads = n_lines = 0; unmatched = []; gis_up = True
+    global gis_up
+    n_roads = n_lines = 0; unmatched = []
     for u in upz:
         unit = G.match_unit(u["text"], name)
         if not unit: unmatched.append(u["text"])

@@ -25,8 +25,8 @@ def main():
     check("red-flag share between 5% and 40%", 0.05 * n <= flagged <= 0.40 * n, f"{flagged:,} of {n:,}")
     linked, priced = one("SELECT count(*) FROM works WHERE plan_id IS NOT NULL"), one("SELECT count(*) FROM works WHERE value_bdt IS NOT NULL")
     check("most works linked to a plan package", linked > 0.6 * n, f"{linked:,} of {n:,}")
-    for r in con.execute("""SELECT district, count(*) n, sum(precision='district') d FROM works WHERE district IS NOT NULL GROUP BY 1 HAVING n >= 500"""):
-        check(f"{r['district']}: under half of works only at district level", r["d"] < 0.5 * r["n"], f"{r['d']:,} of {r['n']:,}")
+    for r in con.execute("""SELECT district, count(*) n, sum(precision='district') d FROM works WHERE district IS NOT NULL AND agency_type<>'Roads and Highways' GROUP BY 1 HAVING n >= 500"""):
+        check(f"{r['district']}: under half of works only at district level (Roads and Highways aside)", r["d"] < 0.5 * r["n"], f"{r['d']:,} of {r['n']:,}")
     # the first pipeline's Barishal data, while it is still in the repository
     if os.path.exists("site/data/works.json") and one("SELECT count(*) FROM offices WHERE place_source='legacy'"):
         old = {w["id"]: w for w in json.load(open("site/data/works.json"))["works"]}

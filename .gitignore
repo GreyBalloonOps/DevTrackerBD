@@ -1,0 +1,13 @@
+# raw downloads (cached e-GP / RSDMS / GIS pages) - large, rebuilt by the scrapers
+data/raw/
+# HDX source files (48 MB) - download again from data.humdata.org, see SCRAPING_FINDINGS.md
+data/boundaries/hdx/
+data/population/hdx/
+# derived by scrapers/join_barishal.py
+data/barishal_tenders.geojson
+# local only
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+probe_output/

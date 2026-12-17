@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Government Works Tracker · Barishal</title>
+<meta name="theme-color" content="#0f3d3e">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{
+  --ink:#16242b; --muted:#5d6b73; --line:#dfe5e8; --bg:#f6f8f8; --card:#fff; --brand:#0f3d3e; --brand2:#176b6d;
+  --completed:#2e8b57; --ongoing:#d9861a; --awarded:#2f6fd0; --tendering:#8757d1; --closed:#8b939b;
+  --sheet-w:400px; --radius:14px; --shadow:0 6px 24px rgba(15,40,45,.18);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Hind Siliguri",sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+#map{position:fixed;inset:0}
+
+/* top bar */
+#top{position:fixed;top:0;left:0;right:0;z-index:5;padding:calc(8px + env(safe-area-inset-top)) 10px 0;pointer-events:none}
+#top>*{pointer-events:auto}
+.bar{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 6px 6px 12px}
+.brand{font-weight:700;color:var(--brand);white-space:nowrap;font-size:14px;line-height:1.15}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+#q{flex:1;min-width:0;border:0;outline:0;background:var(--bg);border-radius:10px;padding:9px 12px;font-size:15px}
+.iconbtn{border:0;background:var(--bg);border-radius:10px;height:38px;min-width:38px;padding:0 10px;font-weight:600;color:var(--brand)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;box-shadow:0 1px 4px rgba(15,40,45,.12);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip.filter{font-weight:600;color:var(--brand)}
+.chip.filter.on{background:#e3f1f1;border-color:var(--brand2)}
+
+/* sheet */
+#sheet{position:fixed;z-index:6;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column}
+#grip{flex:none;padding:8px 14px 8px;touch-action:none;cursor:grab}
+#grip:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#c9d2d6;margin:0 auto 8px}
+.summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.summary b{font-size:17px}
+.summary span{color:var(--muted);font-size:13px;text-align:right}
+#body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 10px calc(14px + env(safe-area-inset-bottom))}
+.scope{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eef5f5;border-radius:10px;padding:8px 10px;margin:2px 0 8px;font-size:13px}
+.scope button{border:0;background:none;color:var(--brand2);font-weight:600}
+.item{display:block;width:100%;text-align:left;border:0;background:none;border-top:1px solid var(--line);padding:10px 4px}
+.item:hover{background:#f3f7f7}
+.item .ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:550}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--muted);font-size:12.5px;margin-top:3px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.badge i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.val{font-weight:650;color:var(--ink)}
+.more{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px;margin:10px 0;font-weight:600;color:var(--brand)}
+.empty{color:var(--muted);text-align:center;padding:28px 10px}
+
+/* detail */
+.back{border:0;background:none;color:var(--brand2);font-weight:600;padding:6px 0}
+.detail h2{font-size:16.5px;line-height:1.35;margin:4px 0 8px}
+.kv{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:7px 10px;font-size:13.5px;margin:10px 0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+.big{display:flex;gap:10px;margin:8px 0}
+.big div{flex:1;background:var(--bg);border-radius:10px;padding:8px 10px}
+.big small{display:block;color:var(--muted);font-size:11.5px}
+.big b{font-size:15.5px}
+.note{background:#fff7e6;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#6b4e12;margin:8px 0}
+.src{display:inline-block;margin:6px 0 4px;color:var(--brand2);font-weight:600;text-decoration:none}
+.foot{color:var(--muted);font-size:11.5px;padding:12px 4px 0;border-top:1px solid var(--line);margin-top:10px}
+
+.chip.tool{font-weight:600;color:var(--brand)}
+.chip.tool[aria-pressed="true"]{color:#fff}
+.chip.cfilter{background:#fff3e0;border-color:#e8b46a}
+/* insights */
+#insights{position:fixed;inset:0;z-index:7;background:var(--bg);display:none;flex-direction:column}
+#insights.open{display:flex}
+#insights>header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+#insights>header b{font-size:17px;color:var(--brand)}
+#insights>header small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+#ibody{flex:1;overflow-y:auto;padding:12px 12px calc(30px + env(safe-area-inset-bottom))}
+.iwrap{max-width:1040px;margin:0 auto;display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:900px){.iwrap{grid-template-columns:1fr 1fr}.iwrap .wide{grid-column:1/-1}}
+.card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:0 1px 4px rgba(15,40,45,.08);min-width:0}
+.card h3{margin:0 0 2px;font-size:15.5px}
+.card .sub{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--card);border-radius:var(--radius);padding:12px 14px;box-shadow:0 1px 4px rgba(15,40,45,.08)}
+.tile small{display:block;color:var(--muted);font-size:12px}
+.tile b{font-size:20px;line-height:1.25}
+.tile span{display:block;color:var(--muted);font-size:12px}
+.seg{display:inline-flex;background:var(--bg);border-radius:9px;padding:2px;margin:0 0 10px}
+.seg button{border:0;background:none;border-radius:7px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--brand);box-shadow:0 1px 3px rgba(15,40,45,.15)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin:0 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.brow{display:grid;grid-template-columns:minmax(84px,30%) 1fr auto;gap:8px;align-items:center;padding:5px 0;border:0;background:none;width:100%;text-align:left;font-size:13px}
+button.brow:hover{background:#f3f7f7}
+.brow.stack{grid-template-columns:1fr auto;row-gap:3px}
+.brow.stack .nm{grid-column:1/-1;white-space:normal;font-weight:550}
+.brow.stack .nm small{display:inline;margin-left:6px}
+.brow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .nm small{display:block;color:var(--muted);font-size:11.5px}
+.brow .vl{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.brow .vl small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.track{display:flex;gap:2px;height:14px;min-width:0}
+.track i{display:block;height:100%;min-width:2px;background:#176b6d}
+.track i:last-child{border-radius:0 4px 4px 0}
+.cols{display:flex;align-items:flex-end;gap:3px;height:130px;border-bottom:1px solid var(--line)}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+.cols i{display:block;background:#176b6d;border-radius:4px 4px 0 0;min-height:1px}
+.colx{display:flex;gap:3px;font-size:10.5px;color:var(--muted);margin-top:3px}
+.colx span{flex:1;text-align:center;min-width:0;overflow:hidden}
+.flag{border-top:1px solid var(--line);padding:8px 0;font-size:13px;display:block;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0}
+button.flag:hover{background:#f3f7f7}
+.flag b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:550}
+.flag span{color:var(--muted);font-size:12.5px}
+.flag em{font-style:normal;font-weight:650;color:#a2470b}
+.caveat{background:#fff7e6;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#6b4e12;margin:8px 0 0}
+.stat{font-size:13.5px;margin:0 0 8px}.stat b{font-size:17px}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#16242b;color:#fff;font-size:12px;padding:6px 8px;border-radius:8px;max-width:240px;display:none;line-height:1.35}
+#layers{position:fixed;z-index:6;left:10px;top:calc(104px + env(safe-area-inset-top));width:min(300px,calc(100vw - 20px));background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;display:none}
+#layers.open{display:block}
+#layers b{display:block;font-size:14.5px}#layers small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+#layers label{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+#layers label i{width:11px;height:11px;border-radius:50%;flex:none}
+#layers label span{flex:1}#layers label em{font-style:normal;color:var(--muted);font-size:12.5px}
+#layers input{width:18px;height:18px;accent-color:var(--brand)}
+.tscroll{overflow-x:auto;margin:0 -4px}
+.ftable{border-collapse:separate;border-spacing:2px;font-size:12.5px;width:100%;min-width:640px}
+.ftable th{font-weight:600;text-align:left;padding:5px 6px;white-space:nowrap}
+.ftable thead th{color:var(--muted);font-weight:500;font-size:11.5px;text-align:right;white-space:normal;vertical-align:bottom}
+.ftable td{text-align:right;padding:5px 8px;border-radius:4px;font-variant-numeric:tabular-nums}
+.ftable tr.on th{color:var(--brand2)}
+.ftable tr.tot td,.ftable tr.tot th{font-weight:700;border-top:1px solid var(--line)}
+.maplibregl-popup-content{font:13px/1.4 system-ui,sans-serif;border-radius:10px;padding:9px 11px}
+/* filter panel */
+#veil{position:fixed;inset:0;background:rgba(10,25,30,.4);z-index:8;display:none}
+#filters{position:fixed;z-index:9;background:var(--card);display:none;flex-direction:column;box-shadow:var(--shadow)}
+#filters.open,#veil.open{display:flex}
+#filters header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px;font-weight:700;font-size:16px}
+#filters .in{overflow-y:auto;padding:0 16px 8px}
+#filters label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px}
+#filters select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);font-size:15px}
+.row{display:flex;gap:8px}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}
+.kinds .chip{box-shadow:none}
+#filters footer{display:flex;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+#filters footer button{flex:1;border-radius:10px;padding:11px;border:1px solid var(--line);background:var(--card);font-weight:600}
+#filters footer .primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+.maplibregl-ctrl-bottom-right{display:none}
+#tlegend{position:fixed;z-index:4;left:12px;top:calc(108px + env(safe-area-inset-top));background:var(--card);border-radius:10px;box-shadow:0 1px 6px rgba(15,40,45,.2);padding:7px 10px;font-size:11.5px;color:var(--muted);display:none}
+#tlegend .seg button{padding:3px 9px;font-size:12px}
+#tlegend b{display:block;color:var(--ink);font-size:12px;margin-bottom:4px}
+#tlegend i{display:block;width:150px;height:9px;border-radius:5px;background:linear-gradient(90deg,#e3f0ef,#a9d3d0,#5fa9a8,#237a7c,#0f3d3e)}
+#tlegend span{display:flex;justify-content:space-between;margin-top:3px}
+@media (min-width:768px){#tlegend{left:calc(var(--sheet-w) + 24px);top:12px}}
+@media (max-width:767px){
+  #sheet{left:0;right:0;bottom:0;height:88dvh;border-radius:18px 18px 0 0;transition:transform .25s ease;will-change:transform}
+  #sheet.drag{transition:none}
+  #filters{left:0;right:0;bottom:0;max-height:86dvh;border-radius:18px 18px 0 0}
+  .maplibregl-ctrl-top-right{top:120px}
+  .brand small{display:none}
+}
+@media (min-width:768px){
+  #top{right:auto;width:calc(var(--sheet-w) + 20px)}
+  #sheet{left:10px;top:118px;bottom:10px;width:var(--sheet-w);border-radius:var(--radius)}
+  #grip{cursor:default}#grip:before{display:none}
+  #filters{left:50%;top:50%;transform:translate(-50%,-50%);width:420px;max-height:84vh;border-radius:var(--radius)}
+}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Map of local government works"></div>
+
+<div id="top">
+  <div class="bar">
+    <div class="brand"><span data-i18n="brand">Govt Works</span><small data-i18n="district">Barishal district</small></div>
+    <input id="q" type="search" autocomplete="off" data-i18n-ph="search" placeholder="Search work, contractor, road…">
+    <button class="iconbtn" id="lang" aria-label="Switch language">বাং</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<section id="sheet" aria-live="polite">
+  <div id="grip"><div class="summary"><b id="count"></b><span id="total"></span></div></div>
+  <div id="body"></div>
+</section>
+
+<section id="insights" aria-label="Insights">
+  <header><div><b data-i18n="insights">Insights</b><small id="isub"></small></div><button class="iconbtn" id="iclose" aria-label="Close">✕</button></header>
+  <div id="ibody"></div>
+</section>
+<div id="layers"></div>
+<div id="tip"></div>
+<div id="tlegend"><b id="tl-title"></b><div class="seg" id="tl-seg" style="margin:0 0 6px"></div><i></i><span><em id="tl-min" style="font-style:normal"></em><em id="tl-max" style="font-style:normal"></em></span><div id="tl-extra" style="margin-top:4px"></div></div>
+<div id="veil"></div>
+<div id="filters" role="dialog" aria-modal="true">
+  <header><span data-i18n="filters">Filters</span><button class="iconbtn" id="fclose" aria-label="Close">✕</button></header>
+  <div class="in">
+    <label data-i18n="agency">Agency</label><div class="kinds" id="agencies"></div>
+    <label data-i18n="type">Type of work</label><div class="kinds" id="kinds"></div>
+    <label data-i18n="upazila">Upazila</label><select id="fu"></select>
+    <label data-i18n="project">Project</label><select id="fp"></select>
+    <label data-i18n="years">Years</label><div class="row"><select id="fy0"></select><select id="fy1"></select></div>
+    <label data-i18n="sort">Sort list by</label>
+    <select id="fs"><option value="value" data-i18n="s_value">Largest value</option><option value="new" data-i18n="s_new">Newest</option></select>
+  </div>
+  <footer><button id="freset" data-i18n="reset">Reset</button><button class="primary" id="fapply" data-i18n="show">Show results</button></footer>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const COLORS={completed:'#2e8b57',ongoing:'#d9861a',awarded:'#2f6fd0',tendering:'#8757d1',closed:'#8b939b'};
+const STATUSES=['ongoing','completed','awarded','tendering','closed'];
+const KINDS=['road','bridge','school','building','water','market','health','river','other'];  // order matches the validated chart palette
+const I18N={
+ en:{brand:'Govt Works',district:'Barishal district',agency:'Agency',a_LGED:'LGED',a_DPHE:'DPHE (public health engineering)','a_City Corporation':'City Corporation',a_Pourashava:'Pourashava','a_Upazila Parishad':'Upazila Parishad','a_Zila Parishad':'Zila Parishad','a_Education Engineering':'Education Engineering (EED)','a_Health Engineering':'Health Engineering (HED)','a_Roads and Highways':'Roads and Highways (RHD)','a_Water Development Board':'Water Development Board (BWDB)',search:'Search work, contractor, road…',filters:'Filters',type:'Type of work',upazila:'Upazila',project:'Project',years:'Years',sort:'Sort list by',s_value:'Largest value',s_new:'Newest',reset:'Reset',show:'Show results',all:'All',
+  ongoing:'Ongoing',completed:'Completed',awarded:'Awarded',tendering:'In tender',closed:'Not proceeding',
+  road:'Road',bridge:'Bridge / culvert',school:'School',health:'Hospital / clinic',building:'Building',water:'Water / sanitation / drain',river:'River / embankment / canal',market:'Market / ghat',other:'Other',
+  works:'works',total:'contract value',more:'Show more',none:'No works match these filters.',back:'‹ Back to list',
+  value:'Contract value',contractor:'Contractor',project_:'Project',funds:'Funding',partner:'Development partner',method:'Method',office:'Office',
+  published:'Tender published',awardedOn:'Award notified',signed:'Contract signed',start:'Start',end:'End',expected:'Expected completion',
+  location:'Location',roads:'Road',egp:'e-GP status',source:'View on e-GP ↗',id:'Tender ID',
+  n_upazila:'Exact site not published. Shown at the centre of the upazila.',n_district:'District-wide work. Shown at the centre of the district.',n_site:'Shown at the coordinates published in the tender.',n_road:'Shown on the road line from LGED\'s road database.',
+  n_awarded:'Awarded, but e-GP has no completion record for this work.',
+  planEst:'Planned estimate',ofPlan:'contract is',ofPlan2:'of the plan',areaScope:'Works without an exact site in',roadScope:'Works at this spot',clear:'Clear',crore:'crore',lakh:'lakh',novalue:'No award yet',
+  foot:'Compiled from public pages of e-GP (eprocure.gov.bd) and LGED\'s road and GIS portals. Data as of 16 Dec 2026. Unofficial; check the source link before relying on a record. Upazila boundaries and 2022 population: Bangladesh Bureau of Statistics via OCHA HDX (CC BY-IGO).',legend:'Dark circles: works on a mapped road or site. White circles: works with no exact site, shown at the upazila centre.'},
+ bn:{brand:'সরকারি কাজ',district:'বরিশাল জেলা',agency:'সংস্থা',a_LGED:'এলজিইডি',a_DPHE:'ডিপিএইচই (জনস্বাস্থ্য প্রকৌশল)','a_City Corporation':'সিটি কর্পোরেশন',a_Pourashava:'পৌরসভা','a_Upazila Parishad':'উপজেলা পরিষদ','a_Zila Parishad':'জেলা পরিষদ','a_Education Engineering':'শিক্ষা প্রকৌশল (ইইডি)','a_Health Engineering':'স্বাস্থ্য প্রকৌশল (এইচইডি)','a_Roads and Highways':'সড়ক ও জনপথ (সওজ)','a_Water Development Board':'পানি উন্নয়ন বোর্ড (পাউবো)',search:'কাজ, ঠিকাদার, রাস্তা খুঁজুন…',filters:'ফিল্টার',type:'কাজের ধরন',upazila:'উপজেলা',project:'প্রকল্প',years:'বছর',sort:'তালিকা সাজান',s_value:'সর্বোচ্চ মূল্য',s_new:'সবচেয়ে নতুন',reset:'রিসেট',show:'ফলাফল দেখুন',all:'সব',
+  ongoing:'চলমান',completed:'সম্পন্ন',awarded:'কার্যাদেশ প্রদত্ত',tendering:'দরপত্র চলছে',closed:'বাতিল / পুনঃদরপত্র',
+  road:'রাস্তা',bridge:'সেতু / কালভার্ট',school:'বিদ্যালয়',health:'হাসপাতাল / ক্লিনিক',building:'ভবন',water:'পানি / স্যানিটেশন / ড্রেন',river:'নদী / বাঁধ / খাল',market:'বাজার / ঘাট',other:'অন্যান্য',
+  works:'টি কাজ',total:'চুক্তিমূল্য',more:'আরও দেখুন',none:'এই ফিল্টারে কোনো কাজ পাওয়া যায়নি।',back:'‹ তালিকায় ফিরুন',
+  value:'চুক্তিমূল্য',contractor:'ঠিকাদার',project_:'প্রকল্প',funds:'অর্থায়ন',partner:'উন্নয়ন সহযোগী',method:'পদ্ধতি',office:'দপ্তর',
+  published:'দরপত্র প্রকাশ',awardedOn:'কার্যাদেশের তারিখ',signed:'চুক্তি স্বাক্ষর',start:'শুরু',end:'শেষ',expected:'সম্ভাব্য সমাপ্তি',
+  location:'অবস্থান',roads:'রাস্তা',egp:'ই-জিপি অবস্থা',source:'ই-জিপিতে দেখুন ↗',id:'দরপত্র আইডি',
+  n_upazila:'সঠিক স্থান প্রকাশিত নয়। উপজেলার কেন্দ্রে দেখানো হয়েছে।',n_district:'জেলাব্যাপী কাজ। জেলার কেন্দ্রে দেখানো হয়েছে।',n_site:'দরপত্রে প্রকাশিত স্থানাঙ্কে দেখানো হয়েছে।',n_road:'এলজিইডির রোড ডাটাবেইজের রাস্তার রেখায় দেখানো হয়েছে।',
+  n_awarded:'কার্যাদেশ দেওয়া হয়েছে, তবে ই-জিপিতে সমাপ্তির তথ্য নেই।',
+  planEst:'পরিকল্পিত প্রাক্কলন',ofPlan:'চুক্তি মূল্য পরিকল্পনার',ofPlan2:'',areaScope:'সঠিক স্থান ছাড়া কাজ:',roadScope:'এই স্থানের কাজ',clear:'মুছুন',crore:'কোটি',lakh:'লাখ',novalue:'কার্যাদেশ হয়নি',
+  foot:'ই-জিপি (eprocure.gov.bd) এবং এলজিইডির রোড ও জিআইএস পোর্টালের উন্মুক্ত তথ্য থেকে সংকলিত। তথ্য ১৬ ডিসেম্বর ২০২৬ পর্যন্ত। অনানুষ্ঠানিক; নির্ভর করার আগে উৎস লিংক যাচাই করুন। উপজেলার সীমানা ও ২০২২ সালের জনসংখ্যা: বাংলাদেশ পরিসংখ্যান ব্যুরো, OCHA HDX-এর মাধ্যমে (CC BY-IGO)।',legend:'গাঢ় বৃত্ত: ম্যাপের রাস্তায় কাজ। সাদা বৃত্ত: সঠিক স্থান ছাড়া কাজ, উপজেলার কেন্দ্রে দেখানো।'}
+};
+let lang=localStorage.getItem('lang')||'en';
+const t=k=>I18N[lang][k]??I18N.en[k]??k;
+const num=(n,d=0)=>n.toLocaleString(lang==='bn'?'bn-BD':'en-IN',{maximumFractionDigits:d,minimumFractionDigits:0});
+const money=v=>v==null?'':'৳ '+(v>=1e7?num(v/1e7,v>=1e9?0:2)+' '+t('crore'):num(v/1e5,v>=1e6?1:2)+' '+t('lakh'));
+const dateFmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString(lang==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+
+let DATA,WORKS=[],BYID=new Map(),map,mapReady=false,linesLoaded=false;
+const state={q:'',status:new Set(),kind:new Set(),agency:new Set(),contractor:null,totals:false,upazila:'',project:'',y0:0,y1:9999,sort:'value',scope:null,selected:null,shown:40};
+let current=[];
+
+function applyI18n(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  $('lang').textContent=lang==='en'?'বাং':'EN';
+}
+function filterCount(){return state.agency.size+state.kind.size+(state.upazila?1:0)+(state.project!==''?1:0)+((state.y0>DATA.ymin||state.y1<DATA.ymax)?1:0)}
+function renderChips(){
+  const n=filterCount();
+  $('chips').innerHTML=`<button class="chip filter ${n?'on':''}" id="fopen">☰ ${t('filters')}${n?' · '+num(n):''}</button>`+
+    `<button class="chip tool" id="iopen">◔ ${t('insights')}</button><button class="chip tool" id="totals" aria-pressed="${state.totals}">৳ ${t('totals')}</button>`+
+    (typeof facOn!=='undefined'?`<button class="chip tool" id="lopen" aria-pressed="${facOn.size>0}">◈ ${t('layers')}${facOn.size?' · '+num(facOn.size):''}</button>`:'')+
+    (state.contractor?`<button class="chip cfilter" id="cclear">${esc(state.contractor.name)} ✕</button>`:'')+
+    STATUSES.map(s=>`<button class="chip" data-s="${s}" aria-pressed="${state.status.has(s)}"><span class="dot" style="background:${COLORS[s]}"></span>${t(s)}</button>`).join('');
+}
+function renderFilterForm(){
+  $('agencies').innerHTML=DATA.agencies.map(a=>`<button class="chip" data-a="${a}" aria-pressed="${state.agency.has(a)}">${t('a_'+a)}</button>`).join('');
+  $('kinds').innerHTML=KINDS.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${state.kind.has(k)}">${t(k)}</button>`).join('');
+  $('fu').innerHTML=`<option value="">${t('all')}</option>`+DATA.upazilas.map(u=>`<option ${u===state.upazila?'selected':''}>${u}</option>`).join('');
+  const pc=new Map();WORKS.forEach(w=>{if(w.p!=null)pc.set(w.p,(pc.get(w.p)||0)+1)});
+  $('fp').innerHTML=`<option value="">${t('all')}</option>`+[...pc].sort((a,b)=>b[1]-a[1]).map(([i,c])=>`<option value="${i}" ${String(i)===String(state.project)?'selected':''}>${esc(DATA.projects[i])} (${num(c)})</option>`).join('');
+  const ys=[];for(let y=DATA.ymin;y<=DATA.ymax;y++)ys.push(y);
+  $('fy0').innerHTML=ys.map(y=>`<option ${y===state.y0?'selected':''}>${y}</option>`).join('');
+  $('fy1').innerHTML=ys.map(y=>`<option ${y===state.y1?'selected':''}>${y}</option>`).join('');
+  $('fs').value=state.sort;
+}
+function compute(){
+  const q=state.q.trim().toLowerCase();
+  let r=WORKS.filter(w=>
+    (!state.contractor||w.ck===state.contractor.key)&&(!state.status.size||state.status.has(w.s))&&(!state.agency.size||state.agency.has(w.a))&&(!state.kind.size||state.kind.has(w.k))&&
+    (!state.upazila||w.u===state.upazila)&&(state.project===''||w.p===+state.project)&&
+    (!w.y||(w.y>=state.y0&&w.y<=state.y1))&&(!q||w.hay.includes(q)));
+  r.sort(state.sort==='new'?(a,b)=>(b.aw||b.pub||'').localeCompare(a.aw||a.pub||''):(a,b)=>(b.v||0)-(a.v||0));
+  return r;
+}
+function update(keepScope){
+  if(!keepScope)state.scope=null;
+  current=compute();state.shown=40;
+  renderChips();renderSummary();
+  if(state.selected)renderDetail(state.selected);else renderList();
+  updateMap();
+  if(typeof renderInsights==='function'&&$('insights').classList.contains('open'))renderInsights();
+}
+function listed(){return state.scope?current.filter(w=>state.scope.ids.has(w.id)):current}
+function renderSummary(){
+  const L=listed(),sum=L.reduce((a,w)=>a+(w.v||0),0);
+  $('count').textContent=num(L.length)+' '+t('works');
+  $('total').textContent=sum?money(sum)+' '+t('total'):'';
+}
+function badge(w){return `<span class="badge"><i style="background:${COLORS[w.s]}"></i>${t(w.s)}</span>`}
+function renderList(){
+  const L=listed();let h='';
+  if(state.scope)h+=`<div class="scope"><span>${esc(state.scope.label)}</span><button id="unscope">${t('clear')} ✕</button></div>`;
+  if(!L.length)h+=`<div class="empty">${t('none')}</div>`;
+  h+=L.slice(0,state.shown).map(w=>`<button class="item" data-id="${w.id}"><span class="ttl">${esc(w.t)}</span>
+    <span class="meta">${badge(w)}<span class="val">${w.v?money(w.v):t('novalue')}</span><span>${w.a&&w.a!=='LGED'?esc(t('a_'+w.a).split(' (')[0])+' · ':''}${esc(w.u||t('district'))}${w.y?' · '+w.y:''}</span>${w.c?`<span>${esc(w.c)}</span>`:''}</span></button>`).join('');
+  if(L.length>state.shown)h+=`<button class="more" id="more">${t('more')} (${num(L.length-state.shown)})</button>`;
+  h+=`<div class="foot">${t('legend')}<br><br>${t('foot')}</div>`;
+  $('body').innerHTML=h;
+}
+function renderDetail(w){
+  const row=(k,v)=>v?`<dt>${t(k)}</dt><dd>${v}</dd>`:'';
+  const roads=(w.r||[]).map(r=>`${esc(r[1])} <span style="color:var(--muted)">(${esc(r[0])}, ${esc(r[2])}, ${num(r[3],2)} km)</span>`).join('<br>');
+  $('body').innerHTML=`<div class="detail"><button class="back" id="back">${t('back')}</button>
+   <div>${badge(w)} <span style="color:var(--muted);font-size:12.5px">· ${t(w.k)}</span></div>
+   <h2>${esc(w.t)}</h2>
+   <div class="big"><div><small>${t('value')}</small><b>${w.v?money(w.v):'—'}</b></div><div><small>${t('upazila')}</small><b>${esc(w.u||'—')}</b></div></div>
+   ${w.s==='awarded'?`<div class="note">${t('n_awarded')}</div>`:''}
+   <dl class="kv">${row('agency',esc(w.ag))}${row('contractor',esc(w.c))}${row('project_',w.p!=null?esc(DATA.projects[w.p]):'')}${row('funds',esc(w.f))}${row('planEst',w.es?money(w.es)+(w.pf?' · '+esc(w.pf):'')+(w.v?` · ${t('ofPlan')} ${Math.round(w.v/w.es*100)}% ${t('ofPlan2')}`:''):'')}${row('partner',esc(w.dp))}
+   ${row('published',dateFmt(w.pub))}${row('awardedOn',dateFmt(w.aw))}${row('signed',dateFmt(w.sg))}${row('start',dateFmt(w.st))}${row('end',dateFmt(w.en))}${row('expected',dateFmt(w.ex))}
+   ${row('roads',roads)}${row('location',esc(w.loc))}${row('office',esc(w.o))}${row('method',esc(w.m))}${row('egp',esc(w.raw))}${row('id',esc(w.id))}</dl>
+   <div class="note" style="background:#eef5f5;color:#24484a">${t('n_'+w.pr)}</div>
+   <a class="src" href="${esc(w.url)}" target="_blank" rel="noopener">${t('source')}</a>
+   <div class="foot">${t('foot')}</div></div>`;
+  $('body').scrollTop=0;
+}
+function select(id,fly=true){
+  const w=BYID.get(id);if(!w)return;
+  state.selected=w;renderDetail(w);setSheet('half');
+  if(mapReady){
+    map.setFilter('line-sel',['==',['get','id'],id]);
+    map.getSource('sel').setData({type:'Feature',geometry:{type:'Point',coordinates:[w.x,w.z]},properties:{}});
+    if(fly)map.easeTo({center:[w.x,w.z],zoom:Math.max(map.getZoom(),(w.pr==='road'||w.pr==='site')?13.5:10.5),padding:pad()});
+  }
+}
+function deselect(){state.selected=null;if(mapReady){map.setFilter('line-sel',['==',['get','id'],'']);map.getSource('sel').setData(EMPTY)}renderSummary();renderList()}
+
+/* ---------- map ---------- */
+const EMPTY={type:'FeatureCollection',features:[]};
+const mobile=()=>innerWidth<768;
+const pad=()=>mobile()?{top:120,bottom:(typeof sheetPos!=='undefined'&&sheetPos!=='peek'?Math.round(innerHeight*0.46):92)+16,left:24,right:24}:{top:40,bottom:40,left:440,right:40};
+function updateMap(){
+  if(!mapReady)return;
+  const pts=[],areas=new Map(),ids=[];
+  if(typeof updateTotals==='function')updateTotals();
+  for(const w of state.totals?[]:current){
+    if((w.pr==='road'||w.pr==='site')){pts.push({type:'Feature',geometry:{type:'Point',coordinates:[w.x,w.z]},properties:{id:w.id,s:w.s}});ids.push(w.id)}
+    else{const k=w.x+','+w.z;let a=areas.get(k);if(!a)areas.set(k,a={x:w.x,z:w.z,u:w.u,n:0});a.n++}
+  }
+  map.getSource('pts').setData({type:'FeatureCollection',features:pts});
+  map.getSource('areas').setData({type:'FeatureCollection',features:[...areas.values()].map(a=>({type:'Feature',geometry:{type:'Point',coordinates:[a.x,a.z]},properties:{n:a.n,label:num(a.n),u:a.u||''}}))});
+  if(linesLoaded)map.setFilter('lines',['in',['get','id'],['literal',ids]]);
+}
+function initMap(){
+  map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[90.36,22.75],zoom:8.6,attributionControl:{compact:true}});
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+  map.addControl(new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true}}),'top-right');
+  map.on('load',()=>{
+    const colorExpr=['match',['get','s'],...Object.entries(COLORS).flat(),'#888'];
+    map.addSource('poly',{type:'geojson',data:EMPTY});
+    map.addLayer({id:'poly-fill',type:'fill',source:'poly',paint:{'fill-color':['case',['has','q'],['interpolate',['linear'],['get','q'],0,'#e3f0ef',0.25,'#a9d3d0',0.5,'#5fa9a8',0.75,'#237a7c',1,'#0f3d3e'],'rgba(0,0,0,0)'],'fill-opacity':['case',['has','q'],0.82,0]}});
+    map.addLayer({id:'poly-line',type:'line',source:'poly',paint:{'line-color':'#0f3d3e','line-width':['case',['has','q'],1.6,0.8],'line-opacity':['case',['has','q'],0.9,0.35]}});
+    map.addSource('lines',{type:'geojson',data:EMPTY});
+    map.addLayer({id:'lines',type:'line',source:'lines',minzoom:9.5,paint:{'line-color':'#176b6d','line-width':['interpolate',['linear'],['zoom'],10,1.2,14,4],'line-opacity':.75},layout:{'line-cap':'round','line-join':'round'}});
+    map.addLayer({id:'line-sel',type:'line',source:'lines',filter:['==',['get','id'],''],paint:{'line-color':'#e0452b','line-width':['interpolate',['linear'],['zoom'],9,4,14,8]},layout:{'line-cap':'round','line-join':'round'}});
+    map.addSource('areas',{type:'geojson',data:EMPTY});
+    map.addLayer({id:'areas',type:'circle',source:'areas',paint:{'circle-radius':['interpolate',['linear'],['get','n'],1,13,100,20,600,30],'circle-color':'rgba(255,255,255,.88)','circle-stroke-color':'#0f3d3e','circle-stroke-width':2.5}});
+    map.addLayer({id:'areas-n',type:'symbol',source:'areas',layout:{'text-field':['get','label'],'text-size':12.5,'text-font':['Noto Sans Bold'],'text-allow-overlap':true},paint:{'text-color':'#0f3d3e'}});
+    map.addSource('pts',{type:'geojson',data:EMPTY,cluster:true,clusterRadius:42,clusterMaxZoom:15});
+    map.addLayer({id:'clusters',type:'circle',source:'pts',filter:['has','point_count'],paint:{'circle-color':'#0f3d3e','circle-opacity':.9,'circle-radius':['step',['get','point_count'],14,20,18,100,23,500,29],'circle-stroke-color':'#fff','circle-stroke-width':2}});
+    map.addLayer({id:'clusters-n',type:'symbol',source:'pts',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-size':12.5,'text-font':['Noto Sans Bold'],'text-allow-overlap':true},paint:{'text-color':'#fff'}});
+    map.addLayer({id:'pt',type:'circle',source:'pts',filter:['!',['has','point_count']],paint:{'circle-color':colorExpr,'circle-radius':['interpolate',['linear'],['zoom'],8,5,14,8],'circle-stroke-color':'#fff','circle-stroke-width':1.8}});
+    map.addSource('sel',{type:'geojson',data:EMPTY});
+    map.addLayer({id:'sel',type:'circle',source:'sel',paint:{'circle-radius':13,'circle-color':'rgba(224,69,43,.18)','circle-stroke-color':'#e0452b','circle-stroke-width':3}});
+    map.addSource('totals',{type:'geojson',data:EMPTY});
+    map.addLayer({id:'totals',type:'circle',source:'totals',filter:['==',['get','u'],''],layout:{'circle-sort-key':['-',0,['get','r']]},paint:{'circle-radius':['interpolate',['linear'],['zoom'],8,['*',['get','r'],0.5],10.5,['get','r']],'circle-color':'rgba(23,107,109,.85)','circle-stroke-color':'#fff','circle-stroke-width':2}});
+    map.addLayer({id:'totals-n',type:'symbol',source:'totals',layout:{'text-field':['format',['get','label'],{'font-scale':1},'\n',{},['get','name'],{'font-scale':.72}],'text-size':['interpolate',['linear'],['zoom'],8,9.5,10.5,13],'text-font':['Noto Sans Bold'],'text-allow-overlap':true,'text-line-height':1.15},paint:{'text-color':'#10272a','text-halo-color':'rgba(255,255,255,.92)','text-halo-width':1.6}});
+    map.on('click','poly-fill',e=>{const f=e.features[0].properties;if(state.totals&&f.u){state.upazila=f.u;state.totals=false;state.selected=null;update()}});
+    map.on('click','totals',e=>{const u=e.features[0].properties.u;if(u){state.upazila=u;state.totals=false;state.selected=null;update()}});
+    map.on('mouseenter','totals',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','totals',()=>map.getCanvas().style.cursor='');
+    mapReady=true;updateMap();
+    map.fitBounds([[DATA.bbox[0],DATA.bbox[1]],[DATA.bbox[2],DATA.bbox[3]]],{padding:pad(),duration:0});
+    fetch('data/lines.geojson').then(r=>r.json()).then(g=>{map.getSource('lines').setData(g);linesLoaded=true;updateMap()});
+
+    map.on('click','pt',e=>select(e.features[0].properties.id,false));
+    map.on('click','clusters',async e=>{
+      const f=e.features[0],src=map.getSource('pts'),z=await src.getClusterExpansionZoom(f.properties.cluster_id);
+      if(z>15.5||map.getZoom()>=15){
+        const leaves=await src.getClusterLeaves(f.properties.cluster_id,500,0);
+        scope(new Set(leaves.map(l=>l.properties.id)),t('roadScope'));
+      }else map.easeTo({center:f.geometry.coordinates,zoom:z+.3});
+    });
+    map.on('click','areas',e=>{
+      const [x,z]=e.features[0].geometry.coordinates,u=e.features[0].properties.u;
+      const ids=new Set(current.filter(w=>!(w.pr==='road'||w.pr==='site')&&Math.abs(w.x-x)<1e-4&&Math.abs(w.z-z)<1e-4).map(w=>w.id));
+      scope(ids,t('areaScope')+' '+(u||t('district')));
+    });
+    map.on('click','lines',e=>{
+      if(map.queryRenderedFeatures(e.point,{layers:['pt','clusters','areas']}).length)return;
+      const ids=[...new Set(e.features.map(f=>f.properties.id))];
+      ids.length===1?select(ids[0],false):scope(new Set(ids),t('roadScope'));
+    });
+    for(const l of ['pt','clusters','areas','lines']){map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')}
+  });
+}
+function scope(ids,label){state.scope={ids,label};state.selected=null;state.shown=40;deselect();setSheet('half')}
+
+/* ---------- bottom sheet ---------- */
+let sheetPos='peek';
+const sheetY=p=>{const h=$('sheet').offsetHeight;return p==='full'?0:p==='half'?h-Math.round(innerHeight*0.46):h-92};
+function setSheet(p){sheetPos=p;if(mobile())$('sheet').style.transform=`translateY(${sheetY(p)}px)`;else $('sheet').style.transform=''}
+(function drag(){
+  const g=$('grip'),s=$('sheet');let y0,t0,moved;
+  g.addEventListener('pointerdown',e=>{if(!mobile())return;y0=e.clientY;t0=sheetY(sheetPos);moved=false;s.classList.add('drag');g.setPointerCapture(e.pointerId)});
+  g.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(Math.abs(d)>4)moved=true;s.style.transform=`translateY(${Math.max(0,Math.min(sheetY('peek'),t0+d))}px)`});
+  const end=e=>{if(y0==null)return;const d=e.clientY-y0;y0=null;s.classList.remove('drag');
+    const order=['peek','half','full'],i=order.indexOf(sheetPos);
+    if(!moved)setSheet(order[(i+1)%3]);else if(d<-40)setSheet(order[Math.min(2,i+(d<-260?2:1))]);else if(d>40)setSheet(order[Math.max(0,i-(d>260?2:1))]);else setSheet(sheetPos)};
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  addEventListener('resize',()=>setSheet(sheetPos));
+})();
+
+/* ---------- events ---------- */
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='fopen'){renderFilterForm();$('filters').classList.add('open');$('veil').classList.add('open');return}
+  if(b.id==='iopen'){openInsights();return}
+  if(b.id==='lopen'){toggleLayerPanel();return}
+  if(b.id==='totals'){state.totals=!state.totals;update(true);return}
+  if(b.id==='cclear'){state.contractor=null;state.selected=null;update();return}
+  const s=b.dataset.s;state.status.has(s)?state.status.delete(s):state.status.add(s);state.selected=null;update();
+});
+const closeFilters=()=>{$('filters').classList.remove('open');$('veil').classList.remove('open')};
+$('fclose').onclick=$('veil').onclick=closeFilters;
+$('agencies').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a;state.agency.has(k)?state.agency.delete(k):state.agency.add(k);b.setAttribute('aria-pressed',state.agency.has(k))});
+$('kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;state.kind.has(k)?state.kind.delete(k):state.kind.add(k);b.setAttribute('aria-pressed',state.kind.has(k))});
+$('fapply').onclick=()=>{state.upazila=$('fu').value;state.project=$('fp').value;let a=+$('fy0').value,b=+$('fy1').value;state.y0=Math.min(a,b);state.y1=Math.max(a,b);state.sort=$('fs').value;state.selected=null;closeFilters();update()};
+$('freset').onclick=()=>{state.agency.clear();state.kind.clear();state.upazila='';state.project='';state.y0=DATA.ymin;state.y1=DATA.ymax;state.sort='value';renderFilterForm()};
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value;state.selected=null;update();if(state.q)setSheet('half')},200)});
+$('body').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='more'){state.shown+=60;renderList()}
+  else if(b.id==='back')deselect();
+  else if(b.id==='unscope'){state.scope=null;renderSummary();renderList()}
+  else if(b.dataset.id)select(b.dataset.id);
+});
+$('lang').onclick=()=>{lang=lang==='en'?'bn':'en';localStorage.setItem('lang',lang);applyI18n();update(true)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeFilters()}});
+
+const ckey=c=>c?c.toUpperCase().replace(/\bM\/?S\b\.?|MESSRS\.?/g,'').replace(/[^A-Z0-9]+/g,' ').trim():null;
+/* ---------- boot ---------- */
+applyI18n();setSheet('peek');
+fetch('data/works.json').then(r=>r.json()).then(d=>{
+  DATA=d;WORKS=d.works;
+  let x0=180,x1=-180,z0=90,z1=-90,ymin=9999,ymax=0;
+  for(const w of WORKS){BYID.set(w.id,w);w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase();
+    x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);z0=Math.min(z0,w.z);z1=Math.max(z1,w.z);if(w.y){ymin=Math.min(ymin,w.y);ymax=Math.max(ymax,w.y)}}
+  const ORDER=['LGED','Roads and Highways','Water Development Board','Education Engineering','Health Engineering','DPHE','City Corporation','Pourashava','Upazila Parishad','Zila Parishad'];d.agencies=ORDER.filter(a=>WORKS.some(w=>w.a===a));d.bbox=[x0,z0,x1,z1];d.ymin=ymin;d.ymax=ymax;state.y0=ymin;state.y1=ymax;
+  update();initMap();
+}).catch(e=>{$('body').innerHTML='<div class="empty">Could not load data.</div>';console.error(e)});
+</script>
+<script src="insights.js"></script>
+<script src="facilities.js"></script>
+</body>
+</html>

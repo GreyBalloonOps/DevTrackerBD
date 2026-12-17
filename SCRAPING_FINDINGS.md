@@ -1,0 +1,140 @@
+# LGED Tracker: scraping test results (15 Dec 2026)
+
+All tests were read-only requests to public pages, no login.
+
+## The working chain
+
+tender (e-GP) → Road ID → road details (RSDMS) → road line with coordinates (GIS portal)
+
+Verified end to end with tender 1387005 (Road ID 419814061, Muradnagar, Cumilla).
+
+## Sources
+
+### 1. e-GP tender search: works
+- `POST https://www.eprocure.gov.bd/TenderDetailsServlet`
+- Form data: `funName=AllTenders&keyword=LGED&pageNo=1&size=10&homeWSearch=homeWSearch&approve=false&h=t`
+- Returns HTML table rows; hidden input `totalPages` was 1303 (10 per page, about 13,000 tenders).
+- Each row: tender ID, reference no. and date, status, description (often with Road ID, upazila, district), procuring office, method, closing dates.
+- In a 60-tender sample, 54 had a 9-digit number that looks like a Road ID.
+- Detail page: `https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id=<tenderId>&h=t`
+  gives budget type, source of funds, project code/name, package description, re-tender ID.
+- `robots.txt` returns 401, so there is no published crawl policy. Keep requests slow.
+- Not tested yet: contract award pages (contractor name, contract value).
+
+### 2. RSDMS road database: works, JSON
+- `GET https://rsdms.lged.gov.bd/LandingPage/GetRoadList?districtID=480&upazilaID=48005` (499 roads for Muradnagar)
+- `GET .../LandingPage/GetRoadList?roadCode=419814061` (single road)
+- `GET .../LandingPage/GetUpazilaByDistrict?id=480`, `GetDistrictByDivision?id=<divisionId>`
+- `GET .../LandingPage/GetSummaryTable?divisionID=&districtID=&upazilaID=&rdTypeCode=` (national totals)
+- Also present, not tested: `GetGrowthCenterMarketList`.
+- Fields: district, upazila, road type, road code, name, length, surface breakdown, bridge/culvert count, gaps.
+
+### 3. LGED GIS portal: works, GeoJSON with coordinates
+- `GET https://gis.lged.gov.bd/GeoServerGateway/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeNames=vd_rdl_segment&cql_filter=rd_code='419814061'`
+- Layer list: `GET https://gis.lged.gov.bd/Project/GetPublicMapInfo?publicId=published-map`
+  Useful layers: `vd_rdl_segment` (LGED roads, has `rd_code`), `adb` (admin boundaries), `hq`, `gc` (growth centers), `sb` (rural markets), `cs` (cyclone shelters), `dpe` (institutions).
+- `GET https://gis.lged.gov.bd/LgedProject/GetProject?districtId=361&upazilaIds=36101` returns LGED project codes and names for an area.
+- GIS and RSDMS use the same district/upazila IDs (Barishal 540, Cumilla 480, Dhaka 361).
+
+### 4. lged.gov.bd: little use
+- `https://www.lged.gov.bd` has a broken TLS certificate; `https://lged.gov.bd` (no www) works.
+- `/pages/projects` exists but shows "no data found".
+- `/pages/tenders` and `/pages/notices` exist (not explored).
+
+### 5. Not reachable or login-only
+- `mapgis.lged.gov.bd`, `gissurvey.lged.gov.bd`: no response.
+- `pmis.lged.gov.bd`, `rubims.lged.gov.bd`: login pages.
+- `oldweb.lged.gov.bd/ProjectHome.aspx`: server error.
+
+## Barishal district run (15 Dec 2026)
+- Scripts: `scrapers/egp_tenders.py`, `scrapers/barishal_roads.py`, `scrapers/join_barishal.py`.
+- e-GP accepts `size=100` (131 pages, about 11 s per page). Keyword LGED gave 13,000 rows, 11,063 unique tender IDs.
+- Barishal: 5,125 roads (RSDMS), 3,858 line segments covering 2,553 of those roads (GIS), 178 tenders.
+- Tender locations: 129 on road lines, 40 at upazila level, 9 at district level.
+- The keyword search is incomplete (it only found 178 Barishal tenders). Use search by procuring office instead (below).
+
+## e-GP search by procuring office (the complete route)
+- LGED's department ID on e-GP is 5 (found by walking `GET /getDataForTree?id=<deptId>&showPrNd=false`: ministry 3 → division 4 → LGED 5).
+- Office list: `POST /ComboServlet` with `departmentId=5&funName=officeCombo` → 1,348 LGED offices (saved in `data/egp_lged_offices.json`).
+- Tenders per office: `POST /TenderDetailsServlet` with
+  `funName=AllTenders&viewType=&departmentId=5&office=<officeId>&procMethod=0&tenderId=0&pageNo=1&size=100&h=t` (other fields empty).
+  Run again with `viewType=Live` to be sure live tenders are included.
+- Script: `scrapers/egp_by_office.py`. Barishal district = 22 offices → 2,446 unique tenders, 2013 to 2026.
+- Join result (`data/barishal_tenders.geojson`): 1,061 on road lines, 1,304 at upazila level, 81 at district level.
+- Parser note: status text can contain a hyphen ("Re-Tendered").
+
+## e-GP awards and contracts (15 Dec 2026)
+- Award search: `POST /AdvSearchNOAServlet`. It returns nothing unless `stateName` is a single space and `isFrame=0` (the page's defaults). Use `officeId=<id>&departmentId=5&pageNo=1&size=100`, other fields empty, and omit `cpvCode`.
+  Rows: tender ID, title, advertised date, office and method, district, award date, contractor, value in crore BDT, link to the award detail page.
+- Award detail: `GET /resources/common/ViewAwardedContracts.jsp?pkgLotId=<id>&tenderid=<id>`: project name and code, budget and funds, development partner, package no., signing and expected completion dates, exact contract price, contractor ID and address, beneficial owners, works location.
+- Contract records: `POST /AdvSearcheCMSServlet` with `action=geteCMSList&officeId=<id>&departmentId=5&statusTab=eTenders&workStatus=All&pageNo=1&size=100`: contractor, company ID, contract no., amount, start and end dates, work status (Completed/Ongoing).
+- Barishal: 4,848 awards, 1,880 contract records. 2,868 awarded tenders do not appear in the public tender list (they are mostly limited-method tenders, and `ViewTender.jsp` has no public page for them). Union = 5,314 works.
+- A few eCMS contract amounts look mis-keyed; the join prefers award values and flags `value_mismatch`.
+- Scripts: `scrapers/egp_awards.py`, `scrapers/egp_award_details.py`, `scrapers/egp_details.py` (un-awarded tenders only), `scrapers/join_barishal.py`.
+- After detail pages (4,848 award pages + 608 tender pages, 0 failed): 5,314 Barishal works, 66 named projects, 4,433 works with a project name.
+  Locations: 2,313 on road lines, 2,975 at upazila level, 26 at district level (district-wide maintenance and material supply).
+
+## Map site
+- `site/index.html` (single page, MapLibre + OpenFreeMap tiles) reads `site/data/works.json` and `site/data/lines.geojson`.
+- Rebuild data: `python3 scrapers/join_barishal.py && python3 scrapers/build_site_data.py`.
+- Preview: `python3 -m http.server 8642 --directory site`, then open http://localhost:8642.
+
+## Other LGD agencies and DPHE (16 Dec 2026)
+- Every agency under the Local Government Division has its own e-GP department ID (list in `data/egp_lgd_agencies.json`, 909 agencies; LGD itself is 4, LGED 5, DPHE 25). The tender, award and contract searches take `departmentId` + `office` the same way as for LGED.
+- Barishal targets: `data/barishal_lgd_targets.json` (city corporation, zila parishad, 10 upazila parishads, 6 pourashavas, DPHE's Barishal offices).
+- Script: `scrapers/egp_agency.py` (tenders + awards + contracts for any office list). Detail scrapers now take file arguments:
+  `python3 scrapers/egp_award_details.py data/barishal_lgd_awards.json data/barishal_lgd_award_details.json`
+  `python3 scrapers/egp_details.py data/barishal_lgd_tenders.json data/barishal_lgd_awards.json data/barishal_lgd_tender_details.json`
+- Result: 1,824 more works (DPHE 742, upazila parishads 477, pourashavas 276, zila parishad 226, city corporation 103). Barishal total 7,138 works, about 5,681 crore BDT.
+- Some titles include `[Latitude: .. Longitude: ..]`; the join uses these as exact sites (701 works, `location_precision = "site"`).
+- Non-LGED works have no Road IDs, so nearly all sit at upazila or district level.
+
+## Insights view (16 Dec 2026)
+- `site/insights.js` computes everything in the browser from `works.json`, for whatever filters are active.
+- Award detail pages have two layouts. The older one uses "Proposed Date of Contract Start/Completion", "No. of Tenders/Proposals Sold/Received", "Tenders/Proposals Responsive" and "Name of Supplier/Contractor/Consultant"; dates may be dd/mm/yyyy. The parser now reads both.
+- New fields in `works.json`: `ex` planned completion, `ps` planned start, `br` bids received, `bs` bids responsive, `m` method code, `cid` contractor ID, `d` district.
+- Delay signals: ongoing past planned date; completed with eCMS end date more than 30 days after planned date; awarded and over a year past planned date with no completion record (mostly missing records).
+
+## Boundaries (16 Dec 2026)
+- Source: HDX "Bangladesh - Subnational Administrative Boundaries" (BBS, CC BY-IGO), https://data.humdata.org/dataset/cod-ab-bgd. GeoJSON zip, 25 MB; layers admin0 to admin3 (64 districts, 507 upazila-level units).
+- Kept in `data/boundaries/hdx/` (admin2 and admin3 only). `scrapers/build_boundaries.py` writes `site/data/areas.geojson` (Barishal upazilas, 50 KB) and `data/boundaries/districts_simplified.geojson` (all 64 districts, 427 KB).
+- HDX upazila names differ from LGED's (Gaurnadi/GOURANADI, Hijla/HIZLA, Ujirpur/UZIRPUR); the name map is in the script. Barishal City Corporation is a separate HDX unit and is merged into BARISHAL-S.
+
+## Facility layers (16 Dec 2026)
+- `scrapers/gis_facilities.py` pulls LGED GIS layers by `upazila_id IN (...)`: dpe (primary-level institutions), hc (health), cc (community clinics), gc (growth centres), sb (rural markets), cs (cyclone shelters), as_ (Asrayan), hq, pof (general infrastructure). Raw files in `data/facilities/`.
+- `scrapers/build_facilities.py` writes `site/data/facilities.json` (2,823 points for Barishal). `site/facilities.js` adds the Layers panel and the Insights table.
+- Type codes (from the portal's map config): 105 police station, 120 family welfare centre, 130 post office, 210 college, 215 high school, 220 primary school, 225 madrasa. Code 110 in the health layer has no published name; treated as hospital / health complex. pof codes 305, 405, 510, 125, 335 have no published name and are skipped.
+- Quirks: schools carry no names; `abasan` is empty for Barishal; Babuganj shows 0 high schools and 23 colleges, Barishal Sadar 0 colleges, which looks like a coding error in the source.
+
+## Population (16 Dec 2026)
+- Source: HDX "Bangladesh - Subnational Population Statistics" (cod-ps-bgd), 2022, BBS figures published by UNFPA / US Census Bureau, CC BY-IGO. CSVs for admin 0 to 3 with sex and 5-year age bands; 544 upazila-level rows; national total 165,650,475.
+- Files: `data/population/hdx/bgd_admpop_adm{2,3}_2022.csv`. `scrapers/build_population.py` writes `site/data/population.json` (Barishal: 10 upazilas, 2,192,962 people).
+- Its pcodes (BD100602...) differ from the boundary file's (BGD.001...), so the join is by name. Names differ from both LGED and the boundary file (Banari Para, Gaurnadi, Wazirpur, Barisal Sadar (Kotwali)); map is in the script.
+- Not verified against BBS's own published tables. Adjusted census totals published later are higher than the enumerated count.
+- Site: per-person toggle in Insights regional bars, in the Totals map legend, and "per 10,000 people" in the facilities table.
+
+## Education, Health Engineering, Roads and Highways, Water Development Board (17 Dec 2026)
+- Department IDs: EED 138, HED 141, RHD 10, BWDB 7. Offices added to `data/barishal_lgd_targets.json`; same `scrapers/egp_agency.py` run.
+- Raw counts (tenders / awards / contracts): EED Barishal district 732 / 1,738 / 463; HED Barishal division 302 / 618 / 15; RHD Barisal Road Division 583 / 482 / 31, Barisal Circle 123 / 85 / 0, Barisal Zone 195 / 134 / 0, Ferry Division 1,250 / 1,118 / 173; BWDB Barishal WD Division 627 / 644 / 7, Mechanical WD Division 89 / 118 / 8. Circle, zone and mechanical-circle offices of EED, HED and BWDB returned nothing.
+- Division, zone and circle offices cover several districts; a work is kept only when its text names Barishal district or one of its upazilas and no other district. 668 works dropped this way in total.
+- After merge: 12,314 works, 11,144 crore. RHD 1,938 works (1,085 crore, mostly district-level location); BWDB 832 works (2,969 crore, mostly river protection, upazila-level).
+- RHD Ferry Division (1,240 works, 58 crore) is mostly fuel, spare parts and ferry overhauls, not construction. Kept, type "other".
+
+## Annual Procurement Plans (17 Dec 2026)
+- Endpoint: POST `/SearchServlet` (action=Search) per office and financial year, size 100. `/SearchAPPServlet` only lists offices, not packages. Scraper `scrapers/egp_app.py`, cache `data/raw/app/`, output `data/barishal_app_packages.json`.
+- 15,259 package listings from 63 offices, FY 2012-13 to 2026-27. After dropping revised duplicates (same office, package number and year) 14,943; after dropping multi-district offices' packages placed elsewhere 14,164.
+- `scrapers/link_app.py` links works to packages by office + package number (11,189), else APP ID + 4 shared title words (1,034); 91 of 12,314 works unmatched. Output `data/barishal_app_links.json`; site field `es` (estimate) and `pf` (plan year).
+- `scrapers/analyse_app.py` prints the plan-versus-reality figures:
+  - Contract price / estimate, median 0.95 (n 10,813). 3,498 contracts at exactly 0.95 and 630 at exactly 0.90. Limited tenders (LTM) cluster at 0.95; open tenders (OTM) at 0.90 for LGED, BWDB, DPHE, EED. RHD open tenders have a median of 0.79, a sign of real price competition.
+  - 71 contracts are over twice their estimate; the extreme ones (e.g. 90x) look like estimate entry errors in the plan.
+  - Finished years: 1,628 of 11,974 packages never found as tenders (785 crore). Most are quotation (RFQ) and direct (DPM) purchases, which often never appear in the public lists. Open and limited packages only: 1,151 of 11,135 (10%), 738 crore. Largest: an RHD 42.6 crore road package (2018-19) and BWDB Charbaria river protection packages (2017-18) that may have been retendered under new package numbers. Leads, not conclusions.
+  - Method changes: 138 packages planned as LTM were tendered as OTM.
+  - FY 2026-27: 755 packages, 567 crore planned; 398 (131 crore) not tendered yet.
+
+## Incremental updates (17 Dec 2026)
+- `python3 scrapers/update.py` refreshes every tracked office. Tender and award (NOA) lists are sorted newest first, so it stops at the first page with nothing unseen; the live list is read in full; contract (eCMS) lists are not sorted, so they are read in full, only for offices with awards. Offices that never used e-GP cost one request.
+- Then fetches detail pages for new records only, and rebuilds `data/barishal_tenders.geojson` and the site data. Flags: `--lists-only`, `--no-build`.
+- Fresh list pages: `data/raw/update/<date>/` (a same-day rerun resumes). Change log: `data/updates/<date>.json` (new tenders, awards, contracts; tender status changes; contract status / end-date changes).
+- First run: 282 requests, about 11 minutes, no changes (lists had been scraped a day or two before). A full list rescrape would be about 580 requests plus every detail page.
+- The full list scrapers (`egp_by_office.py`, `egp_awards.py`, `egp_agency.py`) now refuse to run once `data/updates/` exists, because their cached lists are older than the merged data. To rebuild from scratch, clear their list caches and pass `--rebuild`.
+- Plans: rerun `egp_app.py` (clear `data/raw/app/` for the current year first), then `link_app.py` and `build_site_data.py`.

@@ -1,0 +1,800 @@
+[
+ {
+  "agency": "Bakerganj Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "795",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "BAKERGANJ"
+ },
+ {
+  "agency": "Bakerganj Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "795",
+  "office": "3865",
+  "office_name": "Office of the Bakerganj Pourashava, Barishal",
+  "upazila": "BAKERGANJ"
+ },
+ {
+  "agency": "Banaripara Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "791",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Banaripara Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "791",
+  "office": "15338",
+  "office_name": "Banaripara Paurashava",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Banaripara Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "791",
+  "office": "13586",
+  "office_name": "Office of the Banaripara Paurashava, Barishal",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": "20186",
+  "office_name": "Administrator, Barishal City Corporation",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": "20158",
+  "office_name": "Office of the Administrator, Barishal City Corporation",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": "19545",
+  "office_name": "Office of the Administrator, BCC",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": "20501",
+  "office_name": "XENPE EE, Barishal City Corporation",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": "20499",
+  "office_name": "XENPE GA, Barishal City Corporation",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": "20497",
+  "office_name": "XENPE KA, Barishal City Corporation",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": "20498",
+  "office_name": "XENPE KHA, Barishal City Corporation",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": "20500",
+  "office_name": "XENPE ME, Barishal City Corporation",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Barisal City Corporation",
+  "agency_type": "City Corporation",
+  "dept": "492",
+  "office": "22371",
+  "office_name": "XENPE WA, Barishal City Corporation",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "DPHE",
+  "agency_type": "DPHE",
+  "dept": "25",
+  "office": "15932",
+  "office_name": "Mehendiganj Pourashava, Barishal.",
+  "upazila": "MEHENDIGANJ"
+ },
+ {
+  "agency": "DPHE",
+  "agency_type": "DPHE",
+  "dept": "25",
+  "office": "1535",
+  "office_name": "Office of the Executive Engineer,DPHE, Barisal",
+  "upazila": null
+ },
+ {
+  "agency": "DPHE",
+  "agency_type": "DPHE",
+  "dept": "25",
+  "office": "16521",
+  "office_name": "Office of the Project Director (PD), PPCCTF Project, Pirojpur, Barishal.",
+  "upazila": null
+ },
+ {
+  "agency": "DPHE",
+  "agency_type": "DPHE",
+  "dept": "25",
+  "office": "4873",
+  "office_name": "Office of the Project Director, Safe water supply project in climate change,affected at BarisalDPHE.",
+  "upazila": null
+ },
+ {
+  "agency": "DPHE",
+  "agency_type": "DPHE",
+  "dept": "25",
+  "office": "8177",
+  "office_name": "Office Of The Project Director,(SWSSPKP) Barisal Circle, Barisal.",
+  "upazila": null
+ },
+ {
+  "agency": "DPHE",
+  "agency_type": "DPHE",
+  "dept": "25",
+  "office": "11064",
+  "office_name": "Office of the Project Director,Banaripara & Wazirpur,DPHE,Barishal Circle,Police Line Road,Barishal.",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "DPHE",
+  "agency_type": "DPHE",
+  "dept": "25",
+  "office": "3535",
+  "office_name": "Office of the superintending Engineer,Barisal Circle,Barisal",
+  "upazila": null
+ },
+ {
+  "agency": "Gournadi Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "1372",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Gournadi Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "1372",
+  "office": "13568",
+  "office_name": "Office of the Administrator, Gournodi Paurashava, Barishal",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Mehendiganj Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "925",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "MEHENDIGANJ"
+ },
+ {
+  "agency": "Mehendiganj Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "925",
+  "office": "4396",
+  "office_name": "Office of the Mehendiganj Pourashava, Barishal",
+  "upazila": "MEHENDIGANJ"
+ },
+ {
+  "agency": "Muladi Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "1061",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "MULADI"
+ },
+ {
+  "agency": "Muladi Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "1061",
+  "office": "4405",
+  "office_name": "Office of the Muladi Pourashava, Barishal",
+  "upazila": "MULADI"
+ },
+ {
+  "agency": "Upazila parishad Agailjhara",
+  "agency_type": "Upazila Parishad",
+  "dept": "626",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "AGAILJHARA"
+ },
+ {
+  "agency": "Upazila parishad Agailjhara",
+  "agency_type": "Upazila Parishad",
+  "dept": "626",
+  "office": "3731",
+  "office_name": "Office Of The Upazila Engineer, Agailjhara, Barishal",
+  "upazila": "AGAILJHARA"
+ },
+ {
+  "agency": "Upazila parishad Agailjhara",
+  "agency_type": "Upazila Parishad",
+  "dept": "626",
+  "office": "3730",
+  "office_name": "Office Of The Upazila Nirbahi Officer, Agailjhara, Barishal",
+  "upazila": "AGAILJHARA"
+ },
+ {
+  "agency": "Upazila parishad Agailjhara",
+  "agency_type": "Upazila Parishad",
+  "dept": "626",
+  "office": "3729",
+  "office_name": "Office Of The Upazila Parishad, Agailjhara, Barishal",
+  "upazila": "AGAILJHARA"
+ },
+ {
+  "agency": "Upazila parishad Babuganj",
+  "agency_type": "Upazila Parishad",
+  "dept": "1261",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "BABUGANJ"
+ },
+ {
+  "agency": "Upazila parishad Babuganj",
+  "agency_type": "Upazila Parishad",
+  "dept": "1261",
+  "office": "15464",
+  "office_name": "Office of the Upazila Engineer, Babuganj, Barishal",
+  "upazila": "BABUGANJ"
+ },
+ {
+  "agency": "Upazila parishad Babuganj",
+  "agency_type": "Upazila Parishad",
+  "dept": "1261",
+  "office": "15463",
+  "office_name": "Office of the Upazila Nirbahi Officer, Babuganj, Barishal",
+  "upazila": "BABUGANJ"
+ },
+ {
+  "agency": "Upazila parishad Babuganj",
+  "agency_type": "Upazila Parishad",
+  "dept": "1261",
+  "office": "15462",
+  "office_name": "Office of the Upazila Parishad, Babuganj, Barishal",
+  "upazila": "BABUGANJ"
+ },
+ {
+  "agency": "Upazila parishad Bakerganj",
+  "agency_type": "Upazila Parishad",
+  "dept": "1116",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "BAKERGANJ"
+ },
+ {
+  "agency": "Upazila parishad Bakerganj",
+  "agency_type": "Upazila Parishad",
+  "dept": "1116",
+  "office": "4890",
+  "office_name": "Office Of The Upazila Engineer, Bakerganj, Barishal",
+  "upazila": "BAKERGANJ"
+ },
+ {
+  "agency": "Upazila parishad Bakerganj",
+  "agency_type": "Upazila Parishad",
+  "dept": "1116",
+  "office": "4892",
+  "office_name": "Office Of The Upazila Nirbahi Officer, Bakerganj, Barishal",
+  "upazila": "BAKERGANJ"
+ },
+ {
+  "agency": "Upazila parishad Bakerganj",
+  "agency_type": "Upazila Parishad",
+  "dept": "1116",
+  "office": "4887",
+  "office_name": "Office Of The Upazila Parishad, Bakerganj, Barishal",
+  "upazila": "BAKERGANJ"
+ },
+ {
+  "agency": "Upazila parishad Banaripara, Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "830",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Upazila parishad Banaripara, Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "830",
+  "office": "3789",
+  "office_name": "Inactive",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Upazila parishad Banaripara, Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "830",
+  "office": "3725",
+  "office_name": "InactiveA",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Upazila parishad Banaripara, Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "830",
+  "office": "4016",
+  "office_name": "InactiveB",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Upazila parishad Banaripara, Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "830",
+  "office": "4009",
+  "office_name": "InactiveC",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Upazila parishad Banaripara, Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "830",
+  "office": "3724",
+  "office_name": "Office of the Upazila Engineer, Banaripara, Barisal",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Upazila parishad Banaripara, Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "830",
+  "office": "4020",
+  "office_name": "Office of the Upazila Nirbahi Officer, Banaripara, Barishal",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Upazila parishad Banaripara, Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "830",
+  "office": "3723",
+  "office_name": "Office of the Upazila Parishad, Banaripara, Barisal",
+  "upazila": "BANARIPARA"
+ },
+ {
+  "agency": "Upazila parishad Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "570",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Upazila parishad Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "570",
+  "office": "8398",
+  "office_name": "Not In Use 2",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Upazila parishad Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "570",
+  "office": "8397",
+  "office_name": "Not In Use 3",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Upazila parishad Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "570",
+  "office": "8399",
+  "office_name": "Not In Use1",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Upazila parishad Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "570",
+  "office": "4987",
+  "office_name": "Office of the Upazila Engineer, Barishal Sadar, Barishal",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Upazila parishad Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "570",
+  "office": "4990",
+  "office_name": "Office of the Upazila Nirbahi Officer, Barishal Sadar, Barishal",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Upazila parishad Barisal",
+  "agency_type": "Upazila Parishad",
+  "dept": "570",
+  "office": "4994",
+  "office_name": "Office of the Upazila Parishad, Barishal Sadar, Barishal",
+  "upazila": "BARISHAL-S"
+ },
+ {
+  "agency": "Upazila parishad Gournadi",
+  "agency_type": "Upazila Parishad",
+  "dept": "829",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Upazila parishad Gournadi",
+  "agency_type": "Upazila Parishad",
+  "dept": "829",
+  "office": "6685",
+  "office_name": "inactive",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Upazila parishad Gournadi",
+  "agency_type": "Upazila Parishad",
+  "dept": "829",
+  "office": "6684",
+  "office_name": "inactive1",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Upazila parishad Gournadi",
+  "agency_type": "Upazila Parishad",
+  "dept": "829",
+  "office": "4014",
+  "office_name": "inactive2",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Upazila parishad Gournadi",
+  "agency_type": "Upazila Parishad",
+  "dept": "829",
+  "office": "4006",
+  "office_name": "inactive3",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Upazila parishad Gournadi",
+  "agency_type": "Upazila Parishad",
+  "dept": "829",
+  "office": "16417",
+  "office_name": "Office of the Upazila Chairman,Gouranadi, Barishal",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Upazila parishad Gournadi",
+  "agency_type": "Upazila Parishad",
+  "dept": "829",
+  "office": "16246",
+  "office_name": "Office Of The Upazila Engineer, Gouranadi, Barishal",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Upazila parishad Gournadi",
+  "agency_type": "Upazila Parishad",
+  "dept": "829",
+  "office": "16245",
+  "office_name": "Office Of The Upazila Nirbahi Officer, Gouranadi, Barishal",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Upazila parishad Gournadi",
+  "agency_type": "Upazila Parishad",
+  "dept": "829",
+  "office": "4017",
+  "office_name": "Office Of The Upazila Parishad, Gouranadi, Barishal",
+  "upazila": "GOURANADI"
+ },
+ {
+  "agency": "Upazila parishad Hizla",
+  "agency_type": "Upazila Parishad",
+  "dept": "572",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "HIZLA"
+ },
+ {
+  "agency": "Upazila parishad Hizla",
+  "agency_type": "Upazila Parishad",
+  "dept": "572",
+  "office": "15548",
+  "office_name": "Office of the Upazila Engineer, Hizla, Barishal",
+  "upazila": "HIZLA"
+ },
+ {
+  "agency": "Upazila parishad Hizla",
+  "agency_type": "Upazila Parishad",
+  "dept": "572",
+  "office": "15547",
+  "office_name": "Office of the Upazila Nirbahi Officer, Hizla, Barishal",
+  "upazila": "HIZLA"
+ },
+ {
+  "agency": "Upazila parishad Hizla",
+  "agency_type": "Upazila Parishad",
+  "dept": "572",
+  "office": "15546",
+  "office_name": "Office of the Upazila Parishad, Hizla, Barishal",
+  "upazila": "HIZLA"
+ },
+ {
+  "agency": "Upazila parishad Mehendigonj",
+  "agency_type": "Upazila Parishad",
+  "dept": "622",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "MEHENDIGANJ"
+ },
+ {
+  "agency": "Upazila parishad Mehendigonj",
+  "agency_type": "Upazila Parishad",
+  "dept": "622",
+  "office": "15834",
+  "office_name": "Office Of The Upazila Engineer, Mehendiganj, Barishal",
+  "upazila": "MEHENDIGANJ"
+ },
+ {
+  "agency": "Upazila parishad Mehendigonj",
+  "agency_type": "Upazila Parishad",
+  "dept": "622",
+  "office": "15833",
+  "office_name": "Office Of The Upazila Nirbahi Officer, Mehendiganj, Barishal",
+  "upazila": "MEHENDIGANJ"
+ },
+ {
+  "agency": "Upazila parishad Mehendigonj",
+  "agency_type": "Upazila Parishad",
+  "dept": "622",
+  "office": "15832",
+  "office_name": "Office Of the Upazila Parishad, Mehendiganj, Barishal",
+  "upazila": "MEHENDIGANJ"
+ },
+ {
+  "agency": "Upazila parishad Muladi",
+  "agency_type": "Upazila Parishad",
+  "dept": "773",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "MULADI"
+ },
+ {
+  "agency": "Upazila parishad Muladi",
+  "agency_type": "Upazila Parishad",
+  "dept": "773",
+  "office": "3794",
+  "office_name": "Office Of The Upazila Engineer, Muladi, Barishal",
+  "upazila": "MULADI"
+ },
+ {
+  "agency": "Upazila parishad Muladi",
+  "agency_type": "Upazila Parishad",
+  "dept": "773",
+  "office": "3799",
+  "office_name": "Office Of The Upazila Nirbahi Officer, Muladi, Barishal",
+  "upazila": "MULADI"
+ },
+ {
+  "agency": "Upazila parishad Muladi",
+  "agency_type": "Upazila Parishad",
+  "dept": "773",
+  "office": "3801",
+  "office_name": "Office Of The Upazila Parishad, Muladi, Barishal",
+  "upazila": "MULADI"
+ },
+ {
+  "agency": "Upazila parishad Wazirpur",
+  "agency_type": "Upazila Parishad",
+  "dept": "571",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "UZIRPUR"
+ },
+ {
+  "agency": "Upazila parishad Wazirpur",
+  "agency_type": "Upazila Parishad",
+  "dept": "571",
+  "office": "15593",
+  "office_name": "Office Of the Upazila Engineer, Uzirpur, Barishal",
+  "upazila": "UZIRPUR"
+ },
+ {
+  "agency": "Upazila parishad Wazirpur",
+  "agency_type": "Upazila Parishad",
+  "dept": "571",
+  "office": "15592",
+  "office_name": "Office Of the Upazila Nirbahi Officer, Uzirpur, Barishal",
+  "upazila": "UZIRPUR"
+ },
+ {
+  "agency": "Upazila parishad Wazirpur",
+  "agency_type": "Upazila Parishad",
+  "dept": "571",
+  "office": "15591",
+  "office_name": "Office Of the Upazila Parishad, Uzirpur, Barishal",
+  "upazila": "UZIRPUR"
+ },
+ {
+  "agency": "Wazirpur Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "919",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": "UZIRPUR"
+ },
+ {
+  "agency": "Wazirpur Paurashava",
+  "agency_type": "Pourashava",
+  "dept": "919",
+  "office": "4322",
+  "office_name": "Office Of The Uzirpur Pourashava, Barishal",
+  "upazila": "UZIRPUR"
+ },
+ {
+  "agency": "Zilla Parishad, Barisal",
+  "agency_type": "Zila Parishad",
+  "dept": "775",
+  "office": " ",
+  "office_name": "-- Select Procuring Entity --",
+  "upazila": null
+ },
+ {
+  "agency": "Zilla Parishad, Barisal",
+  "agency_type": "Zila Parishad",
+  "dept": "775",
+  "office": "4317",
+  "office_name": "Zilla Parishad, Barisal",
+  "upazila": null
+ },
+ {
+  "agency": "Education Engineering Department",
+  "agency_type": "Education Engineering",
+  "dept": "138",
+  "office": "2150",
+  "office_name": "Office of the Executive Engineer, EED, Barisal, District.",
+  "upazila": null,
+  "multi": false
+ },
+ {
+  "agency": "Education Engineering Department",
+  "agency_type": "Education Engineering",
+  "dept": "138",
+  "office": "15161",
+  "office_name": "Office of the Superintending Engineer, EED (Barishal Circle).",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Health Engineering Department (HED)",
+  "agency_type": "Health Engineering",
+  "dept": "141",
+  "office": "9772",
+  "office_name": "HED, Barishal Division, Barishal",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Health Engineering Department (HED)",
+  "agency_type": "Health Engineering",
+  "dept": "141",
+  "office": "9769",
+  "office_name": "HED, Circle-5, Barishal (Faridpur)",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Roads & Highways Department (RHD)",
+  "agency_type": "Roads and Highways",
+  "dept": "10",
+  "office": "24",
+  "office_name": "Barisal Road Division",
+  "upazila": null,
+  "multi": false
+ },
+ {
+  "agency": "Roads & Highways Department (RHD)",
+  "agency_type": "Roads and Highways",
+  "dept": "10",
+  "office": "181",
+  "office_name": "Barisal Circle",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Roads & Highways Department (RHD)",
+  "agency_type": "Roads and Highways",
+  "dept": "10",
+  "office": "180",
+  "office_name": "Barisal Zone",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Roads & Highways Department (RHD)",
+  "agency_type": "Roads and Highways",
+  "dept": "10",
+  "office": "129",
+  "office_name": "Ferry Division, Barisal",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Roads & Highways Department (RHD)",
+  "agency_type": "Roads and Highways",
+  "dept": "10",
+  "office": "1024",
+  "office_name": "Mechanical Circle, Barisal",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Bangladesh Water Development Board (BWDB)",
+  "agency_type": "Water Development Board",
+  "dept": "7",
+  "office": "170",
+  "office_name": "Barishal WD Division",
+  "upazila": null,
+  "multi": false
+ },
+ {
+  "agency": "Bangladesh Water Development Board (BWDB)",
+  "agency_type": "Water Development Board",
+  "dept": "7",
+  "office": "171",
+  "office_name": "Barisal Mechanical WD Division",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Bangladesh Water Development Board (BWDB)",
+  "agency_type": "Water Development Board",
+  "dept": "7",
+  "office": "168",
+  "office_name": "Barisal WD Circle",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Bangladesh Water Development Board (BWDB)",
+  "agency_type": "Water Development Board",
+  "dept": "7",
+  "office": "167",
+  "office_name": "Southern Zone, BWDB, Barisal",
+  "upazila": null,
+  "multi": true
+ },
+ {
+  "agency": "Bangladesh Water Development Board (BWDB)",
+  "agency_type": "Water Development Board",
+  "dept": "7",
+  "office": "17350",
+  "office_name": "Office of the Deputy Chief Extension Officer, BWDB, Barishal",
+  "upazila": null,
+  "multi": true
+ }
+]

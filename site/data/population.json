@@ -1,0 +1,76 @@
+{
+"year": 2022,
+"source": "BBS Population and Housing Census 2022 figures as published on HDX (cod-ps-bgd)",
+"upazilas": {
+"AGAILJHARA": {
+"pop": 135472,
+"female": 72196,
+"male": 63276,
+"age5_14": 24214,
+"pcode": "BD100602"
+},
+"BABUGANJ": {
+"pop": 126696,
+"female": 67993,
+"male": 58703,
+"age5_14": 22436,
+"pcode": "BD100603"
+},
+"BAKERGANJ": {
+"pop": 260337,
+"female": 141679,
+"male": 118658,
+"age5_14": 48091,
+"pcode": "BD100607"
+},
+"BANARIPARA": {
+"pop": 135757,
+"female": 71150,
+"male": 64607,
+"age5_14": 23662,
+"pcode": "BD100610"
+},
+"GOURANADI": {
+"pop": 188144,
+"female": 99070,
+"male": 89074,
+"age5_14": 33752,
+"pcode": "BD100632"
+},
+"HIZLA": {
+"pop": 113637,
+"female": 58497,
+"male": 55140,
+"age5_14": 25119,
+"pcode": "BD100636"
+},
+"BARISHAL-S": {
+"pop": 577395,
+"female": 290844,
+"male": 286551,
+"age5_14": 93918,
+"pcode": "BD100651"
+},
+"MEHENDIGANJ": {
+"pop": 282058,
+"female": 148318,
+"male": 133740,
+"age5_14": 58413,
+"pcode": "BD100662"
+},
+"MULADI": {
+"pop": 157209,
+"female": 85548,
+"male": 71661,
+"age5_14": 32763,
+"pcode": "BD100669"
+},
+"UZIRPUR": {
+"pop": 216257,
+"female": 115606,
+"male": 100651,
+"age5_14": 38381,
+"pcode": "BD100694"
+}
+}
+}

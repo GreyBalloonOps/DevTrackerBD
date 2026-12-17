@@ -89,3 +89,11 @@ def iso(d):
     return f"{m.group(3)}-{MON[m.group(2)]:02d}-{m.group(1)}" if m and m.group(2) in MON else None
 
 def loads(s): return json.loads(s) if s else {}
+
+def scrub(con):
+    """Remove contractor business addresses saved by earlier versions (they can hold personal phone numbers and emails)."""
+    n = con.execute("UPDATE award_details SET data=json_remove(data, '$.contractor_address') WHERE data LIKE '%\"contractor_address\"%'").rowcount
+    con.commit(); return n
+
+if __name__ == "__main__":
+    print("addresses removed from", scrub(connect()), "saved award pages")

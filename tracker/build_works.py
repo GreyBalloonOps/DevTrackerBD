@@ -64,7 +64,7 @@ def build_office(con, G, o, roads, division_districts):
         text = " ".join(filter(None, [desc, a and a["title"], ad and ad.get("package_name"), td and td.get("package")]))
         p = {}
         if ad: p.update({k: ad[k] for k in ("project_name", "budget_and_funds", "development_partner", "package_no", "procurement_method", "contract_signed",
-                "proposed_start", "expected_completion", "contract_price", "contractor_id", "contractor_address", "location", "tenders_received",
+                "proposed_start", "expected_completion", "contract_price", "contractor_id", "location", "tenders_received",
                 "tenders_responsive", "package_name") if ad.get(k) and ad[k] not in NA})
         if td:
             for k in ("project_name", "budget_type", "source_of_funds", "development_partner", "procurement_method", "app_id", "package"):

@@ -113,13 +113,14 @@ AWARD_FIELDS = {"Procuring Entity District": "pe_district", "Contract Award for"
     "Tender/Proposal Package Name": "package_name", "Date of Advertisement": "advertised", "Date of Notification of Award": "noa_date",
     "Date of Contract Signing": "contract_signed", "Expected Date of Contract Completion": "expected_completion", "Contract Price": "contract_price_raw",
     "Name of the Economic Operator (Supplier/Contractor/Service Provider/Consultant)": "contractor",
-    "Tenderer ID of the Economic Operator (If any)": "contractor_id", "Business Address of the Economic Operator": "contractor_address",
+    "Tenderer ID of the Economic Operator (If any)": "contractor_id",
+    # the contractor's business address is not kept: it often holds personal phone numbers and emails
     "Location of Delivery/Works/Service Delivery": "location", "Name of Authorised Officer": "officer_name",
     # the older page layout uses different labels
     "Proposed Date of Contract Start": "proposed_start", "Proposed Date of Contract Completion": "expected_completion",
     "No. of Tenders/Proposals Sold": "tenders_sold", "No. of Tenders/Proposals Received": "tenders_received",
     "Tenders/Proposals Responsive": "tenders_responsive", "Contract No": "contract_no",
-    "Name of Supplier/Contractor/Consultant": "contractor", "Location of Supplier/Contractor/Consultant": "contractor_address"}
+    "Name of Supplier/Contractor/Consultant": "contractor"}
 TENDER_FIELDS = {"Procuring Entity District": "pe_district", "Procurement Type": "procurement_type", "Invitation for": "invitation_for",
     "App ID": "app_id", "Re-Tendered ID": "retendered_id", "Procurement Method": "procurement_method", "Budget Type": "budget_type",
     "Source of Funds": "source_of_funds", "Development Partners": "development_partner", "Project Code": "project_code",

@@ -69,7 +69,7 @@ for tid, w in works.items():
                    work_status=c["work_status"])
     if ad:
         for k in ("project_name", "project_code", "budget_and_funds", "development_partner", "package_no", "procurement_method",
-                  "contract_signed", "proposed_start", "expected_completion", "contract_price", "contractor_id", "contractor_address", "location", "nature",
+                  "contract_signed", "proposed_start", "expected_completion", "contract_price", "contractor_id", "location", "nature",
                   "tenders_sold", "tenders_received", "tenders_responsive"):
             if ad.get(k) and ad[k] not in ("NA", "Not applicable"): p[k] = ad[k]
     if td:

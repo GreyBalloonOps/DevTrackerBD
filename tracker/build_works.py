@@ -253,6 +253,12 @@ def main(only=None):
                     [(f, round(r["value_bdt"] * f) if f and r["value_bdt"] else None, r["tender_id"])
                      for r in con.execute("SELECT tender_id, value_bdt, coalesce(award_date, publish_date) d FROM works").fetchall()
                      for f in [price_factor(P, r["d"])]])
+    from .unitcost import quantity
+    rows = []
+    for r in con.execute("SELECT tender_id, title, kind, value_current_bdt FROM works").fetchall():
+        q = quantity(r["title"], r["kind"])
+        rows.append((q[0], q[1], q[2], round(r["value_current_bdt"] / q[0]) if r["value_current_bdt"] else None, r["tender_id"]) if q else (None, None, None, None, r["tender_id"]))
+    con.executemany("UPDATE works SET quantity=?, quantity_unit=?, work_type=?, unit_cost_current_bdt=? WHERE tender_id=?", rows)
     linked, n_rt, n_ra = set_retenders(con, G)
     flagged, counts = set_flags(con)
     con.commit()
@@ -261,6 +267,7 @@ def main(only=None):
     print(f"flagged {flagged}: {counts}")
     v = con.execute("SELECT sum(value_bdt), sum(value_current_bdt), sum(value_bdt IS NOT NULL AND value_current_bdt IS NULL) FROM works").fetchone()
     print(f"contract value {round((v[0] or 0) / 1e7):,} crore as signed, {round((v[1] or 0) / 1e7):,} crore in FY {P['label']} prices ({v[2]} priced works without a usable date)")
+    print("unit costs:", {f"{r[0]} {r[1]}": r[2] for r in con.execute("SELECT quantity_unit, work_type, count(*) FROM works WHERE unit_cost_current_bdt IS NOT NULL GROUP BY 1, 2")})
     print("by precision:", dict(con.execute("SELECT precision, count(*) FROM works GROUP BY 1").fetchall()))
 
 if __name__ == "__main__": main(set(sys.argv[1:]) or None)

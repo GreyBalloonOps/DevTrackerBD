@@ -14,8 +14,10 @@ All data is compiled from public pages and may contain errors from the sources o
 ## Red flags
 `scrapers/build_flags.py` tags works with warning signs used in procurement monitoring (single bid, many awards to one contractor from one office on one day, a contractor holding 25%+ of an office's contract value, price over twice or under half the planned estimate, a work on its third tender or later, a plan package awarded again) and lists plan packages that were never tendered. Re-tenders are linked from e-GP's own re-tender record where it exists and by matching office, plan package and title otherwise (`tracker/retender.py`); each work's detail card links to its earlier and later attempts. The site shows them under the ⚑ Red flags chip, in each work's detail card and in Insights. They are leads to check, not findings; each has innocent explanations.
 
-## Today's prices
-The ⇅ chip shows every contract value in the prices of the latest fiscal year (FY 2025-26), so works from different years can be compared. Values are scaled by the national consumer price index of the fiscal year (July to June) of award: `data/price_index.json`, from the IMF World Economic Outlook, which takes it from the Bangladesh Bureau of Statistics. `tracker/prices.py` does the conversion; the national database stores it as `value_current_bdt`. The CPI tracks consumer prices, not construction costs, which can move differently.
+## Inflation-adjusted values and unit costs
+The ⇅ Inflation-adjusted chip shows every contract value in the prices of the latest fiscal year (FY 2025-26), so works from different years can be compared. Values are scaled by the national consumer price index of the fiscal year (July to June) of award: `data/price_index.json`, from the IMF World Economic Outlook, which takes it from the Bangladesh Bureau of Statistics. `tracker/prices.py` does the conversion; the national database stores it as `value_current_bdt`. The CPI tracks consumer prices, not construction costs, which can move differently.
+
+Unit costs compare works with each other: taka per km of road or per metre of bridge, always inflation-adjusted, set against similar works (same kind of job and agency). Lengths are read from tender titles by `tracker/unitcost.py` (chainage ranges for roads, stated lengths for bridges); about 60% of priced road and bridge works have one. They appear in each work's detail card and in an Insights card.
 
 ## Updating
 ```bash

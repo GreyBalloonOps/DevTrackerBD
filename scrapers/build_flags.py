@@ -115,6 +115,16 @@ if os.path.exists(plans_path) and os.path.exists(links_path):
                          "pk": p["package_no"], "t": p["description"][:220], "es": p["estimated_cost_bdt"], "m": p["method"], "pj": p["project"]})
     idle.sort(key=lambda p: -(p["es"] or 0))
 
+# unit-cost quantities (tracker/unitcost.py): "q" amount, "qu" unit (km of road, m of bridge), "wt" work type
+from tracker.unitcost import quantity, multi_part
+n_q = Counter()
+for w in W:
+    for k in ("q", "qu", "wt", "qm"): w.pop(k, None)
+    r = quantity(w["t"], w["k"])
+    if r:
+        w["q"], w["qu"], w["wt"] = r; n_q[r[1]] += 1
+        if multi_part(w["t"]): w["qm"] = 1; n_q["several parts"] += 1
+print("unit-cost quantities:", dict(n_q))
 # price index for the site's "today's prices" switch (tracker/prices.py)
 from tracker.prices import load as load_prices
 _P = load_prices()

@@ -156,3 +156,10 @@ Verified end to end with tender 1387005 (Road ID 419814061, Muradnagar, Cumilla)
 - Barishal: 11,147 crore as signed is 15,538 crore in FY 2025-26 prices.
 - Site: the ⇅ chip scales contract values and plan estimates together, so price-to-estimate ratios and red flags do not change. Database: `works.value_current_bdt` and `works.price_factor`.
 - Limits: the CPI is a consumer basket, not a construction cost index; LGED's schedule of rates or a BBS building-materials index would be closer for works, if a usable series can be found. Multi-year contracts are all priced at their award year.
+
+## Unit costs (17 Dec 2026)
+- `tracker/unitcost.py` reads a length from the title: for roads the chainage ranges added up ("Ch. 00m - 1945m", "& 1000m - 3100m", RHD's "10+750 km to 11+350 km"); for bridges the stated lengths ("45.00m long RCC Girder Bridge"). Culvert openings ("4.00m x 4.00m") and supply contracts are skipped. Work type from the first matching word: new (construction, improvement, widening, replacement), rehab, maint.
+- Barishal: 1,764 road works and 435 bridge works get a length (about 60% of priced ones); 369 look like packages of several works (`qm`) and are kept out of the outlier list.
+- Medians in FY 2025-26 prices: LGED road improvement 1.18 crore per km (middle half 0.91 to 1.44, 911 works), rehabilitation 70 lakh, maintenance 41 lakh; RHD road construction 6.4 crore per km (17 works); LGED new bridges 14.5 lakh per metre (141 works), bridge repair 3.1 lakh per metre.
+- Site fields: `q` amount, `qu` unit (km or m), `wt` work type. Database: `quantity`, `quantity_unit`, `work_type`, `unit_cost_current_bdt`.
+- Limits: titles are free text; width, surface (BC, RCC, HBB), structures included and site conditions are not controlled for. A high unit cost is a reason to read the tender, not a finding.

@@ -162,6 +162,7 @@ function renderInsights(){
    <div class="card"><h3>${t('i_retender')}</h3>
     <p class="stat">${tf('i_retenderStat',{n:`<b>${num(closed.length)}</b>`,p:num(100*closed.length/(L.length||1),1)})}</p>
     ${barRows(groupBy(closed,w=>w.raw).sort((a,b)=>b.n-a.n),{measure:'n'})}</div>
+   ${typeof unitCostCard==='function'?unitCostCard(L):''}
    ${typeof facilityCard==='function'?facilityCard():''}
    <div class="card wide caveat" style="margin:0">${t('i_disclaimer')}</div>
   </div>`;

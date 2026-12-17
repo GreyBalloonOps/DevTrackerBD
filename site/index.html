@@ -116,6 +116,9 @@ button.flag:hover{background:#f3f7f7}
 .flag b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:550}
 .flag span{color:var(--muted);font-size:12.5px}
 .flag em{font-style:normal;font-weight:650;color:#a2470b}
+.rf{background:#fdecea;border-radius:10px;padding:9px 11px;font-size:13px;color:#6e1d14;margin:8px 0}.rf b{display:block;margin-bottom:2px}.rf p{margin:4px 0}.rf small{color:#8a4a42}
+.chip.rfchip[aria-pressed="true"]{background:#b03a2e;border-color:#b03a2e}
+.brow[aria-pressed="true"]{background:#fbeceb;border-radius:8px}
 .caveat{background:#fff7e6;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#6b4e12;margin:8px 0 0}
 .stat{font-size:13.5px;margin:0 0 8px}.stat b{font-size:17px}
 #tip{position:fixed;z-index:20;pointer-events:none;background:#16242b;color:#fff;font-size:12px;padding:6px 8px;border-radius:8px;max-width:240px;display:none;line-height:1.35}
@@ -262,6 +265,7 @@ function renderChips(){
   const n=filterCount();
   $('chips').innerHTML=`<button class="chip filter ${n?'on':''}" id="fopen">☰ ${t('filters')}${n?' · '+num(n):''}</button>`+
     `<button class="chip tool" id="iopen">◔ ${t('insights')}</button><button class="chip tool" id="totals" aria-pressed="${state.totals}">৳ ${t('totals')}</button>`+
+    (typeof flagChip==='function'?flagChip():'')+
     (typeof facOn!=='undefined'?`<button class="chip tool" id="lopen" aria-pressed="${facOn.size>0}">◈ ${t('layers')}${facOn.size?' · '+num(facOn.size):''}</button>`:'')+
     (state.contractor?`<button class="chip cfilter" id="cclear">${esc(state.contractor.name)} ✕</button>`:'')+
     STATUSES.map(s=>`<button class="chip" data-s="${s}" aria-pressed="${state.status.has(s)}"><span class="dot" style="background:${COLORS[s]}"></span>${t(s)}</button>`).join('');
@@ -277,9 +281,9 @@ function renderFilterForm(){
   $('fy1').innerHTML=ys.map(y=>`<option ${y===state.y1?'selected':''}>${y}</option>`).join('');
   $('fs').value=state.sort;
 }
-function compute(){
+function compute(skipFlag){
   const q=state.q.trim().toLowerCase();
-  let r=WORKS.filter(w=>
+  let r=WORKS.filter(w=>(skipFlag||typeof hasFlag!=='function'||hasFlag(w))&&
     (!state.contractor||w.ck===state.contractor.key)&&(!state.status.size||state.status.has(w.s))&&(!state.agency.size||state.agency.has(w.a))&&(!state.kind.size||state.kind.has(w.k))&&
     (!state.upazila||w.u===state.upazila)&&(state.project===''||w.p===+state.project)&&
     (!w.y||(w.y>=state.y0&&w.y<=state.y1))&&(!q||w.hay.includes(q)));
@@ -318,6 +322,7 @@ function renderDetail(w){
    <div>${badge(w)} <span style="color:var(--muted);font-size:12.5px">· ${t(w.k)}</span></div>
    <h2>${esc(w.t)}</h2>
    <div class="big"><div><small>${t('value')}</small><b>${w.v?money(w.v):'—'}</b></div><div><small>${t('upazila')}</small><b>${esc(w.u||'—')}</b></div></div>
+   ${typeof flagBox==='function'?flagBox(w):''}
    ${w.s==='awarded'?`<div class="note">${t('n_awarded')}</div>`:''}
    <dl class="kv">${row('agency',esc(w.ag))}${row('contractor',esc(w.c))}${row('project_',w.p!=null?esc(DATA.projects[w.p]):'')}${row('funds',esc(w.f))}${row('planEst',w.es?money(w.es)+(w.pf?' · '+esc(w.pf):'')+(w.v?` · ${t('ofPlan')} ${Math.round(w.v/w.es*100)}% ${t('ofPlan2')}`:''):'')}${row('partner',esc(w.dp))}
    ${row('published',dateFmt(w.pub))}${row('awardedOn',dateFmt(w.aw))}${row('signed',dateFmt(w.sg))}${row('start',dateFmt(w.st))}${row('end',dateFmt(w.en))}${row('expected',dateFmt(w.ex))}
@@ -430,6 +435,7 @@ $('chips').addEventListener('click',e=>{
   if(b.id==='iopen'){openInsights();return}
   if(b.id==='lopen'){toggleLayerPanel();return}
   if(b.id==='totals'){state.totals=!state.totals;update(true);return}
+  if(b.id==='rfopen'){state.flag=state.flag?'':'any';state.selected=null;update();return}
   if(b.id==='cclear'){state.contractor=null;state.selected=null;update();return}
   const s=b.dataset.s;state.status.has(s)?state.status.delete(s):state.status.add(s);state.selected=null;update();
 });
@@ -462,6 +468,7 @@ fetch('data/works.json').then(r=>r.json()).then(d=>{
   update();initMap();
 }).catch(e=>{$('body').innerHTML='<div class="empty">Could not load data.</div>';console.error(e)});
 </script>
+<script src="redflags.js"></script>
 <script src="insights.js"></script>
 <script src="facilities.js"></script>
 </body>

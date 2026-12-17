@@ -65,14 +65,15 @@ fetch('data/population.json').then(r=>r.json()).then(d=>{POP=d.upazilas;if($('in
 const popOf=u=>POP&&POP[u]?POP[u].pop:0;
 
 function groupBy(list,keyFn){const m=new Map();for(const w of list){const k=keyFn(w);if(k==null)continue;let g=m.get(k);if(!g)m.set(k,g={key:k,n:0,v:0,items:[]});g.n++;g.v+=w.v||0;g.items.push(w)}return [...m.values()]}
-function barRows(groups,{label=g=>g.key,sub,measure='v',max,action,limit=99,stack=false}={}){
+function barRows(groups,{label=g=>g.key,sub,measure='v',max,action,limit=99,stack=false,unit}={}){
+  unit=unit||t('works');
   const mx=max??Math.max(1,...groups.map(g=>g[measure]));
   return groups.slice(0,limit).map(g=>{
     const tag=action?'button':'div',lab=label(g);
     return `<${tag} class="brow${stack?' stack':''}" ${action?`data-act="${action}" data-key="${esc(g.key)}"`:''}>
       <span class="nm" title="${esc(lab)}">${esc(lab)}${sub?`<small>${esc(sub(g))}</small>`:''}</span>
-      <span class="track" data-tip="${esc(lab)}: ${money(g.v)||'—'} · ${num(g.n)} ${t('works')}"><i style="width:${Math.max(.5,100*g[measure]/mx)}%;border-radius:0 4px 4px 0"></i></span>
-      <span class="vl">${measure==='v'?money(g.v):num(g.n)}<small>${measure==='v'?num(g.n)+' '+t('works'):money(g.v)}</small></span></${tag}>`}).join('');
+      <span class="track" data-tip="${esc(lab)}: ${money(g.v)||'—'} · ${num(g.n)} ${unit}"><i style="width:${Math.max(.5,100*g[measure]/mx)}%;border-radius:0 4px 4px 0"></i></span>
+      <span class="vl">${measure==='v'?money(g.v):num(g.n)}<small>${measure==='v'?num(g.n)+' '+unit:money(g.v)}</small></span></${tag}>`}).join('');
 }
 function flagRows(items,fmt,limit=6){
   if(!items.length)return `<div class="sub">${t('i_none')}</div>`;
@@ -128,6 +129,7 @@ function renderInsights(){
     <div class="tile"><small>${t('i_contractors')}</small><b>${num(cons.length)}</b><span>${cons.length?tf('i_top10',{p:num(100*top10/(total||1))}):''}</span></div>
     <div class="tile"><small>${t('i_single')}</small><b>${bid.length?num(100*single.length/bid.length)+'%':'—'}</b><span>${num(single.length)} / ${num(bid.length)} ${t('i_singleSub')}</span></div>
    </div>
+   ${typeof redFlagCards==='function'?redFlagCards(L):''}
    <div class="card wide"><h3>${t('i_where')}</h3><p class="sub">${tf('i_whereSub',{level:t('i_'+level)})}</p>
     <div class="seg"><button data-act="measure" data-key="v" aria-pressed="${istate.measure==='v'}">${t('i_byValue')}</button><button data-act="measure" data-key="n" aria-pressed="${istate.measure==='n'}">${t('i_byCount')}</button>${POP&&level==='upazila'?`<button data-act="measure" data-key="pc" aria-pressed="${istate.measure==='pc'}">${t('i_byPC')}</button>`:''}</div>${pc?`<p class="sub">${t('i_pcNote')}</p>`:''}
     <div class="legend">${kindsPresent.map(k=>`<span><i style="background:${TYPE_COLORS[k]}"></i>${t(k)}</span>`).join('')}</div>${regionRows||`<div class="sub">${t('i_none')}</div>`}</div>
@@ -174,6 +176,7 @@ $('ibody').addEventListener('click',e=>{
   if(a==='region'){if(b.dataset.level==='upazila'&&k!=='—'){state.upazila=k}else return}
   else if(a==='contractor'){const w=current.find(w=>w.ck===k);state.contractor={key:k,name:w?w.c:k}}
   else if(a==='project'){state.project=k}
+  else if(a==='rflag'){state.flag=state.flag===k?'':k}
   else if(a==='work'){closeInsights();select(k);return}
   state.selected=null;closeInsights();update();setSheet('half');
   if(mapReady&&current.length){let x0=180,x1=-180,z0=90,z1=-90;for(const w of current){x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);z0=Math.min(z0,w.z);z1=Math.max(z1,w.z)}map.fitBounds([[x0,z0],[x1,z1]],{padding:pad(),maxZoom:13})}

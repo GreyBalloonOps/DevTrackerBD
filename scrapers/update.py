@@ -123,6 +123,6 @@ if "--lists-only" not in sys.argv:
                 ["scrapers/egp_details.py", "data/barishal_lgd_tenders.json", "data/barishal_lgd_awards.json", "data/barishal_lgd_tender_details.json"]):
         subprocess.run([py, *cmd], check=True)
 if "--lists-only" not in sys.argv and "--no-build" not in sys.argv:
-    for cmd in ("scrapers/join_barishal.py", "scrapers/build_site_data.py"):
+    for cmd in ("scrapers/join_barishal.py", "scrapers/link_app.py", "scrapers/build_site_data.py", "scrapers/build_flags.py"):
         subprocess.run([py, cmd], check=True)
 print("update finished", TODAY)

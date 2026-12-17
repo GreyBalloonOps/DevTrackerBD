@@ -11,6 +11,9 @@ The site is the `site/` folder: a static page (MapLibre GL, OpenFreeMap tiles) t
 
 All data is compiled from public pages and may contain errors from the sources or from matching. Check the linked e-GP page before relying on any figure. See `SCRAPING_FINDINGS.md` for methods, quirks and known gaps.
 
+## Red flags
+`scrapers/build_flags.py` tags works with warning signs used in procurement monitoring (single bid, many awards to one contractor from one office on one day, a contractor holding 25%+ of an office's contract value, price over twice or under half the planned estimate) and lists plan packages that were never tendered. The site shows them under the ⚑ Red flags chip, in each work's detail card and in Insights. They are leads to check, not findings; each has innocent explanations.
+
 ## Updating
 ```bash
 python3 scrapers/update.py        # new tenders, awards, contract status; rebuilds site/data

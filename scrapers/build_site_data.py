@@ -63,7 +63,8 @@ for f in src:
          "es": (APP.get(p["tender_id"]) or {}).get("est"), "pf": (APP.get(p["tender_id"]) or {}).get("plan_fy"),
          "x": round(lon, 5), "z": round(lat, 5), "url": p["source_url"]}
     works.append({k: v for k, v in w.items() if v not in (None, "", [])})
-json.dump({"generated": "2026-12-16", "district": "Barishal", "projects": projects, "upazilas": [u["text"] for u in upz], "works": works},
+import datetime
+json.dump({"generated": datetime.date.today().isoformat(), "district": "Barishal", "projects": projects, "upazilas": [u["text"] for u in upz], "works": works},
           open("site/data/works.json", "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump({"type": "FeatureCollection", "features": lines}, open("site/data/lines.geojson", "w"), separators=(",", ":"))
 from collections import Counter

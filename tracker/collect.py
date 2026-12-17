@@ -110,7 +110,10 @@ def queue(con, argv):
     for flag, col in (("--division", "division"), ("--district", "district")):
         if flag in argv: where.append(f"{col}=?"); args.append(argv[argv.index(flag) + 1])
     if "--offices" in argv:
-        ids = [a for a in argv[argv.index("--offices") + 1:] if not a.startswith("--")]
+        ids = []
+        for a in argv[argv.index("--offices") + 1:]:          # ids run up to the next option
+            if a.startswith("--"): break
+            ids.append(a)
         where.append(f"office_id IN ({','.join('?' * len(ids))})"); args += ids
     return [dict(r) for r in con.execute(f"SELECT * FROM offices WHERE {' AND '.join(where)} ORDER BY lists_done IS NOT NULL, lists_done, multi, office_id", args)]
 

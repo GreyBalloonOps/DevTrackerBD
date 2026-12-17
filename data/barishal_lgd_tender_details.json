@@ -26797,5 +26797,23 @@
 "completion_date": "10-Jun-2015"
 }
 ]
+},
+{
+"tender_id": "1371440",
+"pe_district": "Barishal",
+"procurement_type": "NCT",
+"invitation_for": "Tender - Single Lot",
+"app_id": "234402",
+"procurement_method": "Open Tendering Method (OTM)",
+"budget_type": "Development",
+"source_of_funds": "Government",
+"project_code": "224315000",
+"project_name": "Establishment of 329 Technical School & College (TSC) at Upazila Level (2nd Phase).",
+"package": "WD- 14 CONSTRUCTION OF RETEINING CUM BOUNDARY WALL & GATE AT BAKERGANJ GOVT. TECHNICAL SCHOOL & COLLEGE, BAKERGANJ UPAZILA, BARISHAL DISTRICT.",
+"opening_date": "04-Jan-2027 12:00",
+"document_price_bdt": "4000",
+"official_name": "Md Shohidul Islam",
+"official_designation": "Executive Engineer",
+"lots": []
 }
 ]

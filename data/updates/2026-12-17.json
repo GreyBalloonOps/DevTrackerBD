@@ -1,7 +1,86 @@
 {
  "date": "2026-12-17",
- "new_tenders": [],
- "new_awards": [],
+ "new_tenders": [
+  {
+   "id": "1371440",
+   "office": "Office of the Executive Engineer, EED, Barisal, District.",
+   "title": "CONSTRUCTION OF RETEINING CUM BOUNDARY WALL & GATE AT BAKERGANJ GOVT. TECHNICAL SCHOOL & COLLEGE, BAKERGANJ UPAZILA, BARISHAL DISTRICT."
+  }
+ ],
+ "new_awards": [
+  {
+   "id": "1354075",
+   "office": "Office of the Executive Engineer, LGED, Barishal",
+   "to": "M/S NAIM ENTERPRISE",
+   "value_bdt": 5010000
+  },
+  {
+   "id": "1354092",
+   "office": "Office of the Executive Engineer, LGED, Barishal",
+   "to": "Kazi Enterprise",
+   "value_bdt": 4000000
+  },
+  {
+   "id": "1350053",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/S. AKON ENTERPRISE",
+   "value_bdt": 1080000
+  },
+  {
+   "id": "1350048",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/S A. Ali & Sons",
+   "value_bdt": 1900000
+  },
+  {
+   "id": "1350047",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/S. MAHIBUL ENTERPRISE",
+   "value_bdt": 1900000
+  },
+  {
+   "id": "1350043",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/S HAQ ENTERPRISE",
+   "value_bdt": 2370000
+  },
+  {
+   "id": "1350034",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/S K P BUILDERS",
+   "value_bdt": 1180000
+  },
+  {
+   "id": "1350026",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/s. Kazipara Builders",
+   "value_bdt": 1420000
+  },
+  {
+   "id": "1350022",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/S DEWAN BUILDERS",
+   "value_bdt": 1080000
+  },
+  {
+   "id": "1350019",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/S Bushra Traders",
+   "value_bdt": 1130000
+  },
+  {
+   "id": "1350003",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/S Nirman Construction",
+   "value_bdt": 1470000
+  },
+  {
+   "id": "1350002",
+   "office": "HED, Barishal Division, Barishal",
+   "to": "M/S K P BUILDERS",
+   "value_bdt": 940000
+  }
+ ],
  "new_contracts": [],
  "status_changes": [],
  "contract_changes": []

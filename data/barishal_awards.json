@@ -63022,5 +63022,31 @@
 "awarded_to": "M/S Meem & Co",
 "value_crore_raw": "0.415",
 "value_bdt": 4150000
+},
+{
+"tender_id": "1354075",
+"pkg_lot_id": "2198298",
+"title": "APP ID : 225317 Periodic Maintenance of Harta GC - Banaripara UZ HQ. (Uzirpur Part) from Ch 0m - Ch 1345m [Road ID : 506942021] [UZIRPUR] [Barishal]",
+"advertised": "01-Nov-2026 14:58",
+"office_method": "Office of the Executive Engineer, LGED, Barishal LTM",
+"district": "Barishal",
+"noa_date": "15-Dec-2026",
+"awarded_to": "M/S NAIM ENTERPRISE",
+"value_crore_raw": "0.501",
+"value_bdt": 5010000,
+"office_id": "278"
+},
+{
+"tender_id": "1354092",
+"pkg_lot_id": "2198322",
+"title": "APP ID : 225317 Periodic Maintenance of Khayrabad UP Office (Khaya ghat) To North Side of Boalia High School. (RHD). from Ch 630m - Ch 1690m [Road ID : 506073017] [BAKERGANJ] [Barishal]",
+"advertised": "01-Nov-2026 14:30",
+"office_method": "Office of the Executive Engineer, LGED, Barishal LTM",
+"district": "Barishal",
+"noa_date": "09-Dec-2026",
+"awarded_to": "Kazi Enterprise",
+"value_crore_raw": "0.400",
+"value_bdt": 4000000,
+"office_id": "278"
 }
 ]

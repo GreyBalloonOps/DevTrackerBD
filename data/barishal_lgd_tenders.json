@@ -90744,5 +90744,24 @@
 "agency_type": "Water Development Board",
 "agency_upazila": null,
 "multi": true
+},
+{
+"tender_id": "1371440",
+"reference": "EED/Desk-1/829 Date: 11.10.2026",
+"status": "Live",
+"nature": "Works",
+"description": "CONSTRUCTION OF RETEINING CUM BOUNDARY WALL & GATE AT BAKERGANJ GOVT. TECHNICAL SCHOOL & COLLEGE, BAKERGANJ UPAZILA, BARISHAL DISTRICT.",
+"office": "Office of the Executive Engineer, EED, Barisal, District.",
+"entity_full": "Ministry of Education, Secondary and Higher Education Division, Education Engineering Department, Office of the Executive Engineer, EED, Barisal, District.",
+"type_method": "NCT, OTM",
+"publish_date": "17-Dec-2026 10:00",
+"closing_date": "04-Jan-2027 12:00",
+"road_ids": [],
+"office_id": "2150",
+"office_name": "Office of the Executive Engineer, EED, Barisal, District.",
+"agency": "Education Engineering Department",
+"agency_type": "Education Engineering",
+"agency_upazila": null,
+"multi": false
 }
 ]

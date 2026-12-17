@@ -19,6 +19,9 @@ The ⇅ Inflation-adjusted chip shows every contract value in the prices of the 
 
 Unit costs compare works with each other: taka per km of road or per metre of bridge, always inflation-adjusted, set against similar works (same kind of job and agency). Lengths are read from tender titles by `tracker/unitcost.py` (chainage ranges for roads, stated lengths for bridges); about 60% of priced road and bridge works have one. They appear in each work's detail card and in an Insights card.
 
+## Contractor profiles
+Tapping a contractor's name (in a work's detail card, in search results via the Insights list, or under "Who gets the work") opens a profile above their works: number and value of works, years active, value by year, main office and its share of their works, where and what they build, share of tenders won with no other bidder against the rate for all contractors, works won after failed tender rounds, most contracts held at once, late completions, terminations and red flags. The Insights list can be sorted by value, works, single-bid share, share from one office and re-tender wins. A contractor is every work awarded under the same name once capitals, "M/S" and punctuation are removed; a name seen with several e-GP registration numbers is marked, and joint ventures are listed under their own name. `site/contractors.js` computes all of it in the browser from `works.json`. As with red flags, these are leads to check, not findings.
+
 ## Updating
 ```bash
 python3 scrapers/update.py        # new tenders, awards, contract status; rebuilds site/data

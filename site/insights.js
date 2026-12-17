@@ -10,7 +10,7 @@ const ISTR={
   i_agency:'Which agency',i_agencySub:'Contract value by implementing agency.',
   i_fund:'How it is funded',i_fundSub:'Contract value by budget and source of funds.',
   i_proj:'Largest projects',i_projSub:'Top projects by total contract value.',
-  i_who:'Who gets the work',i_whoSub:'Top contractors by total contract value. Tap one to see their works on the map.',
+  i_who:'Who gets the work',i_whoSub:'Contractors in these works. Tap one to open its profile and see its works on the map.',
   i_top10:'Top 10 hold {p}% of value',i_conc:'The top 10 contractors hold {p}% of contract value, out of {n} contractors.',
   i_comp:'How much competition',i_compSub:'Share of contracts that received only one bid, by procurement method.',
   i_compStat:'{p}% of contracts received a single bid ({n} of {m}).',i_bids:'bids',i_onebid:'one bid',i_contracts:'contracts',
@@ -36,7 +36,7 @@ const ISTR={
   i_agency:'কোন সংস্থা',i_agencySub:'বাস্তবায়নকারী সংস্থা অনুযায়ী চুক্তিমূল্য।',
   i_fund:'অর্থায়ন',i_fundSub:'বাজেট ও অর্থের উৎস অনুযায়ী চুক্তিমূল্য।',
   i_proj:'বৃহত্তম প্রকল্প',i_projSub:'মোট চুক্তিমূল্য অনুযায়ী শীর্ষ প্রকল্প।',
-  i_who:'কাজ কারা পাচ্ছে',i_whoSub:'মোট চুক্তিমূল্য অনুযায়ী শীর্ষ ঠিকাদার। ম্যাপে কাজ দেখতে চাপুন।',
+  i_who:'কাজ কারা পাচ্ছে',i_whoSub:'এই কাজগুলোর ঠিকাদার। বিবরণ ও ম্যাপে কাজ দেখতে চাপুন।',
   i_top10:'শীর্ষ ১০ জনের হাতে মূল্যের {p}%',i_conc:'শীর্ষ ১০ ঠিকাদারের হাতে চুক্তিমূল্যের {p}%, মোট {n} ঠিকাদারের মধ্যে।',
   i_comp:'প্রতিযোগিতা কতটা',i_compSub:'ক্রয় পদ্ধতি অনুযায়ী মাত্র একটি দরপত্র পাওয়া চুক্তির হার।',
   i_compStat:'{p}% চুক্তিতে একটি মাত্র দরপত্র জমা পড়েছে ({m} এর মধ্যে {n})।',i_bids:'দরপত্র',i_onebid:'একটি দরপত্র',i_contracts:'চুক্তি',
@@ -142,7 +142,7 @@ function renderInsights(){
    <div class="card wide"><h3>${t('i_proj')}</h3><p class="sub">${t('i_projSub')}</p>${barRows(projects.filter(g=>g.key!=null),{label:g=>DATA.projects[g.key],limit:10,action:'project',stack:true})}</div>
    <div class="card wide"><h3>${t('i_who')}</h3><p class="sub">${t('i_whoSub')}</p>
     <p class="stat">${cons.length?tf('i_conc',{p:`<b>${num(100*top10/(total||1))}</b>`,n:num(cons.length)}):''}</p>
-    ${barRows(cons,{label:cname,limit:15,action:'contractor',stack:true,sub:g=>num(100*g.v/(total||1),1)+'%'})}</div>
+    ${typeof contractorRows==='function'?contractorRows(L,total):barRows(cons,{label:cname,limit:15,action:'contractor',stack:true,sub:g=>num(100*g.v/(total||1),1)+'%'})}</div>
    <div class="card"><h3>${t('i_comp')}</h3><p class="sub">${t('i_compSub')}</p>
     <p class="stat">${bid.length?tf('i_compStat',{p:`<b>${num(100*single.length/bid.length)}</b>`,n:num(single.length),m:num(bid.length)}):t('i_none')}</p>${methodRows}</div>
    <div class="card"><h3>${t('i_bigSingle')}</h3><p class="sub">${t('i_onebid')}</p>${flagRows(bigSingle,w=>meta(w)+` · ${esc(w.m||'')}`,5)}</div>
@@ -173,9 +173,10 @@ $('iclose').onclick=closeInsights;
 $('ibody').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const k=b.dataset.key,a=b.dataset.act;
   if(a==='measure'){istate.measure=k;renderInsights();return}
+  if(a==='csort'||a==='cmore'){if(a==='csort'){cstate.sort=k;cstate.shown=15}else cstate.shown+=30;const y=$('ibody').scrollTop;renderInsights();$('ibody').scrollTop=y;return}
   if(a==='facper'){facPer=k==='1';const y=$('ibody').scrollTop;renderInsights();$('ibody').scrollTop=y;return}
   if(a==='region'){if(b.dataset.level==='upazila'&&k!=='—'){state.upazila=k}else return}
-  else if(a==='contractor'){const w=current.find(w=>w.ck===k);state.contractor={key:k,name:w?w.c:k}}
+  else if(a==='contractor'){const w=current.find(w=>w.ck===k);state.contractor={key:k,name:w?w.c:k};$('body').scrollTop=0}
   else if(a==='project'){state.project=k}
   else if(a==='rflag'){state.flag=state.flag===k?'':k}
   else if(a==='work'){closeInsights();select(k);return}

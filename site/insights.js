@@ -77,7 +77,7 @@ function barRows(groups,{label=g=>g.key,sub,measure='v',max,action,limit=99,stac
 }
 function flagRows(items,fmt,limit=6){
   if(!items.length)return `<div class="sub">${t('i_none')}</div>`;
-  return items.slice(0,limit).map(w=>`<button class="flag" data-act="work" data-key="${w.id}"><b>${esc(w.t)}</b><span>${fmt(w)}</span></button>`).join('')+
+  return items.slice(0,limit).map(w=>`<button class="flag" data-act="work" data-key="${esc(w.id)}"><b>${esc(w.t)}</b><span>${fmt(w)}</span></button>`).join('')+
     (items.length>limit?`<div class="sub" style="margin-top:6px">${tf('i_more',{n:num(items.length-limit)})}</div>`:'');
 }
 

@@ -1,0 +1,11 @@
+{
+ "series": "Consumer price index, all items, period average (Bangladesh)",
+ "source": "International Monetary Fund, World Economic Outlook, October 2026 edition (historical data: Bangladesh Bureau of Statistics), https://data.imf.org/en/datasets/IMF.RES:WEO",
+ "retrieved": "2026-12-17",
+ "note": "Fiscal years run July to June. The key is the year the fiscal year ends in: 2026 is FY 2025-26. The IMF marks 2026 as an estimate. Its 2027 forecast is not used.",
+ "base": 2026,
+ "index": {"2008": 117.858037, "2009": 125.701052, "2010": 134.896877, "2011": 146.750595, "2012": 159.795161, "2013": 170.623905,
+           "2014": 183.163808, "2015": 194.896251, "2016": 206.426828, "2017": 217.656954, "2018": 230.243021, "2019": 242.847866,
+           "2020": 256.562969, "2021": 270.821858, "2022": 287.476527, "2023": 313.395815, "2024": 343.881697, "2025": 378.426093,
+           "2026": 411.274997}
+}

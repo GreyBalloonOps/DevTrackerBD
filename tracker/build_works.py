@@ -247,12 +247,20 @@ def main(only=None):
             con.executemany(f"INSERT OR REPLACE INTO works ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", [[w.get(c) for c in cols] for w in ws])
         n += len(ws)
     firms, merged, ambiguous = unify_contractors(con)
+    from .prices import load as load_prices, factor as price_factor
+    P = load_prices()
+    con.executemany("UPDATE works SET price_factor=?, value_current_bdt=? WHERE tender_id=?",
+                    [(f, round(r["value_bdt"] * f) if f and r["value_bdt"] else None, r["tender_id"])
+                     for r in con.execute("SELECT tender_id, value_bdt, coalesce(award_date, publish_date) d FROM works").fetchall()
+                     for f in [price_factor(P, r["d"])]])
     linked, n_rt, n_ra = set_retenders(con, G)
     flagged, counts = set_flags(con)
     con.commit()
     print(f"works built {n} from {len(offices)} offices | contractors {firms} ({merged} merged across spellings, {ambiguous} names with several IDs left apart)")
     print(f"re-tenders: {linked} works linked or on attempt 2+, {n_rt} flagged on attempt 3+, {n_ra} awarded again")
     print(f"flagged {flagged}: {counts}")
+    v = con.execute("SELECT sum(value_bdt), sum(value_current_bdt), sum(value_bdt IS NOT NULL AND value_current_bdt IS NULL) FROM works").fetchone()
+    print(f"contract value {round((v[0] or 0) / 1e7):,} crore as signed, {round((v[1] or 0) / 1e7):,} crore in FY {P['label']} prices ({v[2]} priced works without a usable date)")
     print("by precision:", dict(con.execute("SELECT precision, count(*) FROM works GROUP BY 1").fetchall()))
 
 if __name__ == "__main__": main(set(sys.argv[1:]) or None)

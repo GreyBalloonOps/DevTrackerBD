@@ -52,7 +52,8 @@ CREATE TABLE IF NOT EXISTS works (
   division TEXT, district TEXT, upazila TEXT, precision TEXT, lon REAL, lat REAL, location TEXT, roads TEXT,
   plan_estimate_bdt REAL, plan_fy TEXT, plan_id INTEGER, plan_method TEXT, flags TEXT, flag_share REAL,
   in_tender_list INTEGER, value_mismatch INTEGER, source_url TEXT,
-  attempt INTEGER, retender_prev TEXT, retender_next TEXT, retender_flag TEXT   -- tracker/retender.py
+  attempt INTEGER, retender_prev TEXT, retender_next TEXT, retender_flag TEXT,   -- tracker/retender.py
+  value_current_bdt REAL, price_factor REAL                                        -- tracker/prices.py: value in the base fiscal year's prices
 );
 CREATE INDEX IF NOT EXISTS tenders_office ON tenders(office_id);
 CREATE INDEX IF NOT EXISTS awards_office ON awards(office_id);
@@ -69,7 +70,7 @@ def connect(path=None):
     con.row_factory = sqlite3.Row
     con.executescript("PRAGMA journal_mode=WAL;" + SCHEMA)
     cols = {r[1] for r in con.execute("PRAGMA table_info(works)")}
-    for c, typ in (("attempt", "INTEGER"), ("retender_prev", "TEXT"), ("retender_next", "TEXT"), ("retender_flag", "TEXT")):
+    for c, typ in (("attempt", "INTEGER"), ("retender_prev", "TEXT"), ("retender_next", "TEXT"), ("retender_flag", "TEXT"), ("value_current_bdt", "REAL"), ("price_factor", "REAL")):
         if c not in cols:                                                          # databases made before re-tender links
             try: con.execute(f"ALTER TABLE works ADD COLUMN {c} {typ}")
             except sqlite3.OperationalError: pass                                  # busy: added by the next build instead

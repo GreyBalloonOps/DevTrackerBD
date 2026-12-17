@@ -149,3 +149,10 @@ Verified end to end with tender 1387005 (Road ID 419814061, Muradnagar, Cumilla)
 - Contractors: e-GP uses the registered name, so no tenderer ID appears under two spellings in Barishal. The opposite happens: 69 names carry several IDs (different firms with the same name, or re-registrations). A name seen with one ID takes it; names with several are left apart. Only about a third of works carry an ID.
 - RSDMS groups districts under division ids 1 to 8 (`GetDistrictByDivision?id=5` is Chattogram division).
 - A tender with several awarded lots keeps only the last listed award as its work (same as the first pipeline). All lots are in the `awards` table.
+
+## Values in today's prices (17 Dec 2026)
+- `data/price_index.json`: Bangladesh CPI (all items, period average) by fiscal year, FY 2007-08 to FY 2025-26, from the IMF World Economic Outlook, October 2026 edition (source: BBS; base FY 2021-22). The IMF labels a fiscal year by the year it ends in and marks FY 2025-26 as an estimate. Update the file when a new edition comes out (subject code PCPI, country BGD) and set `base` to the latest year.
+- A work's fiscal year comes from its award date, or its publication date when there is no award. Factor = index of the base year / index of that year: 2.41 for FY 2012-13, 1.69 for FY 2018-19, 1.31 for FY 2022-23. Works dated after the base year keep their value.
+- Barishal: 11,147 crore as signed is 15,538 crore in FY 2025-26 prices.
+- Site: the ⇅ chip scales contract values and plan estimates together, so price-to-estimate ratios and red flags do not change. Database: `works.value_current_bdt` and `works.price_factor`.
+- Limits: the CPI is a consumer basket, not a construction cost index; LGED's schedule of rates or a BBS building-materials index would be closer for works, if a usable series can be found. Multi-year contracts are all priced at their award year.

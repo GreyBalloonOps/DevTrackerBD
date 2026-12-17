@@ -229,7 +229,7 @@ const I18N={
   n_upazila:'Exact site not published. Shown at the centre of the upazila.',n_district:'District-wide work. Shown at the centre of the district.',n_site:'Shown at the coordinates published in the tender.',n_road:'Shown on the road line from LGED\'s road database.',
   n_awarded:'Awarded, but e-GP has no completion record for this work.',
   planEst:'Planned estimate',ofPlan:'contract is',ofPlan2:'of the plan',areaScope:'Works without an exact site in',roadScope:'Works at this spot',clear:'Clear',crore:'crore',lakh:'lakh',novalue:'No award yet',
-  report:'Report an error',foot:'Compiled from public pages of e-GP (eprocure.gov.bd) and LGED\'s road and GIS portals. Data as of {date}. Unofficial; check the source link before relying on a record. Upazila boundaries and 2022 population: Bangladesh Bureau of Statistics via OCHA HDX (CC BY-IGO).',legend:'Dark circles: works on a mapped road or site. White circles: works with no exact site, shown at the upazila centre.'},
+  report:'Report an error',realChip:'{fy} prices',realTip:'Show contract values in today\'s prices, adjusted for inflation since the year of award',asSigned:'Value as signed',inToday:'In today\'s prices',fy:'FY',foot:'Compiled from public pages of e-GP (eprocure.gov.bd) and LGED\'s road and GIS portals. Data as of {date}. Unofficial; check the source link before relying on a record. "{fy} prices" adjusts values by the national consumer price index (BBS, via IMF); construction costs can move differently. Upazila boundaries and 2022 population: Bangladesh Bureau of Statistics via OCHA HDX (CC BY-IGO).',legend:'Dark circles: works on a mapped road or site. White circles: works with no exact site, shown at the upazila centre.'},
  bn:{brand:'সরকারি কাজ',district:'বরিশাল জেলা',agency:'সংস্থা',a_LGED:'এলজিইডি',a_DPHE:'ডিপিএইচই (জনস্বাস্থ্য প্রকৌশল)','a_City Corporation':'সিটি কর্পোরেশন',a_Pourashava:'পৌরসভা','a_Upazila Parishad':'উপজেলা পরিষদ','a_Zila Parishad':'জেলা পরিষদ','a_Education Engineering':'শিক্ষা প্রকৌশল (ইইডি)','a_Health Engineering':'স্বাস্থ্য প্রকৌশল (এইচইডি)','a_Roads and Highways':'সড়ক ও জনপথ (সওজ)','a_Water Development Board':'পানি উন্নয়ন বোর্ড (পাউবো)',search:'কাজ, ঠিকাদার, রাস্তা খুঁজুন…',filters:'ফিল্টার',type:'কাজের ধরন',upazila:'উপজেলা',project:'প্রকল্প',years:'বছর',sort:'তালিকা সাজান',s_value:'সর্বোচ্চ মূল্য',s_new:'সবচেয়ে নতুন',reset:'রিসেট',show:'ফলাফল দেখুন',all:'সব',
   ongoing:'চলমান',completed:'সম্পন্ন',awarded:'কার্যাদেশ প্রদত্ত',tendering:'দরপত্র চলছে',closed:'বাতিল / পুনঃদরপত্র',
   road:'রাস্তা',bridge:'সেতু / কালভার্ট',school:'বিদ্যালয়',health:'হাসপাতাল / ক্লিনিক',building:'ভবন',water:'পানি / স্যানিটেশন / ড্রেন',river:'নদী / বাঁধ / খাল',market:'বাজার / ঘাট',other:'অন্যান্য',
@@ -240,7 +240,7 @@ const I18N={
   n_upazila:'সঠিক স্থান প্রকাশিত নয়। উপজেলার কেন্দ্রে দেখানো হয়েছে।',n_district:'জেলাব্যাপী কাজ। জেলার কেন্দ্রে দেখানো হয়েছে।',n_site:'দরপত্রে প্রকাশিত স্থানাঙ্কে দেখানো হয়েছে।',n_road:'এলজিইডির রোড ডাটাবেইজের রাস্তার রেখায় দেখানো হয়েছে।',
   n_awarded:'কার্যাদেশ দেওয়া হয়েছে, তবে ই-জিপিতে সমাপ্তির তথ্য নেই।',
   planEst:'পরিকল্পিত প্রাক্কলন',ofPlan:'চুক্তি মূল্য পরিকল্পনার',ofPlan2:'',areaScope:'সঠিক স্থান ছাড়া কাজ:',roadScope:'এই স্থানের কাজ',clear:'মুছুন',crore:'কোটি',lakh:'লাখ',novalue:'কার্যাদেশ হয়নি',
-  report:'ভুল জানান',foot:'ই-জিপি (eprocure.gov.bd) এবং এলজিইডির রোড ও জিআইএস পোর্টালের উন্মুক্ত তথ্য থেকে সংকলিত। তথ্য {date} পর্যন্ত। অনানুষ্ঠানিক; নির্ভর করার আগে উৎস লিংক যাচাই করুন। উপজেলার সীমানা ও ২০২২ সালের জনসংখ্যা: বাংলাদেশ পরিসংখ্যান ব্যুরো, OCHA HDX-এর মাধ্যমে (CC BY-IGO)।',legend:'গাঢ় বৃত্ত: ম্যাপের রাস্তায় কাজ। সাদা বৃত্ত: সঠিক স্থান ছাড়া কাজ, উপজেলার কেন্দ্রে দেখানো।'}
+  report:'ভুল জানান',realChip:'{fy} সালের দামে',realTip:'মূল্যস্ফীতি সমন্বয় করে চুক্তিমূল্য আজকের দামে দেখান',asSigned:'চুক্তির সময়ের মূল্য',inToday:'আজকের দামে',fy:'অর্থবছর',foot:'ই-জিপি (eprocure.gov.bd) এবং এলজিইডির রোড ও জিআইএস পোর্টালের উন্মুক্ত তথ্য থেকে সংকলিত। তথ্য {date} পর্যন্ত। অনানুষ্ঠানিক; নির্ভর করার আগে উৎস লিংক যাচাই করুন। "{fy} সালের দামে" জাতীয় ভোক্তা মূল্যসূচক (বিবিএস, আইএমএফের মাধ্যমে) দিয়ে সমন্বিত; নির্মাণ ব্যয় ভিন্নভাবে বদলাতে পারে। উপজেলার সীমানা ও ২০২২ সালের জনসংখ্যা: বাংলাদেশ পরিসংখ্যান ব্যুরো, OCHA HDX-এর মাধ্যমে (CC BY-IGO)।',legend:'গাঢ় বৃত্ত: ম্যাপের রাস্তায় কাজ। সাদা বৃত্ত: সঠিক স্থান ছাড়া কাজ, উপজেলার কেন্দ্রে দেখানো।'}
 };
 let lang=localStorage.getItem('lang')||'en';
 const t=k=>I18N[lang][k]??I18N.en[k]??k;
@@ -251,7 +251,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const $=id=>document.getElementById(id);
 
 let DATA,WORKS=[],BYID=new Map(),map,mapReady=false,linesLoaded=false;
-const state={q:'',status:new Set(),kind:new Set(),agency:new Set(),contractor:null,totals:false,upazila:'',project:'',y0:0,y1:9999,sort:'value',scope:null,selected:null,shown:40};
+const state={real:false,q:'',status:new Set(),kind:new Set(),agency:new Set(),contractor:null,totals:false,upazila:'',project:'',y0:0,y1:9999,sort:'value',scope:null,selected:null,shown:40};
 let current=[];
 
 function applyI18n(){
@@ -265,6 +265,7 @@ function renderChips(){
   const n=filterCount();
   $('chips').innerHTML=`<button class="chip filter ${n?'on':''}" id="fopen">☰ ${t('filters')}${n?' · '+num(n):''}</button>`+
     `<button class="chip tool" id="iopen">◔ ${t('insights')}</button><button class="chip tool" id="totals" aria-pressed="${state.totals}">৳ ${t('totals')}</button>`+
+    (DATA.prices?`<button class="chip tool" id="real" aria-pressed="${state.real}" title="${esc(t('realTip'))}">⇅ ${priceLabel()}</button>`:'')+
     (typeof flagChip==='function'?flagChip():'')+
     (typeof facOn!=='undefined'?`<button class="chip tool" id="lopen" aria-pressed="${facOn.size>0}">◈ ${t('layers')}${facOn.size?' · '+num(facOn.size):''}</button>`:'')+
     (state.contractor?`<button class="chip cfilter" id="cclear">${esc(state.contractor.name)} ✕</button>`:'')+
@@ -298,13 +299,17 @@ function update(keepScope){
   updateMap();
   if(typeof renderInsights==='function'&&$('insights').classList.contains('open'))renderInsights();
 }
+/* today's prices: contract values and plan estimates scaled by the consumer price index of their fiscal year (July to June) */
+const fyLabel=y=>(y-1)+'-'+String(y).slice(2);
+const priceLabel=()=>t('realChip').replace('{fy}',DATA.prices.label);
+function setPrices(on){state.real=on;for(const w of WORKS){const k=on&&w.k?w.k:1;if(w.vn)w.v=Math.round(w.vn*k);if(w.en0)w.es=Math.round(w.en0*k)}}
 const REPORT_URL='https://github.com/GreyBalloonOps/DevTrackerBD/issues/new';
-function foot(){return esc(t('foot')).replace('{date}',dateFmt(DATA.generated))+` <a href="${REPORT_URL}" target="_blank" rel="noopener">${t('report')}</a>`}
+function foot(){return esc(t('foot')).replace('{date}',dateFmt(DATA.generated)).replace('{fy}',DATA.prices?DATA.prices.label:'')+` <a href="${REPORT_URL}" target="_blank" rel="noopener">${t('report')}</a>`}
 function listed(){return state.scope?current.filter(w=>state.scope.ids.has(w.id)):current}
 function renderSummary(){
   const L=listed(),sum=L.reduce((a,w)=>a+(w.v||0),0);
   $('count').textContent=num(L.length)+' '+t('works');
-  $('total').textContent=sum?money(sum)+' '+t('total'):'';
+  $('total').textContent=sum?money(sum)+' '+t('total')+(state.real?' · '+priceLabel():''):'';
 }
 function badge(w){return `<span class="badge"><i style="background:${COLORS[w.s]}"></i>${t(w.s)}</span>`}
 function renderList(){
@@ -323,10 +328,10 @@ function renderDetail(w){
   $('body').innerHTML=`<div class="detail"><button class="back" id="back">${t('back')}</button>
    <div>${badge(w)} <span style="color:var(--muted);font-size:12.5px">· ${t(w.k)}</span></div>
    <h2>${esc(w.t)}</h2>
-   <div class="big"><div><small>${t('value')}</small><b>${w.v?money(w.v):'—'}</b></div><div><small>${t('upazila')}</small><b>${esc(w.u||'—')}</b></div></div>
+   <div class="big"><div><small>${t('value')}${state.real&&w.v?' · '+priceLabel():''}</small><b>${w.v?money(w.v):'—'}</b></div><div><small>${t('upazila')}</small><b>${esc(w.u||'—')}</b></div></div>
    ${typeof flagBox==='function'?flagBox(w):''}
    ${w.s==='awarded'?`<div class="note">${t('n_awarded')}</div>`:''}
-   <dl class="kv">${row('agency',esc(w.ag))}${row('contractor',esc(w.c))}${row('project_',w.p!=null?esc(DATA.projects[w.p]):'')}${row('funds',esc(w.f))}${row('planEst',w.es?money(w.es)+(w.pf?' · '+esc(w.pf):'')+(w.v?` · ${t('ofPlan')} ${Math.round(w.v/w.es*100)}% ${t('ofPlan2')}`:''):'')}${row('partner',esc(w.dp))}
+   <dl class="kv">${row('agency',esc(w.ag))}${row('contractor',esc(w.c))}${row('project_',w.p!=null?esc(DATA.projects[w.p]):'')}${row('funds',esc(w.f))}${row('planEst',w.es?money(w.es)+(w.pf?' · '+esc(w.pf):'')+(w.v?` · ${t('ofPlan')} ${Math.round(w.v/w.es*100)}% ${t('ofPlan2')}`:''):'')}${row('partner',esc(w.dp))}${w.vn&&w.k&&w.k!==1?row(state.real?'asSigned':'inToday',money(state.real?w.vn:Math.round(w.vn*w.k))+' <span style="color:var(--muted)">· '+(state.real?t('fy')+' '+fyLabel(w.fy):priceLabel())+'</span>'):''}
    ${row('published',dateFmt(w.pub))}${row('awardedOn',dateFmt(w.aw))}${row('signed',dateFmt(w.sg))}${row('start',dateFmt(w.st))}${row('end',dateFmt(w.en))}${row('expected',dateFmt(w.ex))}
    ${row('roads',roads)}${row('location',esc(w.loc))}${row('office',esc(w.o))}${row('method',esc(w.m))}${row('egp',esc(w.raw))}${row('id',esc(w.id))}</dl>
    <div class="note" style="background:#eef5f5;color:#24484a">${t('n_'+w.pr)}</div>
@@ -437,6 +442,7 @@ $('chips').addEventListener('click',e=>{
   if(b.id==='iopen'){openInsights();return}
   if(b.id==='lopen'){toggleLayerPanel();return}
   if(b.id==='totals'){state.totals=!state.totals;update(true);return}
+  if(b.id==='real'){setPrices(!state.real);update(true);return}
   if(b.id==='rfopen'){state.flag=state.flag?'':'any';state.selected=null;update();return}
   if(b.id==='cclear'){state.contractor=null;state.selected=null;update();return}
   const s=b.dataset.s;state.status.has(s)?state.status.delete(s):state.status.add(s);state.selected=null;update();
@@ -464,7 +470,7 @@ applyI18n();setSheet('peek');
 fetch('data/works.json').then(r=>r.json()).then(d=>{
   DATA=d;WORKS=d.works;
   let x0=180,x1=-180,z0=90,z1=-90,ymin=9999,ymax=0;
-  for(const w of WORKS){BYID.set(w.id,w);w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase();
+  for(const w of WORKS){BYID.set(w.id,w);w.vn=w.v;w.en0=w.es;{const dt=w.aw||w.pub;if(d.prices&&dt){w.fy=+dt.slice(0,4)+(+dt.slice(5,7)>=7?1:0);w.k=w.fy>d.prices.base?1:d.prices.f[w.fy]}}w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase();
     x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);z0=Math.min(z0,w.z);z1=Math.max(z1,w.z);if(w.y){ymin=Math.min(ymin,w.y);ymax=Math.max(ymax,w.y)}}
   const ORDER=['LGED','Roads and Highways','Water Development Board','Education Engineering','Health Engineering','DPHE','City Corporation','Pourashava','Upazila Parishad','Zila Parishad'];d.agencies=ORDER.filter(a=>WORKS.some(w=>w.a===a));d.bbox=[x0,z0,x1,z1];d.ymin=ymin;d.ymax=ymax;state.y0=ymin;state.y1=ymax;
   update();initMap();

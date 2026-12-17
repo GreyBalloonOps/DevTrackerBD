@@ -83,7 +83,7 @@ function flagRows(items,fmt,limit=6){
 
 function renderInsights(){
   const L=current,today=DATA.generated,multiDistrict=new Set(WORKS.map(w=>w.d)).size>1;
-  $('isub').textContent=tf('i_based',{n:num(L.length)});
+  $('isub').textContent=tf('i_based',{n:num(L.length)})+(state.real?' · '+priceLabel():'');
   const valued=L.filter(w=>w.v),total=valued.reduce((a,w)=>a+w.v,0);
   // regions, split by type
   const level=multiDistrict&&!state.upazila?'district':'upazila';

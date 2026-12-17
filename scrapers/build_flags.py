@@ -115,6 +115,10 @@ if os.path.exists(plans_path) and os.path.exists(links_path):
                          "pk": p["package_no"], "t": p["description"][:220], "es": p["estimated_cost_bdt"], "m": p["method"], "pj": p["project"]})
     idle.sort(key=lambda p: -(p["es"] or 0))
 
+# price index for the site's "today's prices" switch (tracker/prices.py)
+from tracker.prices import load as load_prices
+_P = load_prices()
+d["prices"] = {"base": _P["base"], "label": _P["label"], "f": {str(y): f for y, f in _P["factor"].items()}}
 json.dump(d, open(WORKS, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump({"generated": datetime.date.today().isoformat(), "thresholds": T, "idle_plans": idle},
           open("site/data/flags.json", "w"), ensure_ascii=False, separators=(",", ":"))

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Government Works Tracker · Barishal</title>
 <meta name="theme-color" content="#0f3d3e">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <style>
 :root{
   --ink:#16242b; --muted:#5d6b73; --line:#dfe5e8; --bg:#f6f8f8; --card:#fff; --brand:#0f3d3e; --brand2:#176b6d;
@@ -213,7 +213,7 @@ button.flag:hover{background:#f3f7f7}
   <footer><button id="freset" data-i18n="reset">Reset</button><button class="primary" id="fapply" data-i18n="show">Show results</button></footer>
 </div>
 
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script>
 const COLORS={completed:'#2e8b57',ongoing:'#d9861a',awarded:'#2f6fd0',tendering:'#8757d1',closed:'#8b939b'};
 const STATUSES=['ongoing','completed','awarded','tendering','closed'];
@@ -273,7 +273,7 @@ function renderChips(){
 function renderFilterForm(){
   $('agencies').innerHTML=DATA.agencies.map(a=>`<button class="chip" data-a="${a}" aria-pressed="${state.agency.has(a)}">${t('a_'+a)}</button>`).join('');
   $('kinds').innerHTML=KINDS.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${state.kind.has(k)}">${t(k)}</button>`).join('');
-  $('fu').innerHTML=`<option value="">${t('all')}</option>`+DATA.upazilas.map(u=>`<option ${u===state.upazila?'selected':''}>${u}</option>`).join('');
+  $('fu').innerHTML=`<option value="">${t('all')}</option>`+DATA.upazilas.map(u=>`<option ${u===state.upazila?'selected':''}>${esc(u)}</option>`).join('');
   const pc=new Map();WORKS.forEach(w=>{if(w.p!=null)pc.set(w.p,(pc.get(w.p)||0)+1)});
   $('fp').innerHTML=`<option value="">${t('all')}</option>`+[...pc].sort((a,b)=>b[1]-a[1]).map(([i,c])=>`<option value="${i}" ${String(i)===String(state.project)?'selected':''}>${esc(DATA.projects[i])} (${num(c)})</option>`).join('');
   const ys=[];for(let y=DATA.ymin;y<=DATA.ymax;y++)ys.push(y);
@@ -309,7 +309,7 @@ function renderList(){
   const L=listed();let h='';
   if(state.scope)h+=`<div class="scope"><span>${esc(state.scope.label)}</span><button id="unscope">${t('clear')} ✕</button></div>`;
   if(!L.length)h+=`<div class="empty">${t('none')}</div>`;
-  h+=L.slice(0,state.shown).map(w=>`<button class="item" data-id="${w.id}"><span class="ttl">${esc(w.t)}</span>
+  h+=L.slice(0,state.shown).map(w=>`<button class="item" data-id="${esc(w.id)}"><span class="ttl">${esc(w.t)}</span>
     <span class="meta">${badge(w)}<span class="val">${w.v?money(w.v):t('novalue')}</span><span>${w.a&&w.a!=='LGED'?esc(t('a_'+w.a).split(' (')[0])+' · ':''}${esc(w.u||t('district'))}${w.y?' · '+w.y:''}</span>${w.c?`<span>${esc(w.c)}</span>`:''}</span></button>`).join('');
   if(L.length>state.shown)h+=`<button class="more" id="more">${t('more')} (${num(L.length-state.shown)})</button>`;
   h+=`<div class="foot">${t('legend')}<br><br>${t('foot')}</div>`;

@@ -15,11 +15,11 @@ def skel(w):
     s = re.sub(r"[aeiou]", "", canon(w))
     return s if len(s) >= 5 else None
 
-DISTRICT_ALIASES = {"Barishal": ["Barisal"], "Chattogram": ["Chittagong", "Ctg"], "Cumilla": ["Comilla"], "Jashore": ["Jessore"], "Bogura": ["Bogra"],
-    "Jhalokati": ["Jhalakathi", "Jhalokathi", "Jhalakati", "Jhalkathi"], "Pirojpur": ["Perojpur", "Pirozpur"], "Chapainababganj": ["Chapainawabganj", "Chapai Nawabganj", "Nawabganj"],
+DISTRICT_ALIASES = {"Barishal": ["Barisal"], "Chattogram": ["Chittagong", "Chattagram", "Ctg"], "Cumilla": ["Comilla"], "Jashore": ["Jessore"], "Bogura": ["Bogra"],
+    "Jhalokati": ["Jhalakathi", "Jhalokathi", "Jhalakati", "Jhalkathi"], "Pirojpur": ["Perojpur", "Pirozpur"], "Chapainababganj": ["Chapainawabganj", "Chapai Nawabganj", "Chapai Nawbaganj", "Chapainawbaganj"],
     "Cox's Bazar": ["Coxs Bazar", "Coxsbazar", "Cox Bazar"], "Moulvibazar": ["Maulvibazar", "Moulvi Bazar", "Maulavibazar"], "Netrakona": ["Netrokona"],
     "Khagrachhari": ["Khagrachari"], "Lakshmipur": ["Laxmipur", "Luxmipur"], "Brahmanbaria": ["B.Baria", "Bbaria", "Brahmonbaria"], "Kishoreganj": ["Kishorgonj"],
-    "Munshiganj": ["Munshigonj"], "Narsingdi": ["Norsingdi", "Narshingdi"], "Sirajganj": ["Serajganj"], "Habiganj": ["Hobiganj"], "Jhenaidah": ["Jhenidah", "Jhinaidah"],
+    "Munshiganj": ["Munshigonj"], "Narsingdi": ["Norsingdi", "Narshingdi", "Norsinghdi", "Norshingdi"], "Sirajganj": ["Serajganj"], "Habiganj": ["Hobiganj"], "Jhenaidah": ["Jhenidah", "Jhinaidah"],
     "Chuadanga": ["Chuadanga"], "Patuakhali": ["Potuakhali"], "Barguna": ["Borguna"], "Rangamati": ["Rangamati"], "Thakurgaon": ["Thakurgoan"]}
 
 class Gazetteer:

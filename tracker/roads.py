@@ -1,0 +1,68 @@
+"""LGED roads for a district: the road list from RSDMS and the road lines from LGED's GIS portal, into the database.
+
+  python3 -m tracker.roads --district Bhola
+  python3 -m tracker.roads --division Barishal
+
+One request at a time with a pause; responses are saved in data/raw/roads/ and reused.
+"""
+import json, os, random, sys, time, urllib.parse, urllib.request
+from . import db
+from .places import Gazetteer, canon
+from .egp import UA
+
+RSDMS, GIS, RAW = "https://rsdms.lged.gov.bd/LandingPage/", "https://gis.lged.gov.bd/GeoServerGateway/ows?", "data/raw/roads"
+
+def get(name, url):
+    path = f"{RAW}/{name}.json"
+    if os.path.exists(path) and os.path.getsize(path) > 0: return json.load(open(path))
+    for attempt in range(4):
+        try:
+            d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=180).read().decode("utf-8", "replace")); break
+        except Exception as e:
+            print("  retry", name, str(e)[:80], flush=True); time.sleep(15 * (attempt + 1))
+    else: raise SystemExit(f"{name} failed four times; stopping")
+    os.makedirs(RAW, exist_ok=True); json.dump(d, open(path, "w")); time.sleep(random.uniform(1.5, 2.5))
+    return d
+
+def lged_districts(G):
+    """LGED's district ids by gazetteer name (RSDMS groups districts under division ids 1 to 8)."""
+    out = {}
+    for div in range(1, 9):
+        for d in get(f"division_{div}", f"{RSDMS}GetDistrictByDivision?id={div}"):
+            name = G.dkey.get(canon(d["text"]))
+            if name: out[name] = d["id"]
+            else: print("  LGED district not matched to the gazetteer:", d["text"], flush=True)
+    return out
+
+def district(con, G, name, lged_id):
+    con.execute("CREATE TABLE IF NOT EXISTS road_lines (road_code TEXT PRIMARY KEY, parts TEXT)")
+    upz = get(f"upazilas_{lged_id}", f"{RSDMS}GetUpazilaByDistrict?id={lged_id}")
+    n_roads = n_lines = 0; unmatched = []
+    for u in upz:
+        unit = G.match_unit(u["text"], name)
+        if not unit: unmatched.append(u["text"])
+        for r in get(f"roads_{u['id']}", f"{RSDMS}GetRoadList?districtID={lged_id}&upazilaID={u['id']}"):
+            db.upsert(con, "roads", {"road_code": str(r["ROADCODE"]), "district": name, "upazila": unit, "lged_upazila_id": u["id"], "name": r["ROADNAME"],
+                                     "type": r["ROADTYPENAME"], "length_km": r["ROADLENGTH"], "data": json.dumps(r, ensure_ascii=False)}, ["road_code"]); n_roads += 1
+        q = urllib.parse.urlencode({"SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature", "outputFormat": "application/json",
+                                    "srsName": "EPSG:4326", "typeNames": "vd_rdl_segment", "cql_filter": f"upazila_id={u['id']}"})
+        lines = {}
+        for f in get(f"segments_{u['id']}", GIS + q).get("features", []):
+            g = f["geometry"]
+            if g: lines.setdefault(str(f["properties"]["rd_code"]), []).extend([g["coordinates"]] if g["type"] == "LineString" else g["coordinates"])
+        for code, parts in lines.items():
+            con.execute("INSERT OR REPLACE INTO road_lines VALUES (?,?)", (code, json.dumps([[[round(x, 5), round(y, 5)] for x, y in p] for p in parts], separators=(",", ":"))))
+        n_lines += len(lines); con.commit()
+    print(f"{name}: {len(upz)} upazilas, {n_roads} roads, {n_lines} with lines" + (f" | LGED upazilas not matched: {unmatched}" if unmatched else ""), flush=True)
+
+def main(argv):
+    con, G = db.connect(), Gazetteer()
+    ids = lged_districts(G)
+    if "--district" in argv: names = [argv[argv.index("--district") + 1]]
+    elif "--division" in argv: names = [d for d, v in G.division.items() if v == argv[argv.index("--division") + 1]]
+    else: raise SystemExit(__doc__)
+    for name in names:
+        if name not in ids: print("no LGED id for", name); continue
+        district(con, G, name, ids[name])
+
+if __name__ == "__main__": main(sys.argv[1:])

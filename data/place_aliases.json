@@ -1,4 +1,7 @@
 {
  "Barishal": {"Gaurnadi": ["Gournadi", "Gouranadi", "Gournodi"], "Ujirpur": ["Wazirpur", "Uzirpur", "Wzirpur"],
-              "Agailjhara": ["Agoiljhara", "Agailjara"], "Mehendiganj": ["Mehendigong"], "Banaripara": ["Banari Para"]}
+              "Agailjhara": ["Agoiljhara", "Agailjara"], "Mehendiganj": ["Mehendigong"], "Banaripara": ["Banari Para"]},
+ "Pirojpur": {"Indurkani": ["Zianagar", "Zia Nagar"], "Nesarabad (Swarupkathi)": ["Swarupkathi", "Swarupkati", "Nesarabad"]},
+ "Patuakhali": {"Kalapara": ["Kuakata", "Khepupara"]},
+ "Bhola": {"Charfasson": ["Charfession", "Char Fasson", "Charfashion"]}
 }

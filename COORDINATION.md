@@ -9,7 +9,7 @@ Last reviewed by control: 2026-12-18
 | Session | Works in | Owns | Current job | Status |
 |---|---|---|---|---|
 | **Control** | main folder, `main` | `CLAUDE.md`, `COORDINATION.md`, merges, pushes to `main`, starting new sessions | Coordination set up | Active |
-| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Item 11 done: page scripts and data files versioned from a hash at export; committed on main, not pushed (hash sent to control) | Idle |
+| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Agency expansion checkpoint reported to control: IDs, division offices and tender counts for A1–A9 (Railway and HBRI: nothing in the division); waiting for the confirmed collection order | Waiting |
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
 | **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Merged into `main` (`92b5631`). Wiring into `build_works.py` and the site queued with the collector | Idle; group C idle |
@@ -78,15 +78,17 @@ Steps for each agency: (1) find its e-GP department ID and its offices that cove
 
 | # | Agency | Sector | Notes | Status |
 |---|---|---|---|---|
-| A1 | Public Works Department (PWD) | Buildings | Government offices, housing, court buildings | Queued |
-| A2 | West Zone Power Distribution Company (WZPDCL) | Power distribution | Distributes electricity in Barishal division | Queued |
-| A3 | Bangladesh Rural Electrification Board (BREB) and its Palli Bidyut Samitis | Power distribution | Many small offices; mostly goods (poles, cable, meters, transformers) | Queued |
-| A4 | Bangladesh Power Development Board (BPDB) | Power generation | Plants in the division include Bhola | Queued |
-| A5 | Power Grid Company of Bangladesh (PGCB) | Power transmission | Substations and high-voltage lines | Queued |
-| A6 | Bangladesh Railway | Rail | No railway in Barishal division yet as far as known; check for project offices (Bhanga–Barishal–Payra line) | Queued |
-| A7 | Bangladesh Bridge Authority | Bridges | Large bridges and expressways | Queued |
-| A8 | Bangladesh Inland Water Transport Authority (BIWTA) | Water transport | River ports, launch terminals, dredging | Queued |
-| A9 | Housing and Building Research Institute (HBRI) | Buildings | Small; check whether it tenders works in the division | Queued |
+| A1 | Public Works Department (PWD) | Buildings | Government offices, housing, court buildings | Checkpoint: dept 21, 7 offices with tenders, 9,365 tenders; about 9.5 h to collect |
+| A2 | West Zone Power Distribution Company (WZPDCL) | Power distribution | Distributes electricity in Barishal division | Checkpoint: dept 88, 13 offices, 130 tenders |
+| A3 | Bangladesh Rural Electrification Board (BREB) and its Palli Bidyut Samitis | Power distribution | Many small offices; mostly goods (poles, cable, meters, transformers) | Checkpoint: dept 13, 12 offices (6 PBS), 2,138 tenders, mostly goods; about 2 h |
+| A4 | Bangladesh Power Development Board (BPDB) | Power generation | Plants in the division include Bhola | Checkpoint: dept 18, 11 offices, 390 tenders |
+| A5 | Power Grid Company of Bangladesh (PGCB) | Power transmission | Substations and high-voltage lines | Checkpoint: dept 24, 2 offices, 215 tenders |
+| A6 | Bangladesh Railway | Rail | No railway in Barishal division yet as far as known; check for project offices (Bhanga–Barishal–Payra line) | Not applicable: no office or project covers the division |
+| A7 | Bangladesh Bridge Authority | Bridges | Large bridges and expressways | Checkpoint: dept 23, 1 project office, 5 tenders |
+| A8 | Bangladesh Inland Water Transport Authority (BIWTA) | Water transport | River ports, launch terminals, dredging | Checkpoint: dept 171, 8 offices, 668 tenders |
+| A9 | Housing and Building Research Institute (HBRI) | Buildings | Small; check whether it tenders works in the division | Not applicable: headquarters offices only |
+
+Found at the checkpoint, waiting for the user: Payra Port Authority (dept 323, all 8 offices at Kalapara, 251 tenders). About 550 offices with no district in their name were not scanned (a portal scan would take about 1 hour).
 
 Not on e-GP as one agency, so not queued: projects run directly by ministries or the armed forces.
 
@@ -104,3 +106,4 @@ Placing these works on assets (power plants, substations, transmission lines, br
 - 2026-12-19: RHD road stretches live on the map (1,423 RHD works in the division on a stretch; 101 with the uncertain-chainage note).
 - 2026-12-19: Agency expansion queue added (PWD, WZPDCL, BREB and PBSs, BPDB, PGCB, Railway, Bridge Authority, BIWTA, HBRI) for the collector, Barishal division first.
 - 2026-12-19: Asset survey session started in its own worktree on new server group D (open-data downloads).
+- 2026-12-19: Agency checkpoint: 7 of 9 agencies have offices covering the division, about 12,900 tenders; full collection about 13 to 14 hours. Waiting for the user to confirm the order.

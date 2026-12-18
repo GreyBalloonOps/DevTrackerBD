@@ -9,7 +9,7 @@ Last reviewed by control: 2026-12-18
 | Session | Works in | Owns | Current job | Status |
 |---|---|---|---|---|
 | **Control** | main folder, `main` | `CLAUDE.md`, `COORDINATION.md`, merges, pushes to `main`, starting new sessions | Coordination set up | Active |
-| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Portal lists for 333 offices done; project-office test done (not worth a full scan: see SCRAPING_FINDINGS.md); OCDS lookups for 1,176 contracts running (about 1 hour), then rebuild, site check, one data commit (not pushed) | Working |
+| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Citizen portal collected and linked, works rebuilt, division data re-exported; data commit ready on main, not pushed (see Waiting to publish) | Idle |
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
 | **RHD GIS** (collector) | own worktree and branch | new files only: `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Collect RHD road lines from the RHD GIS and match RHD works to roads and chainage | Starting |
@@ -61,7 +61,7 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 | 2 | Retire or archive the first pipeline: confirm nothing still needs `scrapers/`, `lged_probe.py`, the legacy JSON in `data/` (about 50 MB tracked) and the top-level files in `site/data/`, then remove what is unused | Due diligence | Open |
 | 3 | Check the "Updating" section of `README.md` against how the site is really exported and copied into `site/`, and add the citizen-portal step once `tracker/portal.py` is committed | Due diligence | Open |
 | 4 | Regular data refresh: nothing runs on a schedule; data last collected 2026-12-17 | Control, needs user decision | Open |
-| 5 | Database backup off this Mac (`python3 -m tracker.backup "/path"` to an external or synced folder) | Control, needs user decision on where | Open |
+| 5 | Database backup off this Mac | Control | First copy done 2026-12-19 00:25: Google Drive folder "DevTrackerBD database backups" (private), 10 parts plus a restore note. Manual only: the Drive connector takes files up to about 7 MB, so each backup has to be split. Drive for Desktop would make it one command |
 | 6 | Licence for the public repository | User decision | Open |
 | 7 | Statistical research branch: merge `main` again (2 commits behind) | Statistical research | Open |
 
@@ -70,3 +70,4 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 - 2026-12-18: Board created. Two working sessions plus control. Three merged remote branches deleted on GitHub at the user's request (`claude/keen-pascal-joicqb`, `claude/serene-feynman-oxji02`, `main-0q9fbk`); each had no commits beyond `main`.
 - 2026-12-18: Rules changed from one portal stream to one stream per server group, with database write rules and a rebuild rule. RHD GIS session started in its own worktree on server group C.
 - 2026-12-19: Health check. README updated for the division and the `tracker/` commands, run logs ignored, repo description and site link set, coordination commits pushed. Cleanup queue added.
+- 2026-12-19: Database backed up to Google Drive (snapshot 00:25, 64.3 MB compressed, split in 10 parts, SHA-256 850c54ff…).

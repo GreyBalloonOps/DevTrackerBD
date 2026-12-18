@@ -13,7 +13,7 @@ Last reviewed by control: 2026-12-18
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
 | **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Merged into `main` (`92b5631`). Wiring into `build_works.py` and the site queued with the collector | Idle; group C idle |
-| **Asset survey** | own worktree and branch `claude/asset-survey-b52df0` | `tracker/assets.py`, `data/raw/assets/` (gitignored, 370 MB in the worktree), `docs/asset_survey.md`; server group D; read-only on the database | Done 2026-12-19 (`950a6d5`, not merged). OSM good for power plants (10), HV lines (630 km), large bridges, ferry ghats (158); poor for substations, distribution, small bridges; no railway. Ghats: 456 works matched, 304 of them district-level today | Idle; group D idle |
+| **Asset survey** | own worktree and branch `claude/asset-survey-b52df0` | `tracker/assets.py`, `data/raw/assets/` (gitignored, 370 MB in the worktree), `docs/asset_survey.md`; server group D; read-only on the database | Done 2026-12-19 (`950a6d5`), merged into `main` in `52726c7`. OSM good for power plants (10), HV lines (630 km), large bridges, ferry ghats (158); poor for substations, distribution, small bridges; no railway. Ghats: 456 works matched, 304 of them district-level today | Idle; group D idle |
 
 Files not listed above belong to the control session until assigned.
 
@@ -67,6 +67,7 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 | 8 | Contractor names that are email addresses (8 works, e-GP publishes them that way) are shown on the site; mask them in the export, in line with the earlier fix that stopped publishing contact details | Due diligence | Done `1561754`, live 2026-12-19 |
 | 10 | Wire RHD road stretches into the works build and the map (high and medium matches only; data notes for uncertain chainage) | Due diligence | Done `2148a79`, live 2026-12-19: 1,423 division works on a stretch |
 | 11 | Cache: returning visitors can get an old `redflags.js` with new data, so new notes don't show until the cache expires; add a version query to script tags | Due diligence | Done `501518c`, live 2026-12-19 |
+| 12 | Asset placement, after agency batch 1 (survey merged in `52726c7`; method in `docs/asset_survey.md`): (a) hand-checked alias tables for ferry and launch ghats, about 20 named large bridges, river ports and power plants, using only works whose title is about the asset itself, never one that names it as the end of a road; (b) LGED bridges by road ID and chainage, cutting LGED road lines the way `tracker/rhd_match.py` does (3,328 of 4,535 bridge titles have both). Power plant matching can only be measured once BPDB works are in | Due diligence | Queued after batch 1 |
 | 9 | Site wording: header still says "Barishal district"; footer credits e-GP and LGED but not the BPPA citizen portal | Due diligence | Done `1561754`, live 2026-12-19 |
 | 7 | Statistical research branch: merge `main` again (2 commits behind) | Statistical research | Open |
 
@@ -109,3 +110,4 @@ Placing these works on assets (power plants, substations, transmission lines, br
 - 2026-12-19: Agency checkpoint: 7 of 9 agencies have offices covering the division, about 12,900 tenders; full collection about 13 to 14 hours. Waiting for the user to confirm the order.
 - 2026-12-19: User approved agency collection in three batches, Payra Port Authority added to batch 1. Scan of offices with no district in their name not approved.
 - 2026-12-19: Asset survey done (branch `claude/asset-survey-b52df0`, not merged). Global Energy Monitor skipped (download form); HDX blocked by a bot challenge, not bypassed.
+- 2026-12-19: Asset survey merged into `main`; asset placement queued for the collector after agency batch 1 (queue item 12).

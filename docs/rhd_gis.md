@@ -108,6 +108,15 @@ A work can have several rows: several roads, or several separate stretches of on
 
 ## 4. Results (run of 19 December 2026)
 
+The tables below come from a test run on a copy of the database, which then held 7,456 RHD works. The run on the shared database a few minutes later found 7,473 works:
+
+- 3,177 matched to a road (42.5%);
+- 2,646 with a stretch cut (35.4%);
+- 4,631 rows: 1,263 high, 2,604 medium and 764 low confidence;
+- 323 works with stretches on the 28 uncertain-chainage roads.
+
+The quality checks gave the same results on both.
+
 | | Works | Share of 7,456 |
 |---|---|---|
 | Matched to at least one RHD road | 3,160 | 42.4% |

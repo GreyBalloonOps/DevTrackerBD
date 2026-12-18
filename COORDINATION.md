@@ -68,6 +68,28 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 | 9 | Site wording: header still says "Barishal district"; footer credits e-GP and LGED but not the BPPA citizen portal | Due diligence | Done `1561754`, live 2026-12-19 |
 | 7 | Statistical research branch: merge `main` again (2 commits behind) | Statistical research | Open |
 
+## Agency expansion queue
+
+Agencies not yet tracked, queued at the user's request on 2026-12-19. All are expected to tender on e-GP (server group A, collector's lane); this is unconfirmed until step 1. Scope: Barishal division first.
+
+Steps for each agency: (1) find its e-GP department ID and its offices that cover Barishal division (registry lookup, no collection yet), (2) report IDs and office counts to control, (3) collect, (4) mark goods and supply tenders so civil-works flags and unit costs skip them, (5) rebuild, export, review, publish.
+
+| # | Agency | Sector | Notes | Status |
+|---|---|---|---|---|
+| A1 | Public Works Department (PWD) | Buildings | Government offices, housing, court buildings | Queued |
+| A2 | West Zone Power Distribution Company (WZPDCL) | Power distribution | Distributes electricity in Barishal division | Queued |
+| A3 | Bangladesh Rural Electrification Board (BREB) and its Palli Bidyut Samitis | Power distribution | Many small offices; mostly goods (poles, cable, meters, transformers) | Queued |
+| A4 | Bangladesh Power Development Board (BPDB) | Power generation | Plants in the division include Bhola | Queued |
+| A5 | Power Grid Company of Bangladesh (PGCB) | Power transmission | Substations and high-voltage lines | Queued |
+| A6 | Bangladesh Railway | Rail | No railway in Barishal division yet as far as known; check for project offices (Bhanga–Barishal–Payra line) | Queued |
+| A7 | Bangladesh Bridge Authority | Bridges | Large bridges and expressways | Queued |
+| A8 | Bangladesh Inland Water Transport Authority (BIWTA) | Water transport | River ports, launch terminals, dredging | Queued |
+| A9 | Housing and Building Research Institute (HBRI) | Buildings | Small; check whether it tenders works in the division | Queued |
+
+Not on e-GP as one agency, so not queued: projects run directly by ministries or the armed forces.
+
+Placing these works on assets (power plants, substations, transmission lines, bridges, railway) needs separate asset data, such as OpenStreetMap or Global Energy Monitor. That survey is not queued yet.
+
 ## Log
 
 - 2026-12-18: Board created. Two working sessions plus control. Three merged remote branches deleted on GitHub at the user's request (`claude/keen-pascal-joicqb`, `claude/serene-feynman-oxji02`, `main-0q9fbk`); each had no commits beyond `main`.
@@ -78,3 +100,4 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 - 2026-12-19: RHD GIS branch merged into `main` at the user's request; map wiring assigned to the collector.
 - 2026-12-19: Pushed to GitHub and live: citizen portal data (51,846 works), contractor emails masked, header and footer fixed, RHD GIS code merged (not yet on the map).
 - 2026-12-19: RHD road stretches live on the map (1,423 RHD works in the division on a stretch; 101 with the uncertain-chainage note).
+- 2026-12-19: Agency expansion queue added (PWD, WZPDCL, BREB and PBSs, BPDB, PGCB, Railway, Bridge Authority, BIWTA, HBRI) for the collector, Barishal division first.

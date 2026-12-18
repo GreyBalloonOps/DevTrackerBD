@@ -64,7 +64,7 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 | 6 | Licence for the public repository | User decision | Open |
 | 8 | Contractor names that are email addresses (8 works, e-GP publishes them that way) are shown on the site; mask them in the export, in line with the earlier fix that stopped publishing contact details | Due diligence | Done `1561754`, live 2026-12-19 |
 | 10 | Wire RHD road stretches into the works build and the map (high and medium matches only; data notes for uncertain chainage) | Due diligence | Done `2148a79`, live 2026-12-19: 1,423 division works on a stretch |
-| 11 | Cache: returning visitors can get an old `redflags.js` with new data, so new notes don't show until the cache expires; add a version query to script tags | Due diligence | Open |
+| 11 | Cache: returning visitors can get an old `redflags.js` with new data, so new notes don't show until the cache expires; add a version query to script tags | Due diligence | Done `501518c`, live 2026-12-19 |
 | 9 | Site wording: header still says "Barishal district"; footer credits e-GP and LGED but not the BPPA citizen portal | Due diligence | Done `1561754`, live 2026-12-19 |
 | 7 | Statistical research branch: merge `main` again (2 commits behind) | Statistical research | Open |
 

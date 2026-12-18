@@ -88,7 +88,7 @@ Steps for each agency: (1) find its e-GP department ID and its offices that cove
 | A8 | Bangladesh Inland Water Transport Authority (BIWTA) | Water transport | River ports, launch terminals, dredging | Checkpoint: dept 171, 8 offices, 668 tenders |
 | A9 | Housing and Building Research Institute (HBRI) | Buildings | Small; check whether it tenders works in the division | Not applicable: headquarters offices only |
 
-Found at the checkpoint, waiting for the user: Payra Port Authority (dept 323, all 8 offices at Kalapara, 251 tenders). About 550 offices with no district in their name were not scanned (a portal scan would take about 1 hour).
+Approved by the user 2026-12-19, in three batches, each reviewed and published separately: (1) WZPDCL, BPDB, PGCB, Bridge Authority, BIWTA and Payra Port Authority (dept 323, added at the checkpoint, 251 tenders); (2) BREB and PBSs; (3) PWD. About 550 offices with no district in their name were not scanned (a portal scan would take about 1 hour).
 
 Not on e-GP as one agency, so not queued: projects run directly by ministries or the armed forces.
 
@@ -107,3 +107,4 @@ Placing these works on assets (power plants, substations, transmission lines, br
 - 2026-12-19: Agency expansion queue added (PWD, WZPDCL, BREB and PBSs, BPDB, PGCB, Railway, Bridge Authority, BIWTA, HBRI) for the collector, Barishal division first.
 - 2026-12-19: Asset survey session started in its own worktree on new server group D (open-data downloads).
 - 2026-12-19: Agency checkpoint: 7 of 9 agencies have offices covering the division, about 12,900 tenders; full collection about 13 to 14 hours. Waiting for the user to confirm the order.
+- 2026-12-19: User approved agency collection in three batches, Payra Port Authority added to batch 1. Scan of offices with no district in their name not approved.

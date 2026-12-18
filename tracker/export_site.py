@@ -20,6 +20,17 @@ from .prices import load as load_prices
 from .unitcost import multi_part
 
 slug = lambda name: re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+EMAIL = re.compile(r"[\w.+&-]+@[\w-]+(?:\.[\w-]+)+")
+def mask_emails(text, contractor=False):
+    """e-GP lists a few contractors under an email address. The site never shows one: in a contractor name it becomes
+    "(name given as an email address #xxxx)", where #xxxx is a short hash of the address, so works of one firm stay together
+    in its profile without the address being readable; elsewhere "(email address removed)". The database keeps the original,
+    and the tender's e-GP link still shows it."""
+    if not isinstance(text, str) or "@" not in text: return text
+    import hashlib
+    tag = lambda m: f"(name given as an email address #{hashlib.sha1(m.group(0).lower().encode()).hexdigest()[:4]})"
+    return EMAIL.sub(tag if contractor else "(email address removed)", text)
 pk = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())
 dump = lambda obj, path: json.dump(obj, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
 
@@ -66,6 +77,7 @@ def works_of(con, district, road_info, P):
              "rp": json.loads(r["retender_prev"]) if r["retender_prev"] else None, "rn": json.loads(r["retender_next"]) if r["retender_next"] else None,
              "rtn": r["attempt"] if (r["attempt"] or 1) >= 2 else None,
              "q": r["quantity"], "qu": r["quantity_unit"], "wt": r["work_type"], "qm": 1 if r["quantity"] and multi_part(r["title"]) else None}
+        w = {k: mask_emails(v, contractor=(k == "c")) for k, v in w.items()}
         works.append({k: v for k, v in w.items() if v not in (None, "", [])})
         if r["precision"] == "road":
             for c in rids:

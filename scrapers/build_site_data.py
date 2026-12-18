@@ -1,5 +1,7 @@
 """Compact data for the map site: site/data/works.json (one record per work) and site/data/lines.geojson (road lines)."""
-import json, re
+import json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from tracker.export_site import mask_emails
 src = json.load(open("data/barishal_tenders.geojson"))["features"]
 upz = json.load(open("data/barishal_upazilas.json"))
 import os
@@ -62,6 +64,7 @@ for f in src:
          "r": [[r["code"], r["name"], r["type"], r["length_km"]] for r in p.get("roads", [])],
          "es": (APP.get(p["tender_id"]) or {}).get("est"), "pf": (APP.get(p["tender_id"]) or {}).get("plan_fy"),
          "x": round(lon, 5), "z": round(lat, 5), "url": p["source_url"]}
+    w = {k: mask_emails(v, contractor=(k == "c")) for k, v in w.items()}     # no email addresses on the site (tracker/export_site.py)
     works.append({k: v for k, v in w.items() if v not in (None, "", [])})
 import datetime
 json.dump({"generated": datetime.date.today().isoformat(), "district": "Barishal", "projects": projects, "upazilas": [u["text"] for u in upz], "works": works},

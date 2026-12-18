@@ -1,6 +1,8 @@
-# Government Works Tracker · Barishal
+# Government Works Tracker · Barishal division
 
-An interactive, mobile-friendly map of public works in Barishal district, Bangladesh: tenders, contract awards and contract records from LGED, Roads and Highways, the Water Development Board, Education and Health Engineering, DPHE, the city corporation, pourashavas, upazila parishads and the zila parishad, with annual procurement plans, LGED road geometry, LGED facility layers and 2022 population.
+Live site: https://greyballoonops.github.io/DevTrackerBD/
+
+An interactive, mobile-friendly map of public works in Barishal division, Bangladesh (six districts: Barguna, Barishal, Bhola, Jhalokati, Patuakhali, Pirojpur): tenders, contract awards and contract records from LGED, Roads and Highways, the Water Development Board, Education and Health Engineering, DPHE, the city corporation, pourashavas, upazila parishads and zila parishads, with annual procurement plans, LGED road geometry, LGED facility layers and 2022 population. Other divisions are not collected yet.
 
 The site is the `site/` folder: a static page (MapLibre GL, OpenFreeMap tiles) that reads JSON from `site/data/`. It is published to GitHub Pages by `.github/workflows/pages.yml`.
 
@@ -38,11 +40,20 @@ Tapping a contractor's name (in a work's detail card, in search results via the 
 Joint ventures are split into partners from the name ("A - B (JV)"). A partner is linked to a contractor only when its full name is exactly that contractor's; abbreviated names ("MSE-MYT (JV)") stay unlinked, so about half of joint ventures link to at least one partner. A firm's profile then shows its joint-venture contracts (count and total value, kept apart from its own total because partners' shares are not published), the partners it works with most, and links to each joint venture; a joint venture's profile lists its partners. The Insights list has a "Joint ventures" order that ranks firms by the joint-venture contracts they are part of. `site/contractors.js` computes all of it in the browser from `works.json`. As with red flags, these are leads to check, not findings.
 
 ## Updating
+The national database (`data/tracker.sqlite`, not in the repository) is built by the `tracker/` package. Each module's first lines list its options.
 ```bash
-python3 scrapers/update.py        # new tenders, awards, contract status; rebuilds site/data
-git add -A && git commit -m "Data update" && git push
+python3 -m tracker.collect --division Barishal --minutes 25    # new tenders, awards, contract records from e-GP
+python3 -m tracker.build_works                                 # rebuild works, contractors and red flags
+python3 -m tracker.check                                       # consistency checks
+python3 -m tracker.export_site --division Barishal --out preview/site   # site files, written to a preview folder to check first
+python3 -m tracker.backup                                      # compressed snapshot in data/backups/
 ```
 Python 3 standard library only. Requests are sent one at a time with pauses, and cached pages are reused.
+
+The `scrapers/` folder is the first pipeline (Barishal district only, JSON files in `data/`). It is kept for reference; `tracker/import_legacy.py` loaded its output into the database.
+
+## Working on this project
+Several Claude sessions work on the tracker in parallel. `CLAUDE.md` holds the rules they follow (one request stream per server, who may write to the database, who publishes) and `COORDINATION.md` is the board of who is doing what.
 
 ## Running locally
 ```bash

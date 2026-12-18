@@ -14,3 +14,5 @@ probe_output/
 data/tracker.sqlite*
 data/backups/
 preview/
+# run logs
+data/updates/*.log

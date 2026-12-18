@@ -49,10 +49,24 @@ Commits on `main` not yet pushed, and branches ready to merge. The control sessi
 
 | What | From | Status |
 |---|---|---|
-| Coordination files (`CLAUDE.md`, `COORDINATION.md`) | Control | Committed locally; goes out with the next push |
 | Collector's uncommitted work: `tracker/portal.py` and edits to 6 files | Due diligence | In progress; one data commit planned |
+
+## Cleanup and update queue
+
+From the project health check on 2026-12-19. Owners pick these up after their current job.
+
+| # | What | Owner | Status |
+|---|---|---|---|
+| 1 | Split `site/data/barishal-division/works.json` (38 MB) by district, so phones load less and no file nears GitHub's 50 MB warning | Due diligence | Open |
+| 2 | Retire or archive the first pipeline: confirm nothing still needs `scrapers/`, `lged_probe.py`, the legacy JSON in `data/` (about 50 MB tracked) and the top-level files in `site/data/`, then remove what is unused | Due diligence | Open |
+| 3 | Check the "Updating" section of `README.md` against how the site is really exported and copied into `site/`, and add the citizen-portal step once `tracker/portal.py` is committed | Due diligence | Open |
+| 4 | Regular data refresh: nothing runs on a schedule; data last collected 2026-12-17 | Control, needs user decision | Open |
+| 5 | Database backup off this Mac (`python3 -m tracker.backup "/path"` to an external or synced folder) | Control, needs user decision on where | Open |
+| 6 | Licence for the public repository | User decision | Open |
+| 7 | Statistical research branch: merge `main` again (2 commits behind) | Statistical research | Open |
 
 ## Log
 
 - 2026-12-18: Board created. Two working sessions plus control. Three merged remote branches deleted on GitHub at the user's request (`claude/keen-pascal-joicqb`, `claude/serene-feynman-oxji02`, `main-0q9fbk`); each had no commits beyond `main`.
 - 2026-12-18: Rules changed from one portal stream to one stream per server group, with database write rules and a rebuild rule. RHD GIS session started in its own worktree on server group C.
+- 2026-12-19: Health check. README updated for the division and the `tracker/` commands, run logs ignored, repo description and site link set, coordination commits pushed. Cleanup queue added.

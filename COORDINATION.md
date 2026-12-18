@@ -14,6 +14,8 @@ Last reviewed by control: 2026-12-18
 
 | **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Merged into `main` (`92b5631`). Wiring into `build_works.py` and the site queued with the collector | Idle; group C idle |
 
+| **Asset survey** | own worktree and branch | new files only: `tracker/assets.py`, `data/raw/assets/` (gitignored), `docs/asset_survey.md`; server group D; read-only on the database (no writes) | Survey open asset data (power plants, substations, transmission lines and towers, bridges, railway) for Barishal division and test matching tender titles to assets | Starting |
+
 Files not listed above belong to the control session until assigned.
 
 ## Servers
@@ -25,6 +27,8 @@ One process at a time per group (rule 2 in `CLAUDE.md`). Groups that may share h
 | A | e-GP `www.eprocure.gov.bd` and the BPPA citizen portal `citizen.bppa.gov.bd` (both BPPA) | Due diligence | e-GP 1.5–2.5 s, portal 2–3.5 s |
 | B | `lged.gov.bd`: RSDMS and the LGED GIS portal | Due diligence | as in `SCRAPING_FINDINGS.md` |
 | C | RHD GIS `gis.rhd.gov.bd` (ArcGIS REST; read-only queries only, one layer is publicly writable by mistake) | RHD GIS | at least 1.5 s |
+
+| D | Open-data downloads: `data.humdata.org` (HDX, including HOT OpenStreetMap exports), `download.geofabrik.de` (OpenStreetMap extracts), `globalenergymonitor.org` and `datasets.wri.org` (power plant data). Whole-file downloads only; no Overpass API or other live query services | Asset survey | one download at a time |
 
 Any website not listed here: ask the control session to add it before sending a request.
 
@@ -88,7 +92,7 @@ Steps for each agency: (1) find its e-GP department ID and its offices that cove
 
 Not on e-GP as one agency, so not queued: projects run directly by ministries or the armed forces.
 
-Placing these works on assets (power plants, substations, transmission lines, bridges, railway) needs separate asset data, such as OpenStreetMap or Global Energy Monitor. That survey is not queued yet.
+Placing these works on assets (power plants, substations, transmission lines, bridges, railway) needs separate asset data, such as OpenStreetMap or Global Energy Monitor. That survey started 2026-12-19 in its own session (Asset survey row above).
 
 ## Log
 
@@ -101,3 +105,4 @@ Placing these works on assets (power plants, substations, transmission lines, br
 - 2026-12-19: Pushed to GitHub and live: citizen portal data (51,846 works), contractor emails masked, header and footer fixed, RHD GIS code merged (not yet on the map).
 - 2026-12-19: RHD road stretches live on the map (1,423 RHD works in the division on a stretch; 101 with the uncertain-chainage note).
 - 2026-12-19: Agency expansion queue added (PWD, WZPDCL, BREB and PBSs, BPDB, PGCB, Railway, Bridge Authority, BIWTA, HBRI) for the collector, Barishal division first.
+- 2026-12-19: Asset survey session started in its own worktree on new server group D (open-data downloads).

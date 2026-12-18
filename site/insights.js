@@ -61,7 +61,7 @@ const span=d=>d>=730?num(d/365,1)+' '+t('i_years'):d>=90?num(Math.round(d/30.4))
 const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const istate={measure:'v',totalsPC:false};
 let POP=null;
-fetch(DDIR+'population.json').then(r=>r.json()).then(d=>{POP=d.upazilas;if($('insights').classList.contains('open'))renderInsights();if(typeof updateTotals==='function')updateTotals()}).catch(()=>{});
+fetch(DDIR+'population.json'+VQ).then(r=>r.json()).then(d=>{POP=d.upazilas;if($('insights').classList.contains('open'))renderInsights();if(typeof updateTotals==='function')updateTotals()}).catch(()=>{});
 const popOf=u=>POP&&POP[u]?POP[u].pop:0;
 
 function groupBy(list,keyFn){const m=new Map();for(const w of list){const k=keyFn(w);if(k==null)continue;let g=m.get(k);if(!g)m.set(k,g={key:k,n:0,v:0,items:[]});g.n++;g.v+=w.v||0;g.items.push(w)}return [...m.values()]}
@@ -196,7 +196,7 @@ let AREA_CENTERS=null,AREAS=null,areasLoading=false;
 I18N.en.tl_title='Contract value by upazila';I18N.bn.tl_title='উপজেলা অনুযায়ী চুক্তিমূল্য';
 function loadAreas(){
   if(AREAS||areasLoading)return;areasLoading=true;
-  fetch(DDIR+'areas.geojson').then(r=>r.json()).then(g=>{AREAS=g;
+  fetch(DDIR+'areas.geojson'+VQ).then(r=>r.json()).then(g=>{AREAS=g;
     // label point: centre of the largest polygon's bounding box, merged per upazila
     const best=new Map();
     for(const f of g.features)for(const poly of f.geometry.coordinates){const r=poly[0];let A=0,cx=0,cy=0;   // area centroid of the outer ring

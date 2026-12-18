@@ -166,6 +166,24 @@ def write_area(folder, name, level, districts, parts, P, G, shapes, fac, today):
     print(f"{name} ({level}): {len(works):,} works, {round(value / 1e7):,} crore, {len(lines):,} road lines, {os.path.getsize(folder + '/works.json') // 1024:,} KB")
     return {"name": name + (" division" if level == "division" else ""), "slug": slug(name + ("-division" if level == "division" else "")), "works": len(works), "value": value}
 
+def stamp(out):
+    """Version the page's own files so a browser never mixes new data with cached old code (or the reverse).
+    The version is a short hash of every local script and data file; index.html gets it on each local script tag (?v=)
+    and in window.TRACKER_VERSION, which the page appends to every data file it fetches. CDN links are left alone."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in sorted(glob.glob(f"{out}/*.js") + glob.glob(f"{out}/*.css") + glob.glob(f"{out}/data/**/*", recursive=True)):
+        if os.path.isfile(f):
+            h.update(os.path.relpath(f, out).encode()); h.update(open(f, "rb").read())
+    v = h.hexdigest()[:10]
+    path = f"{out}/index.html"
+    s = open(path, encoding="utf-8").read()
+    s = re.sub(r'(<script src="(?!https?:|//)[^"?]+)(\?v=[^"]*)?"', lambda m: f'{m.group(1)}?v={v}"', s)
+    s = re.sub(r'(<link rel="stylesheet" href="(?!https?:|//)[^"?]+)(\?v=[^"]*)?"', lambda m: f'{m.group(1)}?v={v}"', s)
+    s = re.sub(r"window\.TRACKER_VERSION='[^']*'", f"window.TRACKER_VERSION='{v}'", s)
+    open(path, "w", encoding="utf-8").write(s)
+    return v
+
 def main(argv):
     """--division Barishal   one folder with every district of the division (the site's district filter picks one)
        --district Bhola      one folder for one district
@@ -199,6 +217,7 @@ def main(argv):
         if works: parts.append((d, projects, works, lines, idle_plans(con, G, d)))
     entry = write_area(f"{out}/data/{slug(name + ('-division' if level == 'division' else ''))}", name, level, [p[0] for p in parts], parts, P, G, shapes, fac, today)
     open(f"{out}/data/districts.js", "w").write("window.TRACKER_DISTRICTS=" + json.dumps([entry], ensure_ascii=False) + ";\n")
+    print("version", stamp(out))
     print(f"wrote {out}" + ("" if out == "site" else f" | serve with: python3 -m http.server 8643 --directory {out}"))
 
 if __name__ == "__main__": main(sys.argv[1:])

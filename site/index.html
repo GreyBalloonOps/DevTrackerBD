@@ -225,9 +225,11 @@ button.flag:hover{background:#f3f7f7}
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
-<script src="data/districts.js"></script>
+<script>window.TRACKER_VERSION='364d8610b2'</script><!-- set by tracker/export_site.py from a hash of the scripts and data -->
+<script src="data/districts.js?v=364d8610b2"></script>
 <script>
 /* districts: when data/districts.js lists several, each has its own data folder and ?d=<slug> picks one */
+const VQ='?v='+(window.TRACKER_VERSION||'dev');   // appended to every data file, so new code and new data arrive together
 const DISTRICTS=window.TRACKER_DISTRICTS||null,DSLUG=DISTRICTS?(d=>DISTRICTS.some(x=>x.slug===d)?d:DISTRICTS[0].slug)(new URLSearchParams(location.search).get('d')):null,DDIR=DSLUG?`data/${DSLUG}/`:'data/';
 const COLORS={completed:'#2e8b57',ongoing:'#d9861a',awarded:'#2f6fd0',tendering:'#8757d1',closed:'#8b939b'};
 const STATUSES=['ongoing','completed','awarded','tendering','closed'];
@@ -417,7 +419,7 @@ function initMap(){
     map.on('mouseenter','totals',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','totals',()=>map.getCanvas().style.cursor='');
     mapReady=true;updateMap();
     map.fitBounds([[DATA.bbox[0],DATA.bbox[1]],[DATA.bbox[2],DATA.bbox[3]]],{padding:pad(),duration:0});
-    fetch(DDIR+'lines.geojson').then(r=>r.json()).then(g=>{map.getSource('lines').setData(g);linesLoaded=true;updateMap()});
+    fetch(DDIR+'lines.geojson'+VQ).then(r=>r.json()).then(g=>{map.getSource('lines').setData(g);linesLoaded=true;updateMap()});
 
     map.on('click','pt',e=>select(e.features[0].properties.id,false));
     map.on('click','clusters',async e=>{
@@ -495,7 +497,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeFilters()}});
 const ckey=c=>c?c.toUpperCase().replace(/\bM\/?S\b\.?|MESSRS\.?/g,'').replace(/[^A-Z0-9]+/g,' ').trim():null;
 /* ---------- boot ---------- */
 applyI18n();setSheet('peek');
-fetch(DDIR+'works.json').then(r=>r.json()).then(d=>{
+fetch(DDIR+'works.json'+VQ).then(r=>r.json()).then(d=>{
   DATA=d;WORKS=d.works;if(DSLUG){const div=d.level==='division';I18N.en.district=d.district+(div?' division':' district');I18N.bn.district=d.district+(div?' বিভাগ':' জেলা');applyI18n()}
   let x0=180,x1=-180,z0=90,z1=-90,ymin=9999,ymax=0;
   for(const w of WORKS){BYID.set(w.id,w);w.vn=w.v;w.en0=w.es;{const dt=w.aw||w.pub;if(d.prices&&dt){w.fy=+dt.slice(0,4)+(+dt.slice(5,7)>=7?1:0);w.pm=w.fy>d.prices.base?1:d.prices.f[w.fy]}}w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase();
@@ -504,10 +506,10 @@ fetch(DDIR+'works.json').then(r=>r.json()).then(d=>{
   update();initMap();
 }).catch(e=>{$('body').innerHTML='<div class="empty">Could not load data.</div>';console.error(e)});
 </script>
-<script src="redflags.js"></script>
-<script src="unitcost.js"></script>
-<script src="insights.js"></script>
-<script src="contractors.js"></script>
-<script src="facilities.js"></script>
+<script src="redflags.js?v=364d8610b2"></script>
+<script src="unitcost.js?v=364d8610b2"></script>
+<script src="insights.js?v=364d8610b2"></script>
+<script src="contractors.js?v=364d8610b2"></script>
+<script src="facilities.js?v=364d8610b2"></script>
 </body>
 </html>

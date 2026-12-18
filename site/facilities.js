@@ -17,7 +17,7 @@ Object.assign(I18N.bn,{layers:'স্তর',l_title:'ম্যাপে দে�
   f_caveat:'এলজিইডির উন্মুক্ত ম্যাপ সর্বশেষ ডিসেম্বর ২০২৩-এ হালনাগাদ; কোন স্থাপনা কবে জরিপ হয়েছে তা উল্লেখ নেই। উৎসে বিদ্যালয়ের নাম নেই। স্বাস্থ্য কেন্দ্রে হাসপাতাল, স্বাস্থ্য কমপ্লেক্স ও পরিবার কল্যাণ কেন্দ্র একত্রে।'});
 
 let FAC=null,facOn=new Set(),facPopup=null,facPer=false;
-fetch(DDIR+'facilities.json').then(r=>r.json()).then(d=>{FAC=d.rows;addFacLayer();if(typeof DATA!=='undefined'&&DATA)renderChips();if($('insights').classList.contains('open'))renderInsights()}).catch(()=>{});
+fetch(DDIR+'facilities.json'+VQ).then(r=>r.json()).then(d=>{FAC=d.rows;addFacLayer();if(typeof DATA!=='undefined'&&DATA)renderChips();if($('insights').classList.contains('open'))renderInsights()}).catch(()=>{});
 
 function addFacLayer(){
   if(!FAC||!map||!mapReady){setTimeout(addFacLayer,400);return}

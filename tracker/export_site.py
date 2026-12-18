@@ -14,7 +14,7 @@ Works that could not be placed in one district are left out.
 """
 import datetime, glob, json, os, re, shutil, sys
 from collections import defaultdict
-from . import db
+from . import db, rules
 from .places import Gazetteer
 from .prices import load as load_prices
 from .unitcost import multi_part
@@ -89,7 +89,8 @@ def works_of(con, district, road_info, P, rhd=None):
              "x": round(r["lon"], 5), "z": round(r["lat"], 5), "url": r["source_url"],
              "fl": r["flags"].split(",") if r["flags"] else None, "dms": r["flag_share"],
              "nt": r["notes"].split(",") if r["notes"] else None, "lw": [float(x) for x in r["lottery"].split(",")] if r["lottery"] else None,
-             "na": None if (r["nature"] or "Works").startswith("Works") else r["nature"][0], "bo": owners.get(r["tender_id"]),
+             "na": None if not rules.is_goods(r["nature"], r["title"]) else ((r["nature"] or "")[:1] if not rules.is_works(r["nature"]) else "G"),
+             "bo": owners.get(r["tender_id"]),
              "rp": json.loads(r["retender_prev"]) if r["retender_prev"] else None, "rn": json.loads(r["retender_next"]) if r["retender_next"] else None,
              "rtn": r["attempt"] if (r["attempt"] or 1) >= 2 else None,
              "q": r["quantity"], "qu": r["quantity_unit"], "wt": r["work_type"], "qm": 1 if r["quantity"] and multi_part(r["title"]) else None,

@@ -8,7 +8,7 @@ A work is a tender. Where a tender has several awarded lots, the last listed awa
 """
 import json, re, sys
 from collections import Counter, defaultdict
-from . import db
+from . import db, rules
 from .places import Gazetteer
 
 KIND_RE = {"bridge": r"bridge|culvert", "school": r"school|class ?room|\bgps\b|pedp|primary|madrasa|college",
@@ -134,7 +134,8 @@ def build_office(con, G, o, roads, division_districts, pub_est=lambda tid: None)
         funds = p.get("budget_and_funds") or " ".join(filter(None, [p.get("budget_type"), p.get("source_of_funds")])) or None
         w = {"tender_id": tid, "office_id": oid, "agency": o["agency"], "agency_type": o["agency_type"], "title": title,
              "nature": (t and t["nature"]) or (ad and ad.get("nature")) or None,
-             "status": status(c and c["work_status"], egp_status), "egp_status": egp_status, "kind": kind(title, bool(rids)),
+             "status": status(c and c["work_status"], egp_status), "egp_status": egp_status,
+             "kind": "other" if rules.is_goods((t and t["nature"]) or (ad and ad.get("nature")), title) else kind(title, bool(rids)),
              "method": method({"procurement_method": p.get("procurement_method"), "type_method": t and t["type_method"]}),
              "contractor": contractor, "contractor_key": ckey(contractor), "contractor_id": (c and c["company_id"]) or p.get("contractor_id"),
              "value_bdt": value, "year": int((award_date or pub or "0")[:4]) or None, "publish_date": pub, "award_date": award_date,
@@ -353,8 +354,8 @@ def main(only=None):
                      for f in [price_factor(P, r["d"])]])
     from .unitcost import quantity
     rows = []
-    for r in con.execute("SELECT tender_id, title, kind, value_current_bdt FROM works").fetchall():
-        q = quantity(r["title"], r["kind"])
+    for r in con.execute("SELECT tender_id, title, kind, nature, value_current_bdt FROM works").fetchall():
+        q = None if rules.is_goods(r["nature"], r["title"]) else quantity(r["title"], r["kind"])     # no unit cost for goods
         rows.append((q[0], q[1], q[2], round(r["value_current_bdt"] / q[0]) if r["value_current_bdt"] else None, r["tender_id"]) if q else (None, None, None, None, r["tender_id"]))
     con.executemany("UPDATE works SET quantity=?, quantity_unit=?, work_type=?, unit_cost_current_bdt=? WHERE tender_id=?", rows)
     linked, n_rt, n_ra = set_retenders(con, G)

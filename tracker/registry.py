@@ -15,6 +15,22 @@ BIG = {"5": ("LGED", "LGED"), "25": ("DPHE", "DPHE"), "138": ("Education Enginee
        "141": ("Health Engineering Department (HED)", "Health Engineering"), "10": ("Roads & Highways Department (RHD)", "Roads and Highways"),
        "7": ("Bangladesh Water Development Board (BWDB)", "Water Development Board")}
 
+# Agencies added on 19 Dec 2026, collected only where they have offices in the division asked for (python3 -m tracker.registry
+# --agencies 1 --division Barishal). Value: (agency name, agency type used on the site, batch). Most of the power agencies'
+# tenders are goods; see tracker/rules.py is_goods.
+EXPANSION = {"88": ("West Zone Power Distribution Company (WZPDCL)", "WZPDCL", 1), "18": ("Bangladesh Power Development Board (BPDB)", "BPDB", 1),
+             "24": ("Power Grid Bangladesh PLC (PGCB)", "PGCB", 1), "23": ("Bangladesh Bridge Authority", "Bridge Authority", 1),
+             "171": ("Bangladesh Inland Water Transport Authority (BIWTA)", "BIWTA", 1), "323": ("Payra Port Authority", "Payra Port Authority", 1),
+             "13": ("Bangladesh Rural Electrification Board (BREB)", "REB", 2), "21": ("Public Works Department (PWD)", "PWD", 3)}
+WHOLE = {"323": ("Patuakhali", "Kalapara")}    # every office of the agency is at one place (Payra Port, Kalapara)
+# Expansion offices whose name misleads the placer: power plant and sales "Divisions" work in one place; a project in one upazila.
+# office_id: (district, upazila, multi)
+FIXED = {"22643": ("Barishal", None, 0), "1935": ("Bhola", None, 0), "1937": ("Bhola", None, 0), "1936": ("Bhola", None, 0), "1934": ("Bhola", None, 0),
+         "1933": ("Bhola", None, 0), "2495": ("Bhola", None, 0), "6875": ("Barishal", None, 0), "1998": ("Barishal", None, 0),
+         "17519": ("Jhalokati", None, 0), "20228": ("Patuakhali", None, 0), "2136": ("Barishal", None, 0), "2137": ("Barishal", None, 0),
+         "18026": ("Bhola", "Manpura", 0)}
+DEAD = r"inactive|not ?in use|not ?used|not active|invalid|null office|^test"
+
 def agency_type(name):
     if re.search(r"Paurashava|Pourashava|Municipality", name, re.I): return "Pourashava"
     if re.search(r"City Corporation", name, re.I): return "City Corporation"
@@ -66,10 +82,10 @@ def sync(con, P, dept, agency, atype, offices, counts):
         old = con.execute("SELECT place_source FROM offices WHERE office_id=?", (oid,)).fetchone()
         if old and old["place_source"] in ("legacy", "records", "manual"): counts["kept"] += 1; continue
         district, upazila = P.place(agency, name, atype)
-        multi = is_multi(name) and atype in ("LGED", "DPHE", "Education Engineering", "Health Engineering", "Roads and Highways", "Water Development Board")
+        multi = is_multi(name) and atype not in ("Pourashava", "City Corporation", "Zila Parishad", "Upazila Parishad")
         db.upsert(con, "offices", {"office_id": oid, "dept_id": dept, "agency": agency, "agency_type": atype, "office_name": name,
                                    "district": district, "division": P.G.division.get(district), "upazila": None if multi else upazila, "multi": int(multi),
-                                   "active": int(not re.search(r"inactive|not in use|null office|^test", name, re.I)), "place_source": "name"}, ["office_id"])
+                                   "active": int(not re.search(DEAD, name, re.I)), "place_source": "name"}, ["office_id"])
         counts["placed" if district else "unplaced"] += 1
 
 def main(argv):
@@ -84,6 +100,30 @@ def main(argv):
         return
     division = argv[argv.index("--division") + 1] if "--division" in argv else None
     counts = {"kept": 0, "placed": 0, "unplaced": 0}
+    if "--agencies" in argv:                       # expansion agencies of one batch: only their offices in the division
+        batch = int(argv[argv.index("--agencies") + 1])
+        here = {d for d, v in G.division.items() if v == division}
+        for dept, (agency, atype, b) in EXPANSION.items():
+            if b != batch: continue
+            offices = [(v, t) for v, t in egp.office_list(dept) if not re.search(DEAD, t, re.I)]
+            if dept in WHOLE:
+                d, u = WHOLE[dept]
+                keep = offices if d in here else []
+                for oid, name in keep:
+                    db.upsert(con, "offices", {"office_id": oid, "dept_id": dept, "agency": agency, "agency_type": atype, "office_name": name, "district": d,
+                              "division": G.division.get(d), "upazila": u, "multi": 0, "active": 1, "place_source": "manual"}, ["office_id"])
+                counts["placed"] += len(keep)
+            else:
+                keep = [(oid, name) for oid, name in offices if P.place(name, name, None)[0] in here or oid in FIXED]
+                sync(con, P, dept, agency, atype, keep, counts)
+            for oid, _ in keep:
+                if oid in FIXED:
+                    d, u, m = FIXED[oid]
+                    con.execute("UPDATE offices SET district=?, division=?, upazila=?, multi=?, place_source='manual' WHERE office_id=?", (d, G.division.get(d), u, m, oid))
+            con.commit()
+            print(f"{agency}: {len(keep)} of {len(offices)} offices in {division} division", flush=True)
+        print("offices:", counts)
+        return
     for dept, (agency, atype) in BIG.items():
         offices = [(v, t) for v, t in json.load(open("data/egp_lged_offices.json")) if v.strip()] if dept == "5" else egp.office_list(dept)
         sync(con, P, dept, agency, atype, offices, counts); con.commit()

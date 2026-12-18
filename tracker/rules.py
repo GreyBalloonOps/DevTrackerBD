@@ -30,6 +30,15 @@ def regime(pub):
 def is_works(nature):
     return (nature or "Works").startswith("Works")
 
+import re as _re
+SUPPLY = _re.compile(r"^\W*(?:\S*\d\S*\s+)?(supply|supplying|procurement|purchase|purchasing)\b", _re.I)   # an optional package number first
+INSTALL = _re.compile(r"\b(install|installation|erection|construction|commissioning)\b", _re.I)
+def is_goods(nature, title):
+    """Goods and supply contracts, which civil-works measures (unit costs, type of work) skip: anything e-GP files as goods or
+    services, and works whose title starts with supply or purchase without installing or building anything (bitumen,
+    tools, spare parts; most of the power agencies' poles, meters and transformers)."""
+    return not is_works(nature) or (bool(SUPPLY.search(title or "")) and not INSTALL.search(title or ""))
+
 def band(method, nature, pub, partner=None):
     """(low, high) share of the official estimate a valid award must fall in, or None when no band applied."""
     if not is_works(nature): return None

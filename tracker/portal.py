@@ -92,11 +92,12 @@ def store(con, office, kind, rows, today):
 
 pk = lambda s: "".join(ch for ch in (s or "").lower() if ch.isalnum())
 
-def ocds_tender(noa_issue_id):
-    """The tender id in the portal's OCDS release for a contract (one request, saved)."""
+def ocds_tender(noa_issue_id, fetch=True):
+    """The tender id in the portal's OCDS release for a contract (one request, saved; with fetch=False only a saved one)."""
     path = f"{RAW}/ocds/{noa_issue_id}.json.gz"
     if os.path.exists(path):
         with gzip.open(path, "rt", encoding="utf-8") as f: d = json.load(f)
+    elif not fetch: return None
     else:
         r = subprocess.run(["curl", "-s", "--proto", "=https", "-m", "90", "-A", UA, f"{BASE}/ocds/{noa_issue_id}"], capture_output=True)
         time.sleep(random.uniform(*PAUSE))
@@ -130,13 +131,13 @@ def link_contracts(con, ocds=False):
         ps = ptend_pkg.get((r["office_id"], pk(r["package_no"])), set()) - taken
         hit = ws if ws else ps
         if len(hit) == 1: t = next(iter(hit)); up[k] = t; taken.add(t); how["package"] += 1
-    if ocds:                                                    # 3. the OCDS release
+    if True:                                                    # 3. the OCDS release: saved ones always, new requests only with ocds=True
         collected = {r[0] for r in con.execute("SELECT office_id FROM offices WHERE lists_done IS NOT NULL")}
         left = [r for r in rows if (r["office_id"], r["noa_issue_id"]) not in up and not r["noa_issue_id"].startswith("row") and r["office_id"] in collected]
         for i, r in enumerate(left, 1):
-            t = ocds_tender(r["noa_issue_id"])
+            t = ocds_tender(r["noa_issue_id"], fetch=ocds)
             if t and t not in taken: up[(r["office_id"], r["noa_issue_id"])] = t; taken.add(t); how["ocds"] += 1
-            if i % 100 == 0: print(f"  ocds {i}/{len(left)}", flush=True)
+            if ocds and i % 100 == 0: print(f"  ocds {i}/{len(left)}", flush=True)
     # reads and web requests above, writes only here, in one short transaction (CLAUDE.md rule 7)
     con.execute("UPDATE portal_contracts SET tender_id=NULL")
     con.executemany("UPDATE portal_contracts SET tender_id=? WHERE office_id=? AND noa_issue_id=?", [(t, o, n) for (o, n), t in up.items()])

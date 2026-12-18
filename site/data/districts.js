@@ -1,1 +1,1 @@
-window.TRACKER_DISTRICTS=[{"name": "Barishal division", "slug": "barishal-division", "works": 51846, "value": 488906853702.81946}];
+window.TRACKER_DISTRICTS=[{"name": "Barishal division", "slug": "barishal-division", "works": 53479, "value": 495579953781.11664}];

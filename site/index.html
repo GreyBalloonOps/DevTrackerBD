@@ -225,8 +225,8 @@ button.flag:hover{background:#f3f7f7}
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
-<script>window.TRACKER_VERSION='364d8610b2'</script><!-- set by tracker/export_site.py from a hash of the scripts and data -->
-<script src="data/districts.js?v=364d8610b2"></script>
+<script>window.TRACKER_VERSION='e89562b142'</script><!-- set by tracker/export_site.py from a hash of the scripts and data -->
+<script src="data/districts.js?v=e89562b142"></script>
 <script>
 /* districts: when data/districts.js lists several, each has its own data folder and ?d=<slug> picks one */
 const VQ='?v='+(window.TRACKER_VERSION||'dev');   // appended to every data file, so new code and new data arrive together
@@ -235,7 +235,7 @@ const COLORS={completed:'#2e8b57',ongoing:'#d9861a',awarded:'#2f6fd0',tendering:
 const STATUSES=['ongoing','completed','awarded','tendering','closed'];
 const KINDS=['road','bridge','school','building','water','market','health','river','other'];  // order matches the validated chart palette
 const I18N={
- en:{brand:'Govt Works',district:'Barishal division',agency:'Agency',a_LGED:'LGED',a_DPHE:'DPHE (public health engineering)','a_City Corporation':'City Corporation',a_Pourashava:'Pourashava','a_Upazila Parishad':'Upazila Parishad','a_Zila Parishad':'Zila Parishad','a_Education Engineering':'Education Engineering (EED)','a_Health Engineering':'Health Engineering (HED)','a_Roads and Highways':'Roads and Highways (RHD)','a_Water Development Board':'Water Development Board (BWDB)',search:'Search work, contractor, road…',filters:'Filters',type:'Type of work',upazila:'Upazila',project:'Project',years:'Years',sort:'Sort list by',s_value:'Largest value',s_new:'Newest',reset:'Reset',show:'Show results',all:'All',
+ en:{brand:'Govt Works',district:'Barishal division',agency:'Agency',a_WZPDCL:'WZPDCL (West Zone Power Distribution)',a_BPDB:'BPDB (Power Development Board)',a_PGCB:'PGCB (Power Grid)','a_Bridge Authority':'Bridge Authority',a_BIWTA:'BIWTA (inland water transport)','a_Payra Port Authority':'Payra Port Authority',a_REB:'REB (rural electrification)',a_PWD:'PWD (public works)',a_LGED:'LGED',a_DPHE:'DPHE (public health engineering)','a_City Corporation':'City Corporation',a_Pourashava:'Pourashava','a_Upazila Parishad':'Upazila Parishad','a_Zila Parishad':'Zila Parishad','a_Education Engineering':'Education Engineering (EED)','a_Health Engineering':'Health Engineering (HED)','a_Roads and Highways':'Roads and Highways (RHD)','a_Water Development Board':'Water Development Board (BWDB)',search:'Search work, contractor, road…',filters:'Filters',type:'Type of work',upazila:'Upazila',project:'Project',years:'Years',sort:'Sort list by',s_value:'Largest value',s_new:'Newest',reset:'Reset',show:'Show results',all:'All',
   ongoing:'Ongoing',completed:'Completed',awarded:'Awarded',tendering:'In tender',closed:'Not proceeding',
   road:'Road',bridge:'Bridge / culvert',school:'School',health:'Hospital / clinic',building:'Building',water:'Water / sanitation / drain',river:'River / embankment / canal',market:'Market / ghat',other:'Other',
   works:'works',total:'contract value',more:'Show more',none:'No works match these filters.',back:'‹ Back to list',
@@ -247,7 +247,7 @@ const I18N={
   n_awarded:'Awarded, but e-GP has no completion record for this work.',
   planEst:'Planned estimate',ofPlan:'contract is',ofPlan2:'of the plan',areaScope:'Works without an exact site in',roadScope:'Works at this spot',clear:'Clear',crore:'crore',lakh:'lakh',novalue:'No award yet',
   report:'Report an error',allDistricts:'All districts',realChip:'Inflation-adjusted',realIn:'{fy} prices',realTip:'Show contract values in today\'s prices, adjusted for inflation since the year of award',asSigned:'Value as signed',inToday:'In today\'s prices',fy:'FY',foot:'Compiled from public pages of e-GP (eprocure.gov.bd), the BPPA citizen portal (citizen.bppa.gov.bd), LGED\'s road and GIS portals and RHD\'s GIS (gis.rhd.gov.bd). Data as of {date}. Unofficial; check the source link before relying on a record. Inflation-adjusted values are in {fy} prices, using the national consumer price index (BBS, via IMF); construction costs can move differently. Upazila boundaries and 2022 population: Bangladesh Bureau of Statistics via OCHA HDX (CC BY-IGO).',legend:'Dark circles: works on a mapped road or site. White circles: works with no exact site, shown at the upazila centre.'},
- bn:{brand:'সরকারি কাজ',district:'বরিশাল বিভাগ',agency:'সংস্থা',a_LGED:'এলজিইডি',a_DPHE:'ডিপিএইচই (জনস্বাস্থ্য প্রকৌশল)','a_City Corporation':'সিটি কর্পোরেশন',a_Pourashava:'পৌরসভা','a_Upazila Parishad':'উপজেলা পরিষদ','a_Zila Parishad':'জেলা পরিষদ','a_Education Engineering':'শিক্ষা প্রকৌশল (ইইডি)','a_Health Engineering':'স্বাস্থ্য প্রকৌশল (এইচইডি)','a_Roads and Highways':'সড়ক ও জনপথ (সওজ)','a_Water Development Board':'পানি উন্নয়ন বোর্ড (পাউবো)',search:'কাজ, ঠিকাদার, রাস্তা খুঁজুন…',filters:'ফিল্টার',type:'কাজের ধরন',upazila:'উপজেলা',project:'প্রকল্প',years:'বছর',sort:'তালিকা সাজান',s_value:'সর্বোচ্চ মূল্য',s_new:'সবচেয়ে নতুন',reset:'রিসেট',show:'ফলাফল দেখুন',all:'সব',
+ bn:{brand:'সরকারি কাজ',district:'বরিশাল বিভাগ',agency:'সংস্থা',a_WZPDCL:'ওজোপাডিকো (পশ্চিমাঞ্চল বিদ্যুৎ বিতরণ)',a_BPDB:'পিডিবি (বিদ্যুৎ উন্নয়ন বোর্ড)',a_PGCB:'পিজিসিবি (পাওয়ার গ্রিড)','a_Bridge Authority':'সেতু কর্তৃপক্ষ',a_BIWTA:'বিআইডব্লিউটিএ (অভ্যন্তরীণ নৌপরিবহন)','a_Payra Port Authority':'পায়রা বন্দর কর্তৃপক্ষ',a_REB:'আরইবি (পল্লী বিদ্যুতায়ন বোর্ড)',a_PWD:'গণপূর্ত (পিডব্লিউডি)',a_LGED:'এলজিইডি',a_DPHE:'ডিপিএইচই (জনস্বাস্থ্য প্রকৌশল)','a_City Corporation':'সিটি কর্পোরেশন',a_Pourashava:'পৌরসভা','a_Upazila Parishad':'উপজেলা পরিষদ','a_Zila Parishad':'জেলা পরিষদ','a_Education Engineering':'শিক্ষা প্রকৌশল (ইইডি)','a_Health Engineering':'স্বাস্থ্য প্রকৌশল (এইচইডি)','a_Roads and Highways':'সড়ক ও জনপথ (সওজ)','a_Water Development Board':'পানি উন্নয়ন বোর্ড (পাউবো)',search:'কাজ, ঠিকাদার, রাস্তা খুঁজুন…',filters:'ফিল্টার',type:'কাজের ধরন',upazila:'উপজেলা',project:'প্রকল্প',years:'বছর',sort:'তালিকা সাজান',s_value:'সর্বোচ্চ মূল্য',s_new:'সবচেয়ে নতুন',reset:'রিসেট',show:'ফলাফল দেখুন',all:'সব',
   ongoing:'চলমান',completed:'সম্পন্ন',awarded:'কার্যাদেশ প্রদত্ত',tendering:'দরপত্র চলছে',closed:'বাতিল / পুনঃদরপত্র',
   road:'রাস্তা',bridge:'সেতু / কালভার্ট',school:'বিদ্যালয়',health:'হাসপাতাল / ক্লিনিক',building:'ভবন',water:'পানি / স্যানিটেশন / ড্রেন',river:'নদী / বাঁধ / খাল',market:'বাজার / ঘাট',other:'অন্যান্য',
   works:'টি কাজ',total:'চুক্তিমূল্য',more:'আরও দেখুন',none:'এই ফিল্টারে কোনো কাজ পাওয়া যায়নি।',back:'‹ তালিকায় ফিরুন',
@@ -502,14 +502,14 @@ fetch(DDIR+'works.json'+VQ).then(r=>r.json()).then(d=>{
   let x0=180,x1=-180,z0=90,z1=-90,ymin=9999,ymax=0;
   for(const w of WORKS){BYID.set(w.id,w);w.vn=w.v;w.en0=w.es;{const dt=w.aw||w.pub;if(d.prices&&dt){w.fy=+dt.slice(0,4)+(+dt.slice(5,7)>=7?1:0);w.pm=w.fy>d.prices.base?1:d.prices.f[w.fy]}}w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase();
     x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);z0=Math.min(z0,w.z);z1=Math.max(z1,w.z);if(w.y){ymin=Math.min(ymin,w.y);ymax=Math.max(ymax,w.y)}}
-  const ORDER=['LGED','Roads and Highways','Water Development Board','Education Engineering','Health Engineering','DPHE','City Corporation','Pourashava','Upazila Parishad','Zila Parishad'];d.agencies=ORDER.filter(a=>WORKS.some(w=>w.a===a));d.bbox=[x0,z0,x1,z1];d.ymin=ymin;d.ymax=ymax;state.y0=ymin;state.y1=ymax;
+  const ORDER=['LGED','Roads and Highways','Water Development Board','Education Engineering','Health Engineering','DPHE','PWD','BIWTA','Bridge Authority','Payra Port Authority','BPDB','PGCB','WZPDCL','REB','City Corporation','Pourashava','Upazila Parishad','Zila Parishad'];d.agencies=ORDER.filter(a=>WORKS.some(w=>w.a===a));d.bbox=[x0,z0,x1,z1];d.ymin=ymin;d.ymax=ymax;state.y0=ymin;state.y1=ymax;
   update();initMap();
 }).catch(e=>{$('body').innerHTML='<div class="empty">Could not load data.</div>';console.error(e)});
 </script>
-<script src="redflags.js?v=364d8610b2"></script>
-<script src="unitcost.js?v=364d8610b2"></script>
-<script src="insights.js?v=364d8610b2"></script>
-<script src="contractors.js?v=364d8610b2"></script>
-<script src="facilities.js?v=364d8610b2"></script>
+<script src="redflags.js?v=e89562b142"></script>
+<script src="unitcost.js?v=e89562b142"></script>
+<script src="insights.js?v=e89562b142"></script>
+<script src="contractors.js?v=e89562b142"></script>
+<script src="facilities.js?v=e89562b142"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ Last reviewed by control: 2026-12-18
 | **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Citizen portal collected and linked, works rebuilt, division data re-exported; data commit ready on main, not pushed (see Waiting to publish) | Idle |
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
-| **RHD GIS** (collector) | own worktree and branch | new files only: `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Collect RHD road lines from the RHD GIS and match RHD works to roads and chainage | Starting |
+| **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Branch (2 commits, new files only) not merged. Wiring into `build_works.py` and the site not started | Idle; group C idle |
 
 Files not listed above belong to the control session until assigned.
 
@@ -73,3 +73,4 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 - 2026-12-18: Rules changed from one portal stream to one stream per server group, with database write rules and a rebuild rule. RHD GIS session started in its own worktree on server group C.
 - 2026-12-19: Health check. README updated for the division and the `tracker/` commands, run logs ignored, repo description and site link set, coordination commits pushed. Cleanup queue added.
 - 2026-12-19: Database backed up to Google Drive (snapshot 00:25, 64.3 MB compressed, split in 10 parts, SHA-256 850c54ff…).
+- 2026-12-19: RHD GIS collection and matching done; `rhd_*` tables in the shared database. Roughness layer (205,738 sections) skipped for size. 28 roads have uncertain chainage (323 works, noted per row).

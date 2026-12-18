@@ -231,8 +231,8 @@ button.flag:hover{background:#f3f7f7}
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
-<script>window.TRACKER_VERSION='c3c5e7cb6a'</script><!-- set by tracker/export_site.py from a hash of the scripts and data -->
-<script src="data/districts.js?v=c3c5e7cb6a"></script>
+<script>window.TRACKER_VERSION='9cfe96e069'</script><!-- set by tracker/export_site.py from a hash of the scripts and data -->
+<script src="data/districts.js?v=9cfe96e069"></script>
 <script>
 /* districts: when data/districts.js lists several, each has its own data folder and ?d=<slug> picks one */
 const EXACT=new Set(['road','rhd_road','lged_bridge','site','asset','asset_office']);   // works shown at a point of their own, not an area centre
@@ -558,10 +558,10 @@ fetch(DDIR+'works.json'+VQ).then(r=>r.json()).then(d=>{
   if(state.dist&&DATA.parts)setTimeout(()=>loadParts(DATA.districts).then(n=>{if(n){summarise(false);update()}}),1500);   // the rest in the background
 }).catch(e=>{$('body').innerHTML='<div class="empty">Could not load data.</div>';console.error(e)});
 </script>
-<script src="redflags.js?v=c3c5e7cb6a"></script>
-<script src="unitcost.js?v=c3c5e7cb6a"></script>
-<script src="insights.js?v=c3c5e7cb6a"></script>
-<script src="contractors.js?v=c3c5e7cb6a"></script>
-<script src="facilities.js?v=c3c5e7cb6a"></script>
+<script src="redflags.js?v=9cfe96e069"></script>
+<script src="unitcost.js?v=9cfe96e069"></script>
+<script src="insights.js?v=9cfe96e069"></script>
+<script src="contractors.js?v=9cfe96e069"></script>
+<script src="facilities.js?v=9cfe96e069"></script>
 </body>
 </html>

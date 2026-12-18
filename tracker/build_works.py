@@ -14,7 +14,7 @@ from .places import Gazetteer
 KIND_RE = {"bridge": r"bridge|culvert", "school": r"school|class ?room|\bgps\b|pedp|primary|madrasa|college",
            "health": r"hospital|health complex|clinic|medical|\buhc\b|family welfare|\bfwc\b|nursing|health cent",
            "road": r"\broad\b|\brd\b|\bbc\b|carpeting|pavement|\bhbb\b|footpath",
-           "market": r"market|\bhat\b|bazar|growth cent|ghat", "river": r"embankment|bank protect|river bank|revetment|dredg|re-?excavation|khal|sluice|regulator|polder|erosion|closure|canal",
+           "market": r"market|\bhat\b|bazar|growth cent|ghat", "river": r"embankment|bank protect|river bank|revetment|dredg|re-?excavation|\bkhal(?:s|er)?\b|sluice|regulator|polder|erosion|closure|canal",
            "water": r"tube ?well|water|latrine|toilet|sanitation|pipe ?line|wash ?block|drain",
            "building": r"building|complex|office|shelter|bhaban|hall|mosque|temple|wall"}
 def kind(text, has_road):
@@ -97,6 +97,9 @@ def build_office(con, G, o, roads, division_districts, pub_est=lambda tid: None)
             loc = re.sub(r"[A-Za-z']+[ -]*(Circle|Division|Zone|Region)\b|HED, ?[A-Za-z]+", " ", loc, flags=re.I)
             loc = re.sub(r"Dhaka[\s-]*(Metro)?[\s-]*[A-Za-z]{1,3}[\s-]*\d", " ", loc, flags=re.I)      # vehicle numbers ("Dhaka Metro-GHA-11-3363")
             stated, named = G.stated_districts(loc), G.find_districts(loc)
+            # a rural electricity society named in the title ("... area of Patuakhali PBS") outranks the office's own town in the location field
+            pbs = G.find_districts(" ".join(re.findall(r"([A-Za-z]+)[\s-]*(?:PBS|Palli\s+Bidyut\s+Samit[iy])", text, flags=re.I)))
+            if len(pbs) == 1: stated = pbs
             if len(stated) == 1: district = next(iter(stated))               # "... in Barishal District"
             elif len(stated) > 1 or len(named) > 1: district = None           # several districts: not placed in any one
             elif named: district = next(iter(named))

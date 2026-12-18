@@ -30,7 +30,7 @@ def status(work_status, egp_status):
     if work_status == "Completed": return "completed"
     if work_status == "Ongoing": return "ongoing"
     if egp_status == "Contract Awarded": return "awarded"
-    if egp_status in ("Live", "Being processed"): return "tendering"
+    if egp_status in ("Live", "Being processed", "Unknown"): return "tendering"
     return "closed"   # re-tendered, cancelled, rejected, terminated
 def num(x): return int(x) if x and str(x).isdigit() else None
 ckey = lambda c: re.sub(r"[^A-Z0-9]+", " ", re.sub(r"\bM/?S\b\.?|MESSRS\.?", "", (c or "").upper())).strip() or None
@@ -38,13 +38,21 @@ pk = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())
 NA = ("NA", "Not applicable")
 BD = (88.0, 20.5, 92.7, 26.7)   # country bounding box, for coordinates printed in titles
 
-def build_office(con, G, o, roads, division_districts):
+PORTAL_SYNC = "2026-07-20"     # the citizen portal's last sync from e-GP (/public/last-update-status)
+NO_RECORD = "No public record"  # egp_status of a portal tender with no award, old enough that one would have shown up
+
+def build_office(con, G, o, roads, division_districts, pub_est=lambda tid: None):
     oid = o["office_id"]
     rows = lambda sql: con.execute(sql, (oid,)).fetchall()
     tenders = {r["tender_id"]: dict(r) for r in rows("SELECT * FROM tenders WHERE office_id=?")}
     awards = {r["tender_id"]: dict(r) for r in rows("SELECT * FROM awards WHERE office_id=? ORDER BY rowid")}          # last listed lot wins
     contracts = {r["tender_id"]: dict(r) for r in rows("SELECT * FROM contracts WHERE office_id=? ORDER BY rowid")}
+    # BPPA citizen portal (tracker/portal.py): tenders e-GP shows no public page for, and contracts its award search does not list
+    has_portal = o.get("lists_done") and con.execute("SELECT 1 FROM sqlite_master WHERE name='portal_tenders'").fetchone()   # collected offices only
+    ptend = {r["tender_id"]: dict(r) for r in rows("SELECT * FROM portal_tenders WHERE office_id=?")} if has_portal else {}
+    pcon = {r["tender_id"]: dict(r) for r in rows("SELECT * FROM portal_contracts WHERE office_id=? AND tender_id IS NOT NULL")} if has_portal else {}
     ids = set(tenders) | set(awards)
+    ids |= {i for i in set(ptend) | set(pcon) if i not in ids}
     if not ids: return []
     def details(table):
         out = {}
@@ -60,6 +68,18 @@ def build_office(con, G, o, roads, division_districts):
     out = []
     for tid in ids:
         t, a, c, td, ad = tenders.get(tid), awards.get(tid), contracts.get(tid), tdetail.get(tid), adetail.get(tid)
+        pt, pc, portal, pub_e = ptend.get(tid), pcon.get(tid), None, None
+        if not t and not a:                    # known only from the portal
+            src = pt or pc
+            pub_e = pub_est(tid)
+            recent = (pub_e or src["fy"][:4] + "-12-31") > "2026-04-20"   # within 3 months of the portal's last sync: may still be in process
+            t = {"description": src["description"], "status": "Contract Awarded" if pc else ("Unknown" if recent else NO_RECORD), "publish_date": None,
+                 "type_method": f"{src['type'] or ''}, {src['method'] or ''}", "nature": src["nature"], "reference": src["package_no"]}
+            portal = 2
+        if pc and not a and t["status"] in ("Contract Awarded", "Being processed", "Live", "Unknown", NO_RECORD):
+            a = {"title": pc["description"], "value_bdt": pc["amount_bdt"], "awarded_to": pc["company"], "noa_date": pc["noa_accept_date"],
+                 "advertised": None, "pkg_lot_id": None}
+            portal = portal or 1
         desc = t["description"] if t else a["title"]
         text = " ".join(filter(None, [desc, a and a["title"], ad and ad.get("package_name"), td and td.get("package")]))
         p = {}
@@ -108,6 +128,7 @@ def build_office(con, G, o, roads, division_districts):
         value = p.get("contract_price") or award_value or contract_amount      # award figures first: a few eCMS amounts look mis-keyed
         title = re.sub(r"^\s*APP[ -]?ID\s*[:\-]?\s*\d+\s*", "", desc or "").strip()
         egp_status = t["status"] if t else "Contract Awarded"
+        if portal == 1 and egp_status in ("Being processed", "Live"): egp_status = "Contract Awarded"   # the portal has its contract
         award_date, pub = a and a["noa_date"], (t["publish_date"] if t else a["advertised"])
         contractor = (c and c["awarded_to"]) or (a and a["awarded_to"])
         funds = p.get("budget_and_funds") or " ".join(filter(None, [p.get("budget_type"), p.get("source_of_funds")])) or None
@@ -124,9 +145,15 @@ def build_office(con, G, o, roads, division_districts):
              "division": G.division.get(district) or o["division"], "district": district, "upazila": upazila, "precision": precision, "lon": lon, "lat": lat,
              "location": p.get("location"), "roads": json.dumps(rids) if rids else None,
              "in_tender_list": int(bool(t)), "value_mismatch": int(bool(award_value and contract_amount and not 0.5 < contract_amount / award_value < 2)),
-             "source_url": f"https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id={tid}&h=t" if t else
+             "portal": portal, "publish_est": pub_e,
+             "source_url": (f"https://citizen.bppa.gov.bd/api/cz-egp/public/ocds/{pc['noa_issue_id']}" if pc else "https://citizen.bppa.gov.bd/eprocure/tender")
+                           if portal == 2 else
+                           f"https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id={tid}&h=t" if tenders.get(tid) else
                            f"https://www.eprocure.gov.bd/resources/common/ViewAwardedContracts.jsp?pkgLotId={a['pkg_lot_id']}&tenderid={tid}"}
+        if portal == 2: w["in_tender_list"] = 0
+        if portal == 2 and not w["year"] and pub_e: w["year"] = int(pub_e[:4])
         # ---- plan package: office + package number, else the package number at the start of the title, else APP ID + shared title words ----
+        if not p.get("package_no") and (pt or pc): p["package_no"] = (pt or pc)["package_no"]
         cands = by_pkg.get(pk(p.get("package_no"))) if pk(p.get("package_no")) else None
         if not cands:
             head = pk((desc or "").split(" ")[0])
@@ -184,7 +211,7 @@ def set_retenders(con, G):
         if r.isdigit() and r != "0": egp_prev[tid] = r
     plan = {r[0]: (r[1], pk(r[2])) for r in con.execute("SELECT plan_id, office_id, package_no FROM plans")}
     groups = defaultdict(list)
-    for r in con.execute("SELECT w.tender_id, w.office_id, w.title, w.publish_date, w.egp_status, w.plan_id, w.district, o.district AS home FROM works w JOIN offices o USING(office_id)"):
+    for r in con.execute("SELECT w.tender_id, w.office_id, w.title, coalesce(w.publish_date, w.publish_est) AS publish_date, w.egp_status, w.plan_id, w.district, o.district AS home FROM works w JOIN offices o USING(office_id)"):
         groups[r["home"] or r["district"]].append({"id": r["tender_id"], "office": r["office_id"], "title": r["title"], "pub": r["publish_date"],
             "status": r["egp_status"], "nature": nature.get(r["tender_id"]), "plan": plan.get(r["plan_id"]),
             "upazilas": G.upazilas_in(r["title"], r["district"]) if r["district"] else set(), "egp_prev": egp_prev.get(r["tender_id"])})
@@ -205,12 +232,12 @@ def set_flags(con):
     dm a contractor with 25%+ of an office's contract value; lw more limited-tender lottery wins than chance allows;
     rt / ra re-tender flags from set_retenders.
     Notes (not red flags): pe price far from a plan estimate inside a price-band regime (the plan was not the official estimate);
-    nb award page shows no bid count."""
+    nb award page shows no bid count; pt record known only from the citizen portal; pa award known only from the citizen portal."""
     from . import rules
     con.execute("UPDATE works SET flags=NULL, flag_share=NULL, notes=NULL, lottery=NULL")
     by_office = defaultdict(list)
     for r in con.execute("""SELECT tender_id, office_id, method, nature, publish_date, development_partner, bids_received, bids_responsive, value_bdt,
-                            plan_estimate_bdt, contractor, contractor_key, award_date, retender_flag FROM works"""):
+                            plan_estimate_bdt, contractor, contractor_key, award_date, retender_flag, portal FROM works"""):
         by_office[r["office_id"]].append(r)
     lot = rules.lottery_excess([{"id": w["tender_id"], "office": w["office_id"], "contractor": w["contractor_key"], "date": w["award_date"],
                                  "n": w["bids_responsive"] or w["bids_received"]}
@@ -234,7 +261,9 @@ def set_flags(con):
             if dm: f.append("dm")
             if w["tender_id"] in lot: f.append("lw")
             if w["retender_flag"]: f += w["retender_flag"].split(",")
-            if rules.no_bid_count(w["method"], w["bids_received"], w["contractor"]): nt.append("nb")
+            if w["portal"] == 2: nt.append("pt")                 # known only from the citizen portal
+            elif w["portal"] == 1: nt.append("pa")               # award from the citizen portal; e-GP's award search does not list it
+            elif rules.no_bid_count(w["method"], w["bids_received"], w["contractor"]): nt.append("nb")
             if f or nt:
                 lw = lot.get(w["tender_id"])
                 updates.append((",".join(f) or None, round(share, 3) if dm else None, ",".join(nt) or None,
@@ -253,9 +282,15 @@ def main(only=None):
     for d, div in G.division.items(): by_div[div].append(d)
     offices = [dict(r) for r in con.execute("SELECT * FROM offices")]
     if only: offices = [o for o in offices if o["office_id"] in only]
+    import bisect                      # tender ids rise over time: date a portal-only tender by its neighbours in e-GP's lists
+    known = sorted((int(r[0]), r[1]) for r in con.execute("SELECT tender_id, publish_date FROM tenders WHERE publish_date IS NOT NULL") if r[0].isdigit())
+    def pub_est(tid):
+        if not known or not str(tid).isdigit(): return None
+        i = min(bisect.bisect_left(known, (int(tid), "")), len(known) - 1)
+        return known[i][1]
     n = 0
     for o in offices:
-        ws = build_office(con, G, o, roads, by_div.get(o["division"], []))
+        ws = build_office(con, G, o, roads, by_div.get(o["division"], []), pub_est)
         con.execute("DELETE FROM works WHERE office_id=?", (o["office_id"],))
         if ws:
             cols = list(ws[0].keys() | {"plan_estimate_bdt", "plan_fy", "plan_id", "plan_method"})

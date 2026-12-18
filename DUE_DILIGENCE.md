@@ -14,7 +14,7 @@ How to read the confidence marks: **[P]** read in a primary source (gazette, bdl
    - Contract (eCMS) records thin out after 2023: 214 of 4,181 awards from 2024 have one, none from 2025. "Completed", "ongoing" and lateness are unknown for recent works.
    - Limited tenders never appear in the public tender list, so they have no closing date; no timeline check is possible for 40% of works.
 5. **New since 2025, and not collected:** award pages now carry beneficial-ownership information (required by law for contracts above Tk 10 lakh). The parser ignores it.
-6. **The biggest single addition available is BPPA's citizen portal API.** It is open, JSON, keyed by tender ID, and covers every office in the country. It would replace most of the slow page-by-page scraping for lists, and it has DPM/RFQ plan rows that the tracker lacks.
+6. **BPPA's citizen portal API is worth adding, for coverage rather than for new fields.** It is open, JSON and covers every office in the country, one request per office. Checked on 18 December 2026 (section 5): its estimate is the plan estimate, its completion date is a planned date, and it has no bid counts; but it lists limited tenders and contracts that e-GP's public pages never show.
 7. **The tracker's numbers agree with published research** where they can be compared, which is a good sign for the scraping. Section 4.
 
 ## 2. The legal framework and what it means for each part of the tracker
@@ -47,7 +47,7 @@ What follows:
 - **Do not present 0.95 or 0.90 as suspicious.** `SCRAPING_FINDINGS.md` already suspects this; the wording on the site and in the README should say it outright and cite the rule.
 - **In a band regime, price tells you nothing about collusion.** The signal moves to who wins. For LTM, where the winner is drawn by lottery, a contractor's expected wins at an office are roughly the sum of 1/bidders over the tenders it entered. Bid lists are not public, so the usable version is: wins per office far above what an even lottery over the usual bidder count would give.
 - **After September 2025, clustering becomes a real flag.** If OTM awards bunch at any fixed ratio again, that is no longer explained by law.
-- **`hi` and `lo` flags (price over 2x / under 0.5x the estimate).** 258 works awarded inside a band regime carry one. Against the official estimate that is legally impossible, so these are plan-estimate errors, package changes or mismatched links, not price anomalies. Relabel them "plan estimate does not match the contract" until an official estimate is available (section 5, citizen portal `estcost`, to be verified).
+- **`hi` and `lo` flags (price over 2x / under 0.5x the estimate).** 258 works awarded inside a band regime carry one. Against the official estimate that is legally impossible, so these are plan-estimate errors, package changes or mismatched links, not price anomalies. Relabel them "plan estimate does not match the contract". The citizen portal's `estcost` turned out to be the plan estimate too (section 5), so no public source of the official estimate has been found.
 
 ### 2.3 Flag by flag
 
@@ -118,7 +118,7 @@ All were opened and returned data on 18 December 2026 unless marked. Ranked by v
 
 | # | Source | Fills | Join key | Effort | Caveat |
 |---|---|---|---|---|---|
-| 1 | **BPPA citizen portal API**, `https://citizen.bppa.gov.bd/api/cz-egp/public/` (`tender/search`, `contract/search`, `plan/search`, `tender/{id}`, `tender/completion`) | National tender, contract and plan rows in JSON, FY 2012-13 on; an `estcost` field on tenders; DPM plan rows; completion dates | Tender ID, package no., office | Low | Last sync reported as 20 July 2026. Whether `estcost` is the official estimate is **not yet verified**. `tender/{id}` returns a company phone number: do not store it. Checked on three tracker tenders: value and contractor match; contract date differs from e-GP's award date |
+| 1 | **BPPA citizen portal API**, `https://citizen.bppa.gov.bd/api/cz-egp/public/` (`tender/search`, `contract/search`, `ocds/{noaIssueId}`) | Limited tenders e-GP shows no page for (failed rounds), contracts e-GP's award search does not list, national lists in one request per office | Tender ID; contracts by office + package no., else the OCDS record | Low (done: `tracker/portal.py`) | Last sync 20 July 2026. Verified: `estcost` equals the plan estimate (388 of 394 tenders), not the official estimate; `tender/completion` holds planned dates (some after the sync date), not actual completion; no per-tender bid counts; DPM contracts are near zero nationally (24 in FY 2023-24). `tender/{id}` returns a company phone number: not stored |
 | 2 | **Award page: beneficial ownership** (already downloaded) | Owners behind contractors, 2025 on | Tender ID | Low | Personal names |
 | 3 | **RHD GIS server**, `https://gis.rhd.gov.bd/server/rest/services/Hosted` | RHD road lines (977), roughness and condition surveys, traffic, ongoing works | Road number (N5, R685, Z-numbers) and chainage from titles | Low to medium | No licence stated. One layer is publicly writable by mistake: read only |
 | 4 | **World Bank contract awards API** | Donor-side contract value and supplier for Bank-financed packages | Package number (direct) | Low | Rate limited |
@@ -156,6 +156,7 @@ Other projects doing similar work (code hosted on GitHub, READMEs read): `kh-abr
 ## 7a. Done so far (18 December 2026)
 
 - Items 1 and 2 of section 7: rule regimes (`tracker/rules.py`), price flags only outside price bands with a data note inside them, "one responsive bid", the lottery test, same-day rule limited to open tenders, works-only price card, corrected legal citation on the site, beneficial owners parsed (`tracker/owners.py`, count only on the site), and a data note plus a bids row where the award page shows no bid count.
+- Item 3 of section 7 (19 December 2026): `tracker/portal.py` collects the citizen portal's tender and contract lists and links them to tenders. Verified that the portal adds no official estimate, bid counts or actual completion dates, but it adds coverage: in Barishal division 4,370 tenders e-GP shows no public page for, and contracts for 3,256 tenders e-GP still lists as "Being processed". Those awards are missing from e-GP's public award search, a publication gap worth reporting (from 28 Sep 2025, awards above Tk 10 lakh must be published within 3 days of signing). Project offices with no home district turned out not to be a gap for the division (SCRAPING_FINDINGS.md).
 - Not done from item 1: a works-only filter for the other statistics (goods are now marked `na` on each work, so it can be added), tender-period and decision-time flags (item 4).
 
 ## 8. Sources

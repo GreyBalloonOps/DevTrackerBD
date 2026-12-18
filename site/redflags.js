@@ -1,7 +1,7 @@
 /* Red flags: map filter, detail-card box and Insights cards. Flags are computed by scrapers/build_flags.py ("fl" on each work).
    Uses globals from index.html and insights.js (state, current, t, tf, num, money, esc, $, groupBy, barRows, flagRows, median). */
 const RF_CODES=['sb','esb','lw','sd','dm','hi','lo','rt','ra'];
-const NOTE_CODES=['pe','nb'];
+const NOTE_CODES=['pe','nb','pt','pa'];
 const RSTR={
  en:{rf:'Red flags',rf_any:'Any red flag',
   rf_sb:'Single bid',rf_sb_why:'Only one bid was received on an open or limited tender. It can mean a small market or little interest, but it is also a common sign that competition was restricted.',
@@ -13,6 +13,8 @@ const RSTR={
   rf_lo:'Price under half the plan',rf_lo_why:'The contract price is less than half the planned estimate, on a tender with no legal price band. Often a typo or a package split into parts. Very low prices can also mean work that is hard to finish. The plan estimate is not the official estimate set at tender time.',
   nt_box:'Data notes',nt_boxNote:'Notes about the record, not warning signs.',
   nt_pe:'Plan estimate does not match',nt_pe_why:'The contract price is more than twice or under half the annual-plan estimate. This tender had a legal price band (within 5% of the official estimate for limited tenders, within 10% for open tenders from December 2016 to September 2025), so the plan figure cannot have been the official estimate: the package was probably changed or re-estimated, or a figure was mistyped.',
+  nt_pt:'From the BPPA citizen portal',nt_pt_why:'e-GP has no public page for this tender; it is listed only on the procurement authority\'s citizen portal, which copies e-GP\'s records (last copied 20 July 2026). Most such tenders are limited tenders. Where the portal has no contract for it and the tender is more than three months older than that copy, it is shown as a round that ended without a contract. Its publication date is estimated from neighbouring tender numbers, and there is no bid count.',
+  nt_pa:'Award from the BPPA citizen portal',nt_pa_why:'e-GP\'s public award search does not list a contract for this tender, but the procurement authority\'s citizen portal does. The contractor, price and date come from the portal. There is no bid count.',
   nt_nb:'No bid count',nt_nb_why:'The award page on e-GP does not show how many tenders were received. e-GP\'s newer award pages, used for nearly all 2026 awards, leave it out. So this work cannot be checked for a single bid.',
   rf_box:'Red flags',rf_boxNote:'A red flag is a lead to check, not proof of wrongdoing.',
   rf_sum:'Red flags',rf_sumSub:'Works that match a warning sign used in procurement monitoring. Tap a row to show those works on the map.',
@@ -43,6 +45,8 @@ const RSTR={
   rf_lo:'পরিকল্পনার অর্ধেকের কম দাম',rf_lo_why:'চুক্তিমূল্য পরিকল্পিত প্রাক্কলনের অর্ধেকের কম, এমন দরপত্রে যেখানে আইনি দরসীমা ছিল না। প্রায়ই টাইপের ভুল বা প্যাকেজ ভাগ হওয়ার কারণে। খুব কম দাম কাজ শেষ করা কঠিন হওয়ারও ইঙ্গিত হতে পারে। পরিকল্পনার প্রাক্কলন দরপত্রের সময়ের দাপ্তরিক প্রাক্কলন নয়।',
   nt_box:'তথ্য সংক্রান্ত টীকা',nt_boxNote:'রেকর্ড সম্পর্কে টীকা, সতর্ক সংকেত নয়।',
   nt_pe:'পরিকল্পনার প্রাক্কলনের সাথে মেলে না',nt_pe_why:'চুক্তিমূল্য বার্ষিক পরিকল্পনার প্রাক্কলনের দ্বিগুণের বেশি বা অর্ধেকের কম। এই দরপত্রে আইনি দরসীমা ছিল (সীমিত দরপত্রে দাপ্তরিক প্রাক্কলনের ৫% এর মধ্যে, ডিসেম্বর ২০১৬ থেকে সেপ্টেম্বর ২০২৫ পর্যন্ত উন্মুক্ত দরপত্রে ১০% এর মধ্যে), তাই পরিকল্পনার অংকটি দাপ্তরিক প্রাক্কলন হতে পারে না: সম্ভবত প্যাকেজ বদলেছে, নতুন প্রাক্কলন হয়েছে, বা অংক ভুল লেখা হয়েছে।',
+  nt_pt:'বিপিপিএ সিটিজেন পোর্টাল থেকে',nt_pt_why:'এই দরপত্রের কোনো উন্মুক্ত ই-জিপি পাতা নেই; এটি শুধু ক্রয় কর্তৃপক্ষের সিটিজেন পোর্টালে আছে, যা ই-জিপির তথ্য অনুলিপি করে (সর্বশেষ ২০ জুলাই ২০২৬)। এমন দরপত্রের বেশিরভাগই সীমিত দরপত্র। পোর্টালে চুক্তি না থাকলে এবং দরপত্রটি ওই অনুলিপির তিন মাসের বেশি আগের হলে, এটিকে চুক্তি ছাড়া শেষ হওয়া দফা হিসেবে দেখানো হয়েছে। প্রকাশের তারিখ পাশের দরপত্র নম্বর থেকে আনুমানিক, আর দরপত্র সংখ্যা নেই।',
+  nt_pa:'বিপিপিএ সিটিজেন পোর্টাল থেকে কার্যাদেশ',nt_pa_why:'ই-জিপির উন্মুক্ত কার্যাদেশ অনুসন্ধানে এই দরপত্রের চুক্তি নেই, কিন্তু ক্রয় কর্তৃপক্ষের সিটিজেন পোর্টালে আছে। ঠিকাদার, মূল্য ও তারিখ পোর্টাল থেকে নেওয়া। দরপত্র সংখ্যা নেই।',
   nt_nb:'দরপত্র সংখ্যা নেই',nt_nb_why:'ই-জিপির কার্যাদেশ পাতায় কতটি দরপত্র জমা পড়েছিল তা দেখানো হয়নি। ই-জিপির নতুন কার্যাদেশ পাতা, যা প্রায় সব ২০২৬ সালের কার্যাদেশে ব্যবহৃত, এটি বাদ দেয়। তাই এই কাজে একক দরপত্র যাচাই করা যায় না।',
   rf_box:'সতর্ক সংকেত',rf_boxNote:'সতর্ক সংকেত যাচাইয়ের সূত্র, অনিয়মের প্রমাণ নয়।',
   rf_sum:'সতর্ক সংকেত',rf_sumSub:'ক্রয় তদারকিতে ব্যবহৃত সতর্ক লক্ষণের সাথে মেলে এমন কাজ। ম্যাপে দেখতে সারিতে চাপুন।',

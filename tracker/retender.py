@@ -20,7 +20,8 @@ plan (any hashable key for the plan package, or None), upazilas (set of names), 
 import datetime, re
 from collections import Counter, defaultdict
 
-FAIL = {"Re-Tendered", "To be Re-Tendered", "Rejected", "Cancelled", "Contract Terminated"}
+FAIL = {"Re-Tendered", "To be Re-Tendered", "Rejected", "Cancelled", "Contract Terminated",
+        "No public record"}   # a limited tender known only from the citizen portal, with no award (tracker/build_works.py)
 AWARDED = "Contract Awarded"
 MARK = r"\bre-?\s?tender(?:ed|ing)?\b|\bre-?t/|\bre-?call(?:ed)?\b|\bre-?invit\w*|\bre-?advertis\w*|\b(?:2nd|3rd|[4-9]th|second|third|fourth|fifth)\s*call\b"
 NOISE = re.compile(MARK + r"|\b(?:\d+(?:st|nd|rd|th)|first|second|third|fourth|fifth)\b|\btimes?\b|\bcall\b|\b(?:19|20)\d\d(?:\s*-\s*\d{2,4})?\b|\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b", re.I)

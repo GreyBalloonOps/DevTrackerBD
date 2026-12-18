@@ -35,6 +35,7 @@ def lists(con, o, check):
             elif (old["status"], old["closing_date"]) != (row["status"], row["closing_date"]):
                 if old["status"] != row["status"]: log(con, "tender_status", t["tender_id"], oid, {"from": old["status"], "to": row["status"]})
                 con.execute("UPDATE tenders SET status=?, closing_date=?, last_seen=? WHERE tender_id=?", (row["status"], row["closing_date"], TODAY, t["tender_id"]))
+        con.commit()          # never hold a write open across the next request (CLAUDE.md rule 7)
         return new
     def take_awards(s):
         new = 0
@@ -43,6 +44,7 @@ def lists(con, o, check):
             if con.execute("SELECT 1 FROM awards WHERE tender_id=? AND pkg_lot_id=?", (a["tender_id"], a["pkg_lot_id"])).fetchone() is None:
                 db.upsert(con, "awards", row, ["tender_id", "pkg_lot_id"]); new += 1; n["awards"] += 1
                 if known: log(con, "new_award", a["tender_id"], oid, {"to": a["awarded_to"], "value_bdt": a["value_bdt"]})
+        con.commit()
         return new
     def newest_first(kind, take):
         first = egp.list_page(kind, dept, oid, 1, LISTS)
@@ -67,6 +69,7 @@ def lists(con, o, check):
                 elif (old["work_status"], old["contract_end"]) != (row["work_status"], row["contract_end"]):
                     log(con, "contract_change", c["tender_id"], oid, {"status": [old["work_status"], row["work_status"]], "end": [old["contract_end"], row["contract_end"]]})
                     db.upsert(con, "contracts", row, ["tender_id", "contract_no"])
+            con.commit()
     return n
 
 def details(con, o, check):
@@ -80,7 +83,7 @@ def details(con, o, check):
         if d is None: n["failed"] += 1; d = {"tender_id": r["tender_id"], "pkg_lot_id": r["pkg_lot_id"], "missing": True}
         else: n["award_pages"] += 1
         con.execute("INSERT OR REPLACE INTO award_details VALUES (?,?,?,?)", (r["tender_id"], r["pkg_lot_id"], TODAY, json.dumps(d, ensure_ascii=False)))
-        if i % 50 == 49: con.commit()
+        con.commit()
     todo = con.execute("""SELECT t.tender_id FROM tenders t LEFT JOIN tender_details d ON d.tender_id=t.tender_id
                           WHERE t.office_id=? AND d.tender_id IS NULL AND NOT EXISTS (SELECT 1 FROM awards a WHERE a.tender_id=t.tender_id)""", (oid,)).fetchall()
     for i, r in enumerate(todo):
@@ -89,7 +92,7 @@ def details(con, o, check):
         if d is None: n["failed"] += 1; d = {"tender_id": r["tender_id"], "missing": True}
         else: n["tender_pages"] += 1
         con.execute("INSERT OR REPLACE INTO tender_details VALUES (?,?,?)", (r["tender_id"], TODAY, json.dumps(d, ensure_ascii=False)))
-        if i % 50 == 49: con.commit()
+        con.commit()
     return n
 
 def plans(con, o, check, years):
@@ -107,6 +110,7 @@ def plans(con, o, check, years):
                 cur = con.execute("INSERT OR IGNORE INTO plans (app_id, fy, office_id, nature, project, package_no, description, estimated_cost_bdt, method, pe_district) VALUES (?,?,?,?,?,?,?,?,?,?)",
                                   (row["app_id"], fy, oid, row["nature"], row["project"], row["package_no"], row["description"], row["estimated_cost_bdt"], row["method"], row["pe_district"]))
                 n += cur.rowcount
+            con.commit()
     return {"plans": n}
 
 def queue(con, argv):

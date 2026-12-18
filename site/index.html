@@ -239,7 +239,7 @@ const I18N={
   works:'works',total:'contract value',more:'Show more',none:'No works match these filters.',back:'‹ Back to list',
   value:'Contract value',contractor:'Contractor',project_:'Project',funds:'Funding',partner:'Development partner',method:'Method',office:'Office',bids:'Tenders',bidsV:'{n} received, {r} responsive',bidsN:'{n} received',bidsNone:'not shown on the award page',owners:'Beneficial owners',ownersV:'{n} declared (names on the e-GP page)',
   published:'Tender published',awardedOn:'Award notified',signed:'Contract signed',start:'Start',end:'End',expected:'Expected completion',
-  location:'Location',roads:'Road',egp:'e-GP status',source:'View on e-GP ↗',id:'Tender ID',
+  location:'Location',roads:'Road',egp:'e-GP status',source:'View on e-GP ↗',sourcePortal:'View on the BPPA citizen portal ↗',id:'Tender ID',
   n_upazila:'Exact site not published. Shown at the centre of the upazila.',n_district:'District-wide work. Shown at the centre of the district.',n_site:'Shown at the coordinates published in the tender.',n_road:'Shown on the road line from LGED\'s road database.',
   n_awarded:'Awarded, but e-GP has no completion record for this work.',
   planEst:'Planned estimate',ofPlan:'contract is',ofPlan2:'of the plan',areaScope:'Works without an exact site in',roadScope:'Works at this spot',clear:'Clear',crore:'crore',lakh:'lakh',novalue:'No award yet',
@@ -250,7 +250,7 @@ const I18N={
   works:'টি কাজ',total:'চুক্তিমূল্য',more:'আরও দেখুন',none:'এই ফিল্টারে কোনো কাজ পাওয়া যায়নি।',back:'‹ তালিকায় ফিরুন',
   value:'চুক্তিমূল্য',contractor:'ঠিকাদার',project_:'প্রকল্প',funds:'অর্থায়ন',partner:'উন্নয়ন সহযোগী',method:'পদ্ধতি',office:'দপ্তর',bids:'দরপত্র',bidsV:'{n} টি জমা, {r} টি গ্রহণযোগ্য',bidsN:'{n} টি জমা',bidsNone:'কার্যাদেশ পাতায় দেখানো হয়নি',owners:'প্রকৃত মালিক',ownersV:'{n} জন ঘোষিত (নাম ই-জিপি পাতায়)',
   published:'দরপত্র প্রকাশ',awardedOn:'কার্যাদেশের তারিখ',signed:'চুক্তি স্বাক্ষর',start:'শুরু',end:'শেষ',expected:'সম্ভাব্য সমাপ্তি',
-  location:'অবস্থান',roads:'রাস্তা',egp:'ই-জিপি অবস্থা',source:'ই-জিপিতে দেখুন ↗',id:'দরপত্র আইডি',
+  location:'অবস্থান',roads:'রাস্তা',egp:'ই-জিপি অবস্থা',source:'ই-জিপিতে দেখুন ↗',sourcePortal:'বিপিপিএ সিটিজেন পোর্টালে দেখুন ↗',id:'দরপত্র আইডি',
   n_upazila:'সঠিক স্থান প্রকাশিত নয়। উপজেলার কেন্দ্রে দেখানো হয়েছে।',n_district:'জেলাব্যাপী কাজ। জেলার কেন্দ্রে দেখানো হয়েছে।',n_site:'দরপত্রে প্রকাশিত স্থানাঙ্কে দেখানো হয়েছে।',n_road:'এলজিইডির রোড ডাটাবেইজের রাস্তার রেখায় দেখানো হয়েছে।',
   n_awarded:'কার্যাদেশ দেওয়া হয়েছে, তবে ই-জিপিতে সমাপ্তির তথ্য নেই।',
   planEst:'পরিকল্পিত প্রাক্কলন',ofPlan:'চুক্তি মূল্য পরিকল্পনার',ofPlan2:'',areaScope:'সঠিক স্থান ছাড়া কাজ:',roadScope:'এই স্থানের কাজ',clear:'মুছুন',crore:'কোটি',lakh:'লাখ',novalue:'কার্যাদেশ হয়নি',
@@ -352,7 +352,7 @@ function renderDetail(w){
    ${row('published',dateFmt(w.pub))}${row('awardedOn',dateFmt(w.aw))}${row('signed',dateFmt(w.sg))}${row('start',dateFmt(w.st))}${row('end',dateFmt(w.en))}${row('expected',dateFmt(w.ex))}
    ${row('roads',roads)}${row('location',esc(w.loc))}${row('office',esc(w.o))}${row('method',esc(w.m))}${row('bids',w.br!=null?(w.bs!=null?tf('bidsV',{n:num(w.br),r:num(w.bs)}):tf('bidsN',{n:num(w.br)})):(w.nt&&w.nt.includes('nb')?t('bidsNone'):''))}${row('owners',w.bo?tf('ownersV',{n:num(w.bo)}):'')}${row('egp',esc(w.raw))}${row('id',esc(w.id))}</dl>
    <div class="note" style="background:#eef5f5;color:#24484a">${t('n_'+w.pr)}</div>
-   <a class="src" href="${esc(w.url)}" target="_blank" rel="noopener">${t('source')}</a>
+   <a class="src" href="${esc(w.url)}" target="_blank" rel="noopener">${t(w.nt&&w.nt.includes('pt')?'sourcePortal':'source')}</a>
    <div class="foot">${foot()}</div></div>`;
   $('body').scrollTop=0;
 }

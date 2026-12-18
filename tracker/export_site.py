@@ -56,8 +56,24 @@ def simp_geom(g, tol=0.0004, min_pts=4):
         if rings and len(rings[0]) >= min_pts: out.append(rings)
     return {"type": "MultiPolygon", "coordinates": out}
 
-def works_of(con, district, road_info, P):
+def simp_line(coords, tol=0.00005):
+    """A road stretch for the map: 5 decimals (about 1 m), consecutive repeats dropped, Douglas-Peucker at about 5 m."""
+    pts = []
+    for x, y, *_ in coords:
+        p = [round(x, 5), round(y, 5)]
+        if not pts or p != pts[-1]: pts.append(p)
+    return simplify(pts, tol) if len(pts) > 2 else pts
+
+def rhd_rows(con):
+    """{tender_id: [rows of rhd_work_roads]} (tracker/rhd_match.py), or {} without the table."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='rhd_work_roads'").fetchone(): return {}
+    out = defaultdict(list)
+    for r in con.execute("SELECT * FROM rhd_work_roads ORDER BY tender_id, rd_nr, ch_from_km"): out[r["tender_id"]].append(dict(r))
+    return out
+
+def works_of(con, district, road_info, P, rhd=None):
     projects, pidx, works, lines = [], {}, [], []
+    rhd = rhd or {}
     owners = {r[0]: r[1] for r in con.execute("""SELECT a.tender_id, json_array_length(json_extract(a.data, '$.owners')) FROM award_details a JOIN works w USING(tender_id)
                                                 WHERE w.district=? AND a.data LIKE '%"owners"%'""", (district,))}   # number of beneficial owners declared (names not exported)
     for r in con.execute("SELECT w.*, o.office_name FROM works w JOIN offices o USING(office_id) WHERE w.district=? ORDER BY w.value_bdt DESC", (district,)):
@@ -76,9 +92,19 @@ def works_of(con, district, road_info, P):
              "na": None if (r["nature"] or "Works").startswith("Works") else r["nature"][0], "bo": owners.get(r["tender_id"]),
              "rp": json.loads(r["retender_prev"]) if r["retender_prev"] else None, "rn": json.loads(r["retender_next"]) if r["retender_next"] else None,
              "rtn": r["attempt"] if (r["attempt"] or 1) >= 2 else None,
-             "q": r["quantity"], "qu": r["quantity_unit"], "wt": r["work_type"], "qm": 1 if r["quantity"] and multi_part(r["title"]) else None}
+             "q": r["quantity"], "qu": r["quantity_unit"], "wt": r["work_type"], "qm": 1 if r["quantity"] and multi_part(r["title"]) else None,
+             # RHD roads named in the title (tracker/rhd_match.py): [road no., name, from km, to km, confidence]; drawn only when placed on them
+             "rr": [[x["rd_nr"], x["road_name"], x["ch_from_km"], x["ch_to_km"], x["confidence"][0]] for x in rhd.get(r["tender_id"], [])] or None}
         w = {k: mask_emails(v, contractor=(k == "c")) for k, v in w.items()}
         works.append({k: v for k, v in w.items() if v not in (None, "", [])})
+        if r["precision"] == "rhd_road":
+            for x in rhd.get(r["tender_id"], []):
+                if x["confidence"] not in ("high", "medium") or not x["geometry"]: continue
+                g = json.loads(x["geometry"])
+                if g["type"] == "Point": continue                         # the work's own dot marks a point chainage
+                parts = [simp_line(c) for c in (g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]])]
+                parts = [c for c in parts if len(c) >= 2]
+                if parts: lines.append({"type": "Feature", "properties": {"id": r["tender_id"]}, "geometry": {"type": "MultiLineString", "coordinates": parts}})
         if r["precision"] == "road":
             for c in rids:
                 line = con.execute("SELECT parts FROM road_lines WHERE road_code=?", (c,)).fetchone()
@@ -167,9 +193,9 @@ def main(argv):
     src = "data/sources/facilities_barishal.json" if os.path.exists("data/sources/facilities_barishal.json") else "site/data/facilities.json"
     fac = json.load(open(src)) if os.path.exists(src) else None
     today = datetime.date.today().isoformat()
-    parts = []
+    parts, rhd = [], rhd_rows(con)
     for d in districts:
-        projects, works, lines = works_of(con, d, road_info, P)
+        projects, works, lines = works_of(con, d, road_info, P, rhd)
         if works: parts.append((d, projects, works, lines, idle_plans(con, G, d)))
     entry = write_area(f"{out}/data/{slug(name + ('-division' if level == 'division' else ''))}", name, level, [p[0] for p in parts], parts, P, G, shapes, fac, today)
     open(f"{out}/data/districts.js", "w").write("window.TRACKER_DISTRICTS=" + json.dumps([entry], ensure_ascii=False) + ";\n")

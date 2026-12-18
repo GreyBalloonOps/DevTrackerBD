@@ -172,6 +172,48 @@ def build_office(con, G, o, roads, division_districts, pub_est=lambda tid: None)
         out.append(w)
     return out
 
+RHD_USE = ("high", "medium")      # confidence levels in rhd_work_roads that may move a work's point (docs/rhd_gis.md)
+
+def rhd_midpoint(geoms):
+    """The middle of the longest stretch (by length along the line), or the first point if every stretch is a point."""
+    import math
+    best, pt = -1, None
+    for g in geoms:
+        if g["type"] == "Point":
+            if pt is None and best < 0: pt = g["coordinates"][:2]
+            continue
+        for line in (g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]):
+            seg = [math.dist(a[:2], b[:2]) for a, b in zip(line, line[1:])]
+            total = sum(seg)
+            if total > best:
+                best, half, acc = total, total / 2, 0.0
+                pt = line[0][:2]
+                for (a, b), d in zip(zip(line, line[1:]), seg):
+                    if acc + d >= half:
+                        f = (half - acc) / d if d else 0
+                        pt = [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])]; break
+                    acc += d
+    return pt
+
+def place_rhd(con, G):
+    """RHD works whose title names a road and a chainage that tracker/rhd_match.py could cut from RHD's GIS (high or medium
+    confidence) are placed on that stretch: precision 'rhd_road', point at the middle of the longest stretch. Works with an
+    exact site from the title keep it. Low-confidence and road-only rows do not move a work. Returns {from precision: count}."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='rhd_work_roads'").fetchone(): return {}
+    geoms = defaultdict(list)
+    for r in con.execute(f"SELECT tender_id, geometry FROM rhd_work_roads WHERE geometry IS NOT NULL AND confidence IN ({','.join('?' * len(RHD_USE))})", RHD_USE):
+        geoms[r["tender_id"]].append(json.loads(r["geometry"]))
+    moved, up = Counter(), []
+    for r in con.execute("SELECT tender_id, district, upazila, precision FROM works WHERE agency_type='Roads and Highways'").fetchall():
+        if r["tender_id"] not in geoms or r["district"] is None or r["precision"] in ("site", "road", "unplaced"): continue
+        pt = rhd_midpoint(geoms[r["tender_id"]])
+        if not pt: continue
+        d, u = G.at_point(*pt) if hasattr(G, "at_point") else (None, None)
+        up.append((round(pt[0], 6), round(pt[1], 6), r["upazila"] or (u if d == r["district"] else None), r["tender_id"]))
+        moved[r["precision"]] += 1
+    con.executemany("UPDATE works SET lon=?, lat=?, precision='rhd_road', upazila=? WHERE tender_id=?", up)
+    return dict(moved)
+
 def unify_contractors(con):
     """One key per firm. A name that always appears with the same e-GP tenderer ID takes that ID, so different spellings
     of one firm merge; a name seen with several IDs is left as it is (it may be several firms)."""
@@ -232,7 +274,7 @@ def set_flags(con):
     dm a contractor with 25%+ of an office's contract value; lw more limited-tender lottery wins than chance allows;
     rt / ra re-tender flags from set_retenders.
     Notes (not red flags): pe price far from a plan estimate inside a price-band regime (the plan was not the official estimate);
-    nb award page shows no bid count; pt record known only from the citizen portal; pa award known only from the citizen portal."""
+    nb award page shows no bid count; rc placed on an RHD road whose chainage origin is uncertain; pt record known only from the citizen portal; pa award known only from the citizen portal."""
     from . import rules
     con.execute("UPDATE works SET flags=NULL, flag_share=NULL, notes=NULL, lottery=NULL")
     by_office = defaultdict(list)
@@ -242,6 +284,10 @@ def set_flags(con):
     lot = rules.lottery_excess([{"id": w["tender_id"], "office": w["office_id"], "contractor": w["contractor_key"], "date": w["award_date"],
                                  "n": w["bids_responsive"] or w["bids_received"]}
                                 for ws in by_office.values() for w in ws if w["method"] == "LTM" and rules.is_works(w["nature"])])
+    rc = set()
+    if con.execute("SELECT 1 FROM sqlite_master WHERE name='rhd_work_roads'").fetchone():
+        rc = {r[0] for r in con.execute(f"""SELECT DISTINCT r.tender_id FROM rhd_work_roads r JOIN works w USING(tender_id)
+              WHERE w.precision='rhd_road' AND r.geometry IS NOT NULL AND r.confidence IN ('high','medium') AND r.note LIKE '%origin differs%'""")}
     updates, count = [], Counter()
     for ws in by_office.values():
         day, val = Counter(), Counter()
@@ -261,6 +307,7 @@ def set_flags(con):
             if dm: f.append("dm")
             if w["tender_id"] in lot: f.append("lw")
             if w["retender_flag"]: f += w["retender_flag"].split(",")
+            if w["tender_id"] in rc: nt.append("rc")             # placed on an RHD road whose chainage origin is uncertain
             if w["portal"] == 2: nt.append("pt")                 # known only from the citizen portal
             elif w["portal"] == 1: nt.append("pa")               # award from the citizen portal; e-GP's award search does not list it
             elif rules.no_bid_count(w["method"], w["bids_received"], w["contractor"]): nt.append("nb")
@@ -296,6 +343,7 @@ def main(only=None):
             cols = list(ws[0].keys() | {"plan_estimate_bdt", "plan_fy", "plan_id", "plan_method"})
             con.executemany(f"INSERT OR REPLACE INTO works ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", [[w.get(c) for c in cols] for w in ws])
         n += len(ws)
+    moved = place_rhd(con, G)
     firms, merged, ambiguous = unify_contractors(con)
     from .prices import load as load_prices, factor as price_factor
     P = load_prices()
@@ -318,6 +366,7 @@ def main(only=None):
     v = con.execute("SELECT sum(value_bdt), sum(value_current_bdt), sum(value_bdt IS NOT NULL AND value_current_bdt IS NULL) FROM works").fetchone()
     print(f"contract value {round((v[0] or 0) / 1e7):,} crore as signed, {round((v[1] or 0) / 1e7):,} crore in FY {P['label']} prices ({v[2]} priced works without a usable date)")
     print("unit costs:", {f"{r[0]} {r[1]}": r[2] for r in con.execute("SELECT quantity_unit, work_type, count(*) FROM works WHERE unit_cost_current_bdt IS NOT NULL GROUP BY 1, 2")})
+    print("RHD works placed on a road stretch, by earlier placement:", moved)
     print("by precision:", dict(con.execute("SELECT precision, count(*) FROM works GROUP BY 1").fetchall()))
 
 if __name__ == "__main__": main(set(sys.argv[1:]) or None)

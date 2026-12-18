@@ -240,10 +240,11 @@ const I18N={
   value:'Contract value',contractor:'Contractor',project_:'Project',funds:'Funding',partner:'Development partner',method:'Method',office:'Office',bids:'Tenders',bidsV:'{n} received, {r} responsive',bidsN:'{n} received',bidsNone:'not shown on the award page',owners:'Beneficial owners',ownersV:'{n} declared (names on the e-GP page)',
   published:'Tender published',awardedOn:'Award notified',signed:'Contract signed',start:'Start',end:'End',expected:'Expected completion',
   location:'Location',roads:'Road',egp:'e-GP status',source:'View on e-GP ↗',sourcePortal:'View on the BPPA citizen portal ↗',id:'Tender ID',
-  n_upazila:'Exact site not published. Shown at the centre of the upazila.',n_district:'District-wide work. Shown at the centre of the district.',n_site:'Shown at the coordinates published in the tender.',n_road:'Shown on the road line from LGED\'s road database.',
+  n_upazila:'Exact site not published. Shown at the centre of the upazila.',n_rhd_road:'Shown on the stretch of RHD road named in the tender title, from RHD\'s GIS. The title or the line may be imperfect.',
+  rr_h:'stretch matched with high confidence',rr_m:'stretch matched with medium confidence',rr_l:'loose match, not used for the map',rr_road:'road named, no chainage',rr_km:'km',n_district:'District-wide work. Shown at the centre of the district.',n_site:'Shown at the coordinates published in the tender.',n_road:'Shown on the road line from LGED\'s road database.',
   n_awarded:'Awarded, but e-GP has no completion record for this work.',
   planEst:'Planned estimate',ofPlan:'contract is',ofPlan2:'of the plan',areaScope:'Works without an exact site in',roadScope:'Works at this spot',clear:'Clear',crore:'crore',lakh:'lakh',novalue:'No award yet',
-  report:'Report an error',allDistricts:'All districts',realChip:'Inflation-adjusted',realIn:'{fy} prices',realTip:'Show contract values in today\'s prices, adjusted for inflation since the year of award',asSigned:'Value as signed',inToday:'In today\'s prices',fy:'FY',foot:'Compiled from public pages of e-GP (eprocure.gov.bd), the BPPA citizen portal (citizen.bppa.gov.bd) and LGED\'s road and GIS portals. Data as of {date}. Unofficial; check the source link before relying on a record. Inflation-adjusted values are in {fy} prices, using the national consumer price index (BBS, via IMF); construction costs can move differently. Upazila boundaries and 2022 population: Bangladesh Bureau of Statistics via OCHA HDX (CC BY-IGO).',legend:'Dark circles: works on a mapped road or site. White circles: works with no exact site, shown at the upazila centre.'},
+  report:'Report an error',allDistricts:'All districts',realChip:'Inflation-adjusted',realIn:'{fy} prices',realTip:'Show contract values in today\'s prices, adjusted for inflation since the year of award',asSigned:'Value as signed',inToday:'In today\'s prices',fy:'FY',foot:'Compiled from public pages of e-GP (eprocure.gov.bd), the BPPA citizen portal (citizen.bppa.gov.bd), LGED\'s road and GIS portals and RHD\'s GIS (gis.rhd.gov.bd). Data as of {date}. Unofficial; check the source link before relying on a record. Inflation-adjusted values are in {fy} prices, using the national consumer price index (BBS, via IMF); construction costs can move differently. Upazila boundaries and 2022 population: Bangladesh Bureau of Statistics via OCHA HDX (CC BY-IGO).',legend:'Dark circles: works on a mapped road or site. White circles: works with no exact site, shown at the upazila centre.'},
  bn:{brand:'সরকারি কাজ',district:'বরিশাল বিভাগ',agency:'সংস্থা',a_LGED:'এলজিইডি',a_DPHE:'ডিপিএইচই (জনস্বাস্থ্য প্রকৌশল)','a_City Corporation':'সিটি কর্পোরেশন',a_Pourashava:'পৌরসভা','a_Upazila Parishad':'উপজেলা পরিষদ','a_Zila Parishad':'জেলা পরিষদ','a_Education Engineering':'শিক্ষা প্রকৌশল (ইইডি)','a_Health Engineering':'স্বাস্থ্য প্রকৌশল (এইচইডি)','a_Roads and Highways':'সড়ক ও জনপথ (সওজ)','a_Water Development Board':'পানি উন্নয়ন বোর্ড (পাউবো)',search:'কাজ, ঠিকাদার, রাস্তা খুঁজুন…',filters:'ফিল্টার',type:'কাজের ধরন',upazila:'উপজেলা',project:'প্রকল্প',years:'বছর',sort:'তালিকা সাজান',s_value:'সর্বোচ্চ মূল্য',s_new:'সবচেয়ে নতুন',reset:'রিসেট',show:'ফলাফল দেখুন',all:'সব',
   ongoing:'চলমান',completed:'সম্পন্ন',awarded:'কার্যাদেশ প্রদত্ত',tendering:'দরপত্র চলছে',closed:'বাতিল / পুনঃদরপত্র',
   road:'রাস্তা',bridge:'সেতু / কালভার্ট',school:'বিদ্যালয়',health:'হাসপাতাল / ক্লিনিক',building:'ভবন',water:'পানি / স্যানিটেশন / ড্রেন',river:'নদী / বাঁধ / খাল',market:'বাজার / ঘাট',other:'অন্যান্য',
@@ -251,10 +252,12 @@ const I18N={
   value:'চুক্তিমূল্য',contractor:'ঠিকাদার',project_:'প্রকল্প',funds:'অর্থায়ন',partner:'উন্নয়ন সহযোগী',method:'পদ্ধতি',office:'দপ্তর',bids:'দরপত্র',bidsV:'{n} টি জমা, {r} টি গ্রহণযোগ্য',bidsN:'{n} টি জমা',bidsNone:'কার্যাদেশ পাতায় দেখানো হয়নি',owners:'প্রকৃত মালিক',ownersV:'{n} জন ঘোষিত (নাম ই-জিপি পাতায়)',
   published:'দরপত্র প্রকাশ',awardedOn:'কার্যাদেশের তারিখ',signed:'চুক্তি স্বাক্ষর',start:'শুরু',end:'শেষ',expected:'সম্ভাব্য সমাপ্তি',
   location:'অবস্থান',roads:'রাস্তা',egp:'ই-জিপি অবস্থা',source:'ই-জিপিতে দেখুন ↗',sourcePortal:'বিপিপিএ সিটিজেন পোর্টালে দেখুন ↗',id:'দরপত্র আইডি',
+  n_rhd_road:'দরপত্রের শিরোনামে উল্লিখিত সওজ সড়কের অংশে দেখানো হয়েছে, সওজের জিআইএস থেকে। শিরোনাম বা রেখায় ত্রুটি থাকতে পারে।',
+  rr_h:'অংশটি উচ্চ নিশ্চয়তায় মিলেছে',rr_m:'অংশটি মাঝারি নিশ্চয়তায় মিলেছে',rr_l:'আলগা মিল, ম্যাপে ব্যবহৃত নয়',rr_road:'সড়কের নাম আছে, চেইনেজ নেই',rr_km:'কিমি',
   n_upazila:'সঠিক স্থান প্রকাশিত নয়। উপজেলার কেন্দ্রে দেখানো হয়েছে।',n_district:'জেলাব্যাপী কাজ। জেলার কেন্দ্রে দেখানো হয়েছে।',n_site:'দরপত্রে প্রকাশিত স্থানাঙ্কে দেখানো হয়েছে।',n_road:'এলজিইডির রোড ডাটাবেইজের রাস্তার রেখায় দেখানো হয়েছে।',
   n_awarded:'কার্যাদেশ দেওয়া হয়েছে, তবে ই-জিপিতে সমাপ্তির তথ্য নেই।',
   planEst:'পরিকল্পিত প্রাক্কলন',ofPlan:'চুক্তি মূল্য পরিকল্পনার',ofPlan2:'',areaScope:'সঠিক স্থান ছাড়া কাজ:',roadScope:'এই স্থানের কাজ',clear:'মুছুন',crore:'কোটি',lakh:'লাখ',novalue:'কার্যাদেশ হয়নি',
-  report:'ভুল জানান',allDistricts:'সব জেলা',realChip:'মূল্যস্ফীতি-সমন্বিত',realIn:'{fy} সালের দামে',realTip:'মূল্যস্ফীতি সমন্বয় করে চুক্তিমূল্য আজকের দামে দেখান',asSigned:'চুক্তির সময়ের মূল্য',inToday:'আজকের দামে',fy:'অর্থবছর',foot:'ই-জিপি (eprocure.gov.bd), বিপিপিএ সিটিজেন পোর্টাল (citizen.bppa.gov.bd) এবং এলজিইডির রোড ও জিআইএস পোর্টালের উন্মুক্ত তথ্য থেকে সংকলিত। তথ্য {date} পর্যন্ত। অনানুষ্ঠানিক; নির্ভর করার আগে উৎস লিংক যাচাই করুন। মূল্যস্ফীতি-সমন্বিত মূল্য {fy} সালের দামে, জাতীয় ভোক্তা মূল্যসূচক (বিবিএস, আইএমএফের মাধ্যমে) অনুযায়ী; নির্মাণ ব্যয় ভিন্নভাবে বদলাতে পারে। উপজেলার সীমানা ও ২০২২ সালের জনসংখ্যা: বাংলাদেশ পরিসংখ্যান ব্যুরো, OCHA HDX-এর মাধ্যমে (CC BY-IGO)।',legend:'গাঢ় বৃত্ত: ম্যাপের রাস্তায় কাজ। সাদা বৃত্ত: সঠিক স্থান ছাড়া কাজ, উপজেলার কেন্দ্রে দেখানো।'}
+  report:'ভুল জানান',allDistricts:'সব জেলা',realChip:'মূল্যস্ফীতি-সমন্বিত',realIn:'{fy} সালের দামে',realTip:'মূল্যস্ফীতি সমন্বয় করে চুক্তিমূল্য আজকের দামে দেখান',asSigned:'চুক্তির সময়ের মূল্য',inToday:'আজকের দামে',fy:'অর্থবছর',foot:'ই-জিপি (eprocure.gov.bd), বিপিপিএ সিটিজেন পোর্টাল (citizen.bppa.gov.bd), এলজিইডির রোড ও জিআইএস পোর্টাল এবং সওজের জিআইএস (gis.rhd.gov.bd)-এর উন্মুক্ত তথ্য থেকে সংকলিত। তথ্য {date} পর্যন্ত। অনানুষ্ঠানিক; নির্ভর করার আগে উৎস লিংক যাচাই করুন। মূল্যস্ফীতি-সমন্বিত মূল্য {fy} সালের দামে, জাতীয় ভোক্তা মূল্যসূচক (বিবিএস, আইএমএফের মাধ্যমে) অনুযায়ী; নির্মাণ ব্যয় ভিন্নভাবে বদলাতে পারে। উপজেলার সীমানা ও ২০২২ সালের জনসংখ্যা: বাংলাদেশ পরিসংখ্যান ব্যুরো, OCHA HDX-এর মাধ্যমে (CC BY-IGO)।',legend:'গাঢ় বৃত্ত: ম্যাপের রাস্তায় কাজ। সাদা বৃত্ত: সঠিক স্থান ছাড়া কাজ, উপজেলার কেন্দ্রে দেখানো।'}
 };
 let lang=localStorage.getItem('lang')||'en';
 const t=k=>I18N[lang][k]??I18N.en[k]??k;
@@ -341,7 +344,9 @@ function renderList(){
 }
 function renderDetail(w){
   const row=(k,v)=>v?`<dt>${t(k)}</dt><dd>${v}</dd>`:'';
-  const roads=(w.r||[]).map(r=>`${esc(r[1])} <span style="color:var(--muted)">(${esc(r[0])}, ${esc(r[2])}, ${num(r[3],2)} km)</span>`).join('<br>');
+  const rhdRow=r=>{const km=r[2]==null?t('rr_road'):(r[3]!=null&&r[3]!==r[2]?`${t('rr_km')} ${num(r[2],2)}–${num(r[3],2)}`:`${t('rr_km')} ${num(r[2],2)}`);
+    return `RHD ${esc(r[0])}${r[1]?' '+esc(r[1]):''} <span style="color:var(--muted)">(${km}; ${t('rr_'+(r[2]==null&&r[4]!=='l'?'road':r[4]))})</span>`};
+  const roads=[...(w.r||[]).map(r=>`${esc(r[1])} <span style="color:var(--muted)">(${esc(r[0])}, ${esc(r[2])}, ${num(r[3],2)} km)</span>`),...(w.rr||[]).map(rhdRow)].join('<br>');
   $('body').innerHTML=`<div class="detail"><button class="back" id="back">${t('back')}</button>
    <div>${badge(w)} <span style="color:var(--muted);font-size:12.5px">· ${t(w.k)}</span></div>
    <h2>${esc(w.t)}</h2>
@@ -362,7 +367,7 @@ function select(id,fly=true){
   if(mapReady){
     map.setFilter('line-sel',['==',['get','id'],id]);
     map.getSource('sel').setData({type:'Feature',geometry:{type:'Point',coordinates:[w.x,w.z]},properties:{}});
-    if(fly)map.easeTo({center:[w.x,w.z],zoom:Math.max(map.getZoom(),(w.pr==='road'||w.pr==='site')?13.5:10.5),padding:pad()});
+    if(fly)map.easeTo({center:[w.x,w.z],zoom:Math.max(map.getZoom(),(w.pr==='road'||w.pr==='rhd_road'||w.pr==='site')?13.5:10.5),padding:pad()});
   }
 }
 function deselect(){state.selected=null;if(mapReady){map.setFilter('line-sel',['==',['get','id'],'']);map.getSource('sel').setData(EMPTY)}renderSummary();renderList()}
@@ -376,7 +381,7 @@ function updateMap(){
   const pts=[],areas=new Map(),ids=[];
   if(typeof updateTotals==='function')updateTotals();
   for(const w of state.totals?[]:current){
-    if((w.pr==='road'||w.pr==='site')){pts.push({type:'Feature',geometry:{type:'Point',coordinates:[w.x,w.z]},properties:{id:w.id,s:w.s}});ids.push(w.id)}
+    if((w.pr==='road'||w.pr==='rhd_road'||w.pr==='site')){pts.push({type:'Feature',geometry:{type:'Point',coordinates:[w.x,w.z]},properties:{id:w.id,s:w.s}});ids.push(w.id)}
     else{const k=w.x+','+w.z;let a=areas.get(k);if(!a)areas.set(k,a={x:w.x,z:w.z,u:w.u,n:0});a.n++}
   }
   map.getSource('pts').setData({type:'FeatureCollection',features:pts});
@@ -424,7 +429,7 @@ function initMap(){
     });
     map.on('click','areas',e=>{
       const [x,z]=e.features[0].geometry.coordinates,u=e.features[0].properties.u;
-      const ids=new Set(current.filter(w=>!(w.pr==='road'||w.pr==='site')&&Math.abs(w.x-x)<1e-4&&Math.abs(w.z-z)<1e-4).map(w=>w.id));
+      const ids=new Set(current.filter(w=>!(w.pr==='road'||w.pr==='rhd_road'||w.pr==='site')&&Math.abs(w.x-x)<1e-4&&Math.abs(w.z-z)<1e-4).map(w=>w.id));
       scope(ids,t('areaScope')+' '+(u||t('district')));
     });
     map.on('click','lines',e=>{

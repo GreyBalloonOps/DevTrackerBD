@@ -9,11 +9,11 @@ Last reviewed by control: 2026-12-18
 | Session | Works in | Owns | Current job | Status |
 |---|---|---|---|---|
 | **Control** | main folder, `main` | `CLAUDE.md`, `COORDINATION.md`, merges, pushes to `main`, starting new sessions | Coordination set up | Active |
-| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Agency expansion checkpoint reported to control: IDs, division offices and tender counts for A1–A9 (Railway and HBRI: nothing in the division); waiting for the confirmed collection order | Waiting |
+| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Agency batch 1 (WZPDCL, BPDB, PGCB, Bridge Authority, BIWTA, Payra Port): 58 offices registered; e-GP collection running (about 2 hours), then portal pass, goods marking, site labels, rebuild, commit | Working |
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
 | **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Merged into `main` (`92b5631`). Wiring into `build_works.py` and the site queued with the collector | Idle; group C idle |
-| **Asset survey** | own worktree and branch | new files only: `tracker/assets.py`, `data/raw/assets/` (gitignored), `docs/asset_survey.md`; server group D; read-only on the database (no writes) | Survey open asset data (power plants, substations, transmission lines and towers, bridges, railway) for Barishal division and test matching tender titles to assets | Starting |
+| **Asset survey** | own worktree and branch `claude/asset-survey-b52df0` | `tracker/assets.py`, `data/raw/assets/` (gitignored, 370 MB in the worktree), `docs/asset_survey.md`; server group D; read-only on the database | Done 2026-12-19 (`950a6d5`, not merged). OSM good for power plants (10), HV lines (630 km), large bridges, ferry ghats (158); poor for substations, distribution, small bridges; no railway. Ghats: 456 works matched, 304 of them district-level today | Idle; group D idle |
 
 Files not listed above belong to the control session until assigned.
 
@@ -79,20 +79,20 @@ Steps for each agency: (1) find its e-GP department ID and its offices that cove
 | # | Agency | Sector | Notes | Status |
 |---|---|---|---|---|
 | A1 | Public Works Department (PWD) | Buildings | Government offices, housing, court buildings | Checkpoint: dept 21, 7 offices with tenders, 9,365 tenders; about 9.5 h to collect |
-| A2 | West Zone Power Distribution Company (WZPDCL) | Power distribution | Distributes electricity in Barishal division | Checkpoint: dept 88, 13 offices, 130 tenders |
+| A2 | West Zone Power Distribution Company (WZPDCL) | Power distribution | Distributes electricity in Barishal division | Batch 1: collecting |
 | A3 | Bangladesh Rural Electrification Board (BREB) and its Palli Bidyut Samitis | Power distribution | Many small offices; mostly goods (poles, cable, meters, transformers) | Checkpoint: dept 13, 12 offices (6 PBS), 2,138 tenders, mostly goods; about 2 h |
-| A4 | Bangladesh Power Development Board (BPDB) | Power generation | Plants in the division include Bhola | Checkpoint: dept 18, 11 offices, 390 tenders |
-| A5 | Power Grid Company of Bangladesh (PGCB) | Power transmission | Substations and high-voltage lines | Checkpoint: dept 24, 2 offices, 215 tenders |
+| A4 | Bangladesh Power Development Board (BPDB) | Power generation | Plants in the division include Bhola | Batch 1: collecting |
+| A5 | Power Grid Company of Bangladesh (PGCB) | Power transmission | Substations and high-voltage lines | Batch 1: collecting |
 | A6 | Bangladesh Railway | Rail | No railway in Barishal division yet as far as known; check for project offices (Bhanga–Barishal–Payra line) | Not applicable: no office or project covers the division |
-| A7 | Bangladesh Bridge Authority | Bridges | Large bridges and expressways | Checkpoint: dept 23, 1 project office, 5 tenders |
-| A8 | Bangladesh Inland Water Transport Authority (BIWTA) | Water transport | River ports, launch terminals, dredging | Checkpoint: dept 171, 8 offices, 668 tenders |
+| A7 | Bangladesh Bridge Authority | Bridges | Large bridges and expressways | Batch 1: collecting |
+| A8 | Bangladesh Inland Water Transport Authority (BIWTA) | Water transport | River ports, launch terminals, dredging | Batch 1: collecting |
 | A9 | Housing and Building Research Institute (HBRI) | Buildings | Small; check whether it tenders works in the division | Not applicable: headquarters offices only |
 
 Approved by the user 2026-12-19, in three batches, each reviewed and published separately: (1) WZPDCL, BPDB, PGCB, Bridge Authority, BIWTA and Payra Port Authority (dept 323, added at the checkpoint, 251 tenders); (2) BREB and PBSs; (3) PWD. About 550 offices with no district in their name were not scanned (a portal scan would take about 1 hour).
 
 Not on e-GP as one agency, so not queued: projects run directly by ministries or the armed forces.
 
-Placing these works on assets (power plants, substations, transmission lines, bridges, railway) needs separate asset data, such as OpenStreetMap or Global Energy Monitor. That survey started 2026-12-19 in its own session (Asset survey row above).
+Placing these works on assets (power plants, substations, transmission lines, bridges, railway) needs separate asset data, such as OpenStreetMap or Global Energy Monitor. Survey done 2026-12-19: see `docs/asset_survey.md` on branch `claude/asset-survey-b52df0`. Recommended to wire in: ferry and launch ghats, named large bridges, power plants (when BPDB arrives), river ports, each through a small hand-checked list. Lead for the collector: LGED bridges by road ID and chainage (3,328 of 4,535 bridge titles have both).
 
 ## Log
 
@@ -108,3 +108,4 @@ Placing these works on assets (power plants, substations, transmission lines, br
 - 2026-12-19: Asset survey session started in its own worktree on new server group D (open-data downloads).
 - 2026-12-19: Agency checkpoint: 7 of 9 agencies have offices covering the division, about 12,900 tenders; full collection about 13 to 14 hours. Waiting for the user to confirm the order.
 - 2026-12-19: User approved agency collection in three batches, Payra Port Authority added to batch 1. Scan of offices with no district in their name not approved.
+- 2026-12-19: Asset survey done (branch `claude/asset-survey-b52df0`, not merged). Global Energy Monitor skipped (download form); HDX blocked by a bot challenge, not bypassed.

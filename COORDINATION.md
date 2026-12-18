@@ -9,7 +9,7 @@ Last reviewed by control: 2026-12-18
 | Session | Works in | Owns | Current job | Status |
 |---|---|---|---|---|
 | **Control** | main folder, `main` | `CLAUDE.md`, `COORDINATION.md`, merges, pushes to `main`, starting new sessions | Coordination set up | Active |
-| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Items 12 and 13 committed (5bc52a0, not pushed). Batch 2 (REB, 14 offices) e-GP collection running, about 2 hours | Working |
+| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Queue item 1 (split works.json by district) done, committed, not pushed; batch 2 (REB) e-GP collection running | Working |
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
 | **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Merged into `main` (`92b5631`). Wiring into `build_works.py` and the site queued with the collector | Idle; group C idle |
@@ -58,7 +58,7 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 
 | # | What | Owner | Status |
 |---|---|---|---|
-| 1 | Split `site/data/barishal-division/works.json` (38 MB) by district, so phones load less and no file nears GitHub's 50 MB warning | Due diligence | Required before batch 2: works.json is 42.9 MB after batch 1; split per district, loaded on demand (decided by control 2026-12-19) |
+| 1 | Split `site/data/barishal-division/works.json` (38 MB) by district, so phones load less and no file nears GitHub's 50 MB warning | Due diligence | Live 2026-12-19 (`71dfd85`): six district files, largest 11.5 MB |
 | 2 | Retire or archive the first pipeline: confirm nothing still needs `scrapers/`, `lged_probe.py`, the legacy JSON in `data/` (about 50 MB tracked) and the top-level files in `site/data/`, then remove what is unused | Due diligence | Open |
 | 3 | Check the "Updating" section of `README.md` against how the site is really exported and copied into `site/`, and add the citizen-portal step once `tracker/portal.py` is committed | Due diligence | Open |
 | 4 | Regular data refresh: nothing runs on a schedule; data last collected 2026-12-17 | Control, needs user decision | Open |
@@ -117,3 +117,4 @@ Placing these works on assets (power plants, substations, transmission lines, br
 - 2026-12-19: RHD map styling queued for the collector after batch 1 (queue item 13).
 - 2026-12-19 02:50: Agency batch 1 reviewed and published (`d03cb9b`): 1,633 works in the division export, 668 of them goods. Division now 53,479 works. File split required before batch 2.
 - 2026-12-19 02:55: Items 12 and 13 reviewed and published (`5bc52a0`): 891 works at named assets, 339 at asset offices, 385 LGED bridges at chainage; RHD lines amber with network, labels and legend. Agency batch 2 (BREB) collection running.
+- 2026-12-19 03:00: Works split per district reviewed and published (`71dfd85`). Option for the 149 unplaceable works (list them without a map point, 1–2 hours) left for the user.

@@ -9,7 +9,7 @@ Last reviewed by control: 2026-12-18
 | Session | Works in | Owns | Current job | Status |
 |---|---|---|---|---|
 | **Control** | main folder, `main` | `CLAUDE.md`, `COORDINATION.md`, merges, pushes to `main`, starting new sessions | Coordination set up | Active |
-| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Citizen portal collected and linked, works rebuilt, division data re-exported; data commit ready on main, not pushed (see Waiting to publish) | Idle |
+| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | RHD road stretches wired into placement, map lines and site; committed on main, not pushed (hash sent to control) | Idle |
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
 | **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Merged into `main` (`92b5631`). Wiring into `build_works.py` and the site queued with the collector | Idle; group C idle |
@@ -63,7 +63,8 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 | 5 | Database backup off this Mac | Control | First copy done 2026-12-19 00:25: Google Drive folder "DevTrackerBD database backups" (private), 10 parts plus a restore note. Manual only: the Drive connector takes files up to about 7 MB, so each backup has to be split. Drive for Desktop would make it one command |
 | 6 | Licence for the public repository | User decision | Open |
 | 8 | Contractor names that are email addresses (8 works, e-GP publishes them that way) are shown on the site; mask them in the export, in line with the earlier fix that stopped publishing contact details | Due diligence | Done `1561754`, live 2026-12-19 |
-| 10 | Wire RHD road stretches into the works build and the map (high and medium matches only; data notes for uncertain chainage) | Due diligence | Queued after item 8 |
+| 10 | Wire RHD road stretches into the works build and the map (high and medium matches only; data notes for uncertain chainage) | Due diligence | Done `2148a79`, live 2026-12-19: 1,423 division works on a stretch |
+| 11 | Cache: returning visitors can get an old `redflags.js` with new data, so new notes don't show until the cache expires; add a version query to script tags | Due diligence | Open |
 | 9 | Site wording: header still says "Barishal district"; footer credits e-GP and LGED but not the BPPA citizen portal | Due diligence | Done `1561754`, live 2026-12-19 |
 | 7 | Statistical research branch: merge `main` again (2 commits behind) | Statistical research | Open |
 
@@ -76,3 +77,4 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 - 2026-12-19: RHD GIS collection and matching done; `rhd_*` tables in the shared database. Roughness layer (205,738 sections) skipped for size. 28 roads have uncertain chainage (323 works, noted per row).
 - 2026-12-19: RHD GIS branch merged into `main` at the user's request; map wiring assigned to the collector.
 - 2026-12-19: Pushed to GitHub and live: citizen portal data (51,846 works), contractor emails masked, header and footer fixed, RHD GIS code merged (not yet on the map).
+- 2026-12-19: RHD road stretches live on the map (1,423 RHD works in the division on a stretch; 101 with the uncertain-chainage note).

@@ -1,0 +1,1555 @@
+{
+ "source": "Hand-checked from the asset survey (docs/asset_survey.md). Points: OpenStreetMap, © OpenStreetMap contributors, ODbL, extract of 17 Dec 2026; barisal_gt from the WRI Global Power Plant Database v1.3.0.",
+ "assets": [
+  {
+   "id": "golachipa_ferry",
+   "kind": "ghat",
+   "source": "n5713941451",
+   "name": "Golachipa Ferry Ghat",
+   "name_bn": "গলাচিপা ফেরিঘাট",
+   "district": "Patuakhali",
+   "upazila": "Galachipa",
+   "point": [
+    90.407121,
+    22.174839
+   ],
+   "spellings": [
+    "Golachipa",
+    "Golacipa",
+    "Galachipa"
+   ],
+   "fuzzy": [
+    "Golachipa"
+   ],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "galachipa_launch",
+   "kind": "ghat",
+   "source": "n3164977431",
+   "name": "Galachipa Launch Ghat",
+   "name_bn": "গলাচিপা লঞ্চঘাট",
+   "district": "Patuakhali",
+   "upazila": "Galachipa",
+   "point": [
+    90.409743,
+    22.175764
+   ],
+   "spellings": [
+    "Galachipa",
+    "Golachipa"
+   ],
+   "fuzzy": [],
+   "after": "launch|lanch|terminal",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "boga_ferry",
+   "kind": "ghat",
+   "source": "n3334807014",
+   "name": "Boga Ferry Ghat",
+   "name_bn": "বগা ফেরিঘাট",
+   "district": "Patuakhali",
+   "upazila": "Dumki",
+   "point": [
+    90.452378,
+    22.427878
+   ],
+   "spellings": [
+    "Boga"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": "OSM marks the launch ghat at the Boga crossing.",
+   "offices": []
+  },
+  {
+   "id": "boroitala_ferry",
+   "kind": "ghat",
+   "source": "n3385303552",
+   "name": "Boroitala Ferry Ghat",
+   "name_bn": "বরইতলা ফেরিঘাট",
+   "district": "Barguna",
+   "upazila": "Barguna Sadar",
+   "point": [
+    90.066943,
+    22.15187
+   ],
+   "spellings": [
+    "Boroitala",
+    "Boritala",
+    "Boroitola",
+    "Boriatala",
+    "Boroitla",
+    "Baraitala"
+   ],
+   "fuzzy": [
+    "Boroitala",
+    "Boritala",
+    "Boroitola",
+    "Boriatala",
+    "Boroitla",
+    "Baraitala"
+   ],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": "OSM names it Boroikhali Ferry Terminal; its Bengali name is Boroitala.",
+   "offices": []
+  },
+  {
+   "id": "payrakunja_ferry",
+   "kind": "ghat",
+   "source": "n5211717236",
+   "name": "Payra Kunja Ferry Ghat",
+   "name_bn": "পায়রাকুঞ্জ ফেরিঘাট",
+   "district": "Patuakhali",
+   "upazila": "Patuakhali Sadar",
+   "point": [
+    90.269282,
+    22.355628
+   ],
+   "spellings": [
+    "Pairakunjo",
+    "Pairakunja",
+    "Pairakungo",
+    "Payrakunjo",
+    "Payrakunja",
+    "Payra Kunjo",
+    "Payra Kunja",
+    "Paira Kunja"
+   ],
+   "fuzzy": [
+    "Pairakunjo",
+    "Pairakunja",
+    "Pairakungo",
+    "Paira Kunja"
+   ],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "charkhali_ferry",
+   "kind": "ghat",
+   "source": "n2392727183",
+   "name": "Charkhali Ferry Ghat",
+   "name_bn": "চরখালী ফেরিঘাট",
+   "district": "Pirojpur",
+   "upazila": "Bhandaria",
+   "point": [
+    89.99205,
+    22.492242
+   ],
+   "spellings": [
+    "Charkhali",
+    "Chorkhali",
+    "Charkahli"
+   ],
+   "fuzzy": [
+    "Charkhali",
+    "Charkahli"
+   ],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "goma_ferry",
+   "kind": "ghat",
+   "source": "n3813730969",
+   "name": "Goma Ferry Ghat",
+   "name_bn": "গোমা ফেরিঘাট",
+   "district": "Barishal",
+   "upazila": "Bakerganj",
+   "point": [
+    90.414198,
+    22.582359
+   ],
+   "spellings": [
+    "Goma"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "amrajhuri_ferry",
+   "kind": "ghat",
+   "source": "n2864591219",
+   "name": "Amrajhuri Ferry Ghat",
+   "name_bn": "আমড়াঝুড়ি ফেরিঘাট",
+   "district": "Pirojpur",
+   "upazila": "Kawkhali",
+   "point": [
+    90.074755,
+    22.642994
+   ],
+   "spellings": [
+    "Amrajhuri",
+    "Amrajhury",
+    "Amrajuri"
+   ],
+   "fuzzy": [
+    "Amrajhuri",
+    "Amrajhury"
+   ],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "swarupkathi_ghat",
+   "kind": "ghat",
+   "source": "n3063104223",
+   "name": "Swarupkathi Ghat",
+   "name_bn": "স্বরূপকাঠি ঘাট",
+   "district": "Pirojpur",
+   "upazila": "Nesarabad (Swarupkathi)",
+   "point": [
+    90.095869,
+    22.747748
+   ],
+   "spellings": [
+    "Swarupkathi",
+    "Swrupkathi",
+    "Sarupkathi",
+    "Swrupkhati",
+    "Swarupkati",
+    "Swarupkhati"
+   ],
+   "fuzzy": [
+    "Swrupkathi",
+    "Sarupkathi",
+    "Swrupkhati",
+    "Swarupkhati"
+   ],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": "OSM marks the old launch terminal on the same riverfront.",
+   "offices": []
+  },
+  {
+   "id": "mirganj_ferry",
+   "kind": "ghat",
+   "source": "w754815238",
+   "name": "Mirganj Ghat",
+   "name_bn": "মীরগঞ্জ ফেরিঘাট",
+   "district": "Barishal",
+   "upazila": "Babuganj",
+   "point": [
+    90.344388,
+    22.815614
+   ],
+   "spellings": [
+    "Mirgonj",
+    "Mirganj"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": "A crossing with two banks; OSM's point is on the Babuganj side.",
+   "offices": []
+  },
+  {
+   "id": "bekutia_ferry",
+   "kind": "ghat",
+   "source": "n2392704716",
+   "name": "Bekutia Ferry Ghat",
+   "name_bn": "বেকুটিয়া ফেরিঘাট",
+   "district": "Pirojpur",
+   "upazila": "Kawkhali",
+   "point": [
+    90.033552,
+    22.575113
+   ],
+   "spellings": [
+    "Bekutia"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": "closed",
+   "note": "Ferry replaced by the Bekutia Bridge in 2022.",
+   "offices": []
+  },
+  {
+   "id": "beltola_ferry",
+   "kind": "ghat",
+   "source": "w626898469",
+   "name": "Beltola Ferry Ghat",
+   "name_bn": "বেলতলা ফেরিঘাট",
+   "district": "Barishal",
+   "upazila": "Barishal City Corporation",
+   "point": [
+    90.386695,
+    22.719948
+   ],
+   "spellings": [
+    "Beltola",
+    "Beltala"
+   ],
+   "fuzzy": [
+    "Beltola",
+    "Beltala"
+   ],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "banaripara_ghat",
+   "kind": "ghat",
+   "source": "n3385102973",
+   "name": "Banaripara Ghat",
+   "name_bn": "বানারীপাড়া ঘাট",
+   "district": "Barishal",
+   "upazila": "Banaripara",
+   "point": [
+    90.155538,
+    22.787852
+   ],
+   "spellings": [
+    "Banaripara",
+    "Banariapara",
+    "Banirapara"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": "OSM marks the launch terminal on the same riverfront.",
+   "offices": []
+  },
+  {
+   "id": "sonakur_kheya",
+   "kind": "ghat",
+   "source": "n2869610545",
+   "name": "Sonakur Kheya Ghat",
+   "name_bn": "সোনাকুর খেয়াঘাট",
+   "district": "Pirojpur",
+   "upazila": "Kawkhali",
+   "point": [
+    90.05332,
+    22.632526
+   ],
+   "spellings": [
+    "Sonakur",
+    "Shonakur",
+    "Sunakur"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "kalaskathi_kheya",
+   "kind": "ghat",
+   "source": "n5153116037",
+   "name": "Kalaskathi Kheya Ghat",
+   "name_bn": "কলসকাঠি খেয়াঘাট",
+   "district": "Barishal",
+   "upazila": "Bakerganj",
+   "point": [
+    90.351526,
+    22.533843
+   ],
+   "spellings": [
+    "Kalaskati",
+    "Kalaskathi"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "pirojpur_ferry",
+   "kind": "ghat",
+   "source": "n5738165990",
+   "name": "Pirojpur Old Ferry Ghat",
+   "name_bn": "পিরোজপুর পুরাতন ফেরিঘাট",
+   "district": "Pirojpur",
+   "upazila": "Pirojpur Sadar",
+   "point": [
+    89.962859,
+    22.579643
+   ],
+   "spellings": [
+    "Pirojpur",
+    "Perojpur"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "nishanbaria_kheya",
+   "kind": "ghat",
+   "source": "n6102351183",
+   "name": "Nishanbaria Kheya Ghat",
+   "name_bn": "নিশানবাড়িয়া খেয়াঘাট",
+   "district": "Barguna",
+   "upazila": "Barguna Sadar",
+   "point": [
+    89.987817,
+    22.035796
+   ],
+   "spellings": [
+    "Nishanbaria",
+    "Nisshanbaria"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "togra_ferry",
+   "kind": "ghat",
+   "source": "n8506513017",
+   "name": "Togra Ferry Ghat",
+   "name_bn": "টগরা ফেরিঘাট",
+   "district": "Pirojpur",
+   "upazila": "Indurkani",
+   "point": [
+    89.98122,
+    22.498637
+   ],
+   "spellings": [
+    "Togra"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "khepupara_ferry",
+   "kind": "ghat",
+   "source": "n2477825205",
+   "name": "Khepupara Ferry Ghat",
+   "name_bn": "খেপুপাড়া ফেরিঘাট",
+   "district": "Patuakhali",
+   "upazila": "Kalapara",
+   "point": [
+    90.218027,
+    21.984773
+   ],
+   "spellings": [
+    "Khepupara",
+    "Khapupara"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "amtali_ghat",
+   "kind": "ghat",
+   "source": "n5225972261",
+   "name": "Amtali Ghat",
+   "name_bn": "আমতলী ঘাট",
+   "district": "Barguna",
+   "upazila": "Amtali",
+   "point": [
+    90.223874,
+    22.137267
+   ],
+   "spellings": [
+    "Amtali"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": "OSM marks the launch ghat; the ferry ghat is on the same riverfront.",
+   "offices": []
+  },
+  {
+   "id": "betua_launch",
+   "kind": "ghat",
+   "source": "n9941193333",
+   "name": "Betua Launch Ghat",
+   "name_bn": "বেতুয়া লঞ্চঘাট",
+   "district": "Bhola",
+   "upazila": "Charfasson",
+   "point": [
+    90.82221,
+    22.192351
+   ],
+   "spellings": [
+    "Betua"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "tushkhali_launch",
+   "kind": "ghat",
+   "source": "n3383693282",
+   "name": "Tushkhali Launch Terminal",
+   "name_bn": "তুষখালী লঞ্চঘাট",
+   "district": "Pirojpur",
+   "upazila": "Mathbaria",
+   "point": [
+    89.935139,
+    22.363333
+   ],
+   "spellings": [
+    "Tushkhali"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "fatiker_kheya",
+   "kind": "ghat",
+   "source": "n5203595756",
+   "name": "Fatiker Kheya Ghat",
+   "name_bn": "ফটিকের খেয়াঘাট",
+   "district": "Patuakhali",
+   "upazila": "Patuakhali Sadar",
+   "point": [
+    90.332129,
+    22.364163
+   ],
+   "spellings": [
+    "Fatiker",
+    "Fatikar"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "patabunia_launch",
+   "kind": "ghat",
+   "source": "n13447676366",
+   "name": "Patabunia Launch Ghat",
+   "name_bn": "পাতাবুনিয়া লঞ্চঘাট",
+   "district": "Patuakhali",
+   "upazila": "Dumki",
+   "point": [
+    90.381473,
+    22.484765
+   ],
+   "spellings": [
+    "Patabunia"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "bhola_launch",
+   "kind": "ghat",
+   "source": "n5228404518",
+   "name": "Bhola Launch Terminal",
+   "name_bn": "ভোলা লঞ্চঘাট",
+   "district": "Bhola",
+   "upazila": "Bhola Sadar",
+   "point": [
+    90.60664,
+    22.678592
+   ],
+   "spellings": [
+    "Bhola"
+   ],
+   "fuzzy": [],
+   "after": "launch|lanch|terminal",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "horidevpur_ferry",
+   "kind": "ghat",
+   "source": "n10980648409",
+   "name": "Haridevpur Ferry Ghat",
+   "name_bn": "হরিদেবপুর ফেরিঘাট",
+   "district": "Patuakhali",
+   "upazila": "Galachipa",
+   "point": [
+    90.404839,
+    22.176826
+   ],
+   "spellings": [
+    "Horidevpur",
+    "Haradevpur",
+    "Haridebpur",
+    "Haridevpur"
+   ],
+   "fuzzy": [
+    "Haradevpur"
+   ],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "babuganj_launch",
+   "kind": "ghat",
+   "source": "w754815231",
+   "name": "Babuganj Launch Ghat",
+   "name_bn": "বাবুগঞ্জ লঞ্চঘাট",
+   "district": "Barishal",
+   "upazila": "Babuganj",
+   "point": [
+    90.322281,
+    22.822971
+   ],
+   "spellings": [
+    "Babuganj",
+    "Babugonj"
+   ],
+   "fuzzy": [],
+   "after": "launch|lanch|terminal",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "panpatti_ghat",
+   "kind": "ghat",
+   "source": "n3172012747",
+   "name": "Panpatti Ghat",
+   "name_bn": "পানপট্টি ঘাট",
+   "district": "Patuakhali",
+   "upazila": "Galachipa",
+   "point": [
+    90.485571,
+    22.137541
+   ],
+   "spellings": [
+    "Panpatti"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "chargorabdi_ferry",
+   "kind": "ghat",
+   "source": "w456182529",
+   "name": "Char Gorabdi Ferry Ghat",
+   "name_bn": "চরগরবদী ফেরিঘাট",
+   "district": "Patuakhali",
+   "upazila": "Dumki",
+   "point": [
+    90.450525,
+    22.428332
+   ],
+   "spellings": [
+    "Chargorabdi",
+    "Chargrobdi",
+    "Char Gorabdi"
+   ],
+   "fuzzy": [
+    "Chargrobdi"
+   ],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "bainchotki_ferry",
+   "kind": "ghat",
+   "source": "w331456138",
+   "name": "Bainchotki Ferry Ghat",
+   "name_bn": "বাইনচটকি ফেরিঘাট",
+   "district": "Barguna",
+   "upazila": "Barguna Sadar",
+   "point": [
+    90.055434,
+    22.158215
+   ],
+   "spellings": [
+    "Bainchotki",
+    "Baichotki"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": "OSM's point is the middle of the Bainchotki–Boroitala ferry route.",
+   "offices": []
+  },
+  {
+   "id": "patuakhali_launch",
+   "kind": "ghat",
+   "source": "n3337487517",
+   "name": "Patuakhali Launch Terminal",
+   "name_bn": "পটুয়াখালী লঞ্চঘাট",
+   "district": "Patuakhali",
+   "upazila": "Patuakhali Sadar",
+   "point": [
+    90.350822,
+    22.360876
+   ],
+   "spellings": [
+    "Patuakhali"
+   ],
+   "fuzzy": [],
+   "after": "launch|lanch|terminal",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "laukathi_kheya",
+   "kind": "ghat",
+   "source": "n5203699983",
+   "name": "Laukathi Kheya Ghat",
+   "name_bn": "লাউকাঠি খেয়াঘাট",
+   "district": "Patuakhali",
+   "upazila": "Patuakhali Sadar",
+   "point": [
+    90.346804,
+    22.365872
+   ],
+   "spellings": [
+    "Laukathi",
+    "Lawkathi"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "ilisha_ghat",
+   "kind": "ghat",
+   "source": "n4076439927",
+   "name": "Ilisha Ghat",
+   "name_bn": "ইলিশা ঘাট",
+   "district": "Bhola",
+   "upazila": "Bhola Sadar",
+   "point": [
+    90.564668,
+    22.704709
+   ],
+   "spellings": [
+    "Ilisha"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "hularhat_ghat",
+   "kind": "ghat",
+   "source": "n3290102200",
+   "name": "Hularhat Ghat",
+   "name_bn": "হুলারহাট ঘাট",
+   "district": "Pirojpur",
+   "upazila": "Pirojpur Sadar",
+   "point": [
+    90.014897,
+    22.599012
+   ],
+   "spellings": [
+    "Hularhat",
+    "Hulerhat"
+   ],
+   "fuzzy": [
+    "Hulerhat"
+   ],
+   "after": "ferry|feri|launch|lanch|kheya|kheyа|khea|khaya|kheyaghat|ghat|ghaat|terminal|pontoon|pantoon",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "lebukhali_ferry",
+   "kind": "ghat",
+   "source": "w996664158",
+   "name": "Lebukhali Ferry Ghat (closed)",
+   "name_bn": "লেবুখালী ফেরিঘাট",
+   "district": "Patuakhali",
+   "upazila": "Dumki",
+   "point": [
+    90.34093,
+    22.471493
+   ],
+   "spellings": [
+    "Lebukhali",
+    "Lebukhaly",
+    "Lebu Khali",
+    "Lebukhli"
+   ],
+   "fuzzy": [],
+   "after": "ferry|feri|ghat|ghaat|pontoon|pantoon",
+   "status": "closed",
+   "note": "Ferry replaced by the Payra (Lebukhali) Bridge in 2021; shown at the bridge, next to the old crossing.",
+   "offices": []
+  },
+  {
+   "id": "payra_bridge",
+   "kind": "bridge",
+   "source": "w996664158",
+   "name": "Payra (Lebukhali) Bridge",
+   "name_bn": "পায়রা সেতু",
+   "district": "Patuakhali",
+   "upazila": "Dumki",
+   "point": [
+    90.34093,
+    22.471493
+   ],
+   "spellings": [
+    "Payra",
+    "Paira",
+    "Lebukhali"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "serniabat_bridge",
+   "kind": "bridge",
+   "source": "w530721237",
+   "name": "Shaheed Abdur Rab Serniabat (Dapdapia) Bridge",
+   "name_bn": "শহীদ আবদুর রব সেরনিয়াবাত সেতু",
+   "district": "Barishal",
+   "upazila": "Barishal City Corporation",
+   "point": [
+    90.358864,
+    22.662005
+   ],
+   "spellings": [
+    "Dapdapia",
+    "Serniabat",
+    "Shaheed Abdur Rab Serniabat"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "bekutia_bridge",
+   "kind": "bridge",
+   "source": "w1025208972",
+   "name": "Bekutia Bridge",
+   "name_bn": "বেকুটিয়া সেতু",
+   "district": "Pirojpur",
+   "upazila": "Kawkhali",
+   "point": [
+    90.024947,
+    22.576168
+   ],
+   "spellings": [
+    "Bekutia"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "gabkhan_bridge",
+   "kind": "bridge",
+   "source": "w230827956",
+   "name": "Gabkhan Bridge",
+   "name_bn": "গাবখান সেতু",
+   "district": "Jhalokati",
+   "upazila": "Jhalokathi Sadar",
+   "point": [
+    90.180409,
+    22.641527
+   ],
+   "spellings": [
+    "Gabkhan"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "patuakhali_bridge",
+   "kind": "bridge",
+   "source": "w230722243",
+   "name": "Patuakhali Bridge",
+   "name_bn": "পটুয়াখালী সেতু",
+   "district": "Patuakhali",
+   "upazila": "Patuakhali Sadar",
+   "point": [
+    90.320506,
+    22.366189
+   ],
+   "spellings": [
+    "Patuakhali"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "jalil_bridge",
+   "kind": "bridge",
+   "source": "w275293703",
+   "name": "Major M.A. Jalil (Shikarpur) Bridge",
+   "name_bn": "মেজর এম এ জলিল সেতু",
+   "district": "Barishal",
+   "upazila": "Ujirpur",
+   "point": [
+    90.262041,
+    22.825226
+   ],
+   "spellings": [
+    "Major M. ?A\\.? Jalil",
+    "M\\.? ?A\\.? Jalil",
+    "Shikarpur"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "khairabad_bridge",
+   "kind": "bridge",
+   "source": "w230724948",
+   "name": "Khairabad Bridge",
+   "name_bn": "খয়রাবাদ সেতু",
+   "district": "Barishal",
+   "upazila": "Barishal Sadar (Kotwali)",
+   "point": [
+    90.362052,
+    22.651246
+   ],
+   "spellings": [
+    "Khairabad",
+    "Khoyrabad"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "sutalori_bridge",
+   "kind": "bridge",
+   "source": "w331765741",
+   "name": "Sutalori Bridge",
+   "name_bn": "সুতালরি সেতু",
+   "district": "Jhalokati",
+   "upazila": "Jhalokathi Sadar",
+   "point": [
+    90.219961,
+    22.643041
+   ],
+   "spellings": [
+    "Sutalori",
+    "Sutalari"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "kalizira_bridge",
+   "kind": "bridge",
+   "source": "w234898374",
+   "name": "Kalizira Bridge",
+   "name_bn": "কালিজিরা সেতু",
+   "district": "Jhalokati",
+   "upazila": "Nalchhity",
+   "point": [
+    90.320968,
+    22.669967
+   ],
+   "spellings": [
+    "Kalizira",
+    "Kalijira"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "basanda_bridge",
+   "kind": "bridge",
+   "source": "w234893927",
+   "name": "Basanda Bridge",
+   "name_bn": "বাসন্ডা সেতু",
+   "district": "Jhalokati",
+   "upazila": "Jhalokathi Sadar",
+   "point": [
+    90.19538,
+    22.651824
+   ],
+   "spellings": [
+    "Basanda",
+    "Bashonda",
+    "Basondha",
+    "Basonda"
+   ],
+   "fuzzy": [
+    "Bashonda",
+    "Basondha",
+    "Basonda"
+   ],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "chirapara_bridge",
+   "kind": "bridge",
+   "source": "w282100953",
+   "name": "Chirapara Bridge",
+   "name_bn": "চিরাপাড়া সেতু",
+   "district": "Pirojpur",
+   "upazila": "Kawkhali",
+   "point": [
+    90.059362,
+    22.621847
+   ],
+   "spellings": [
+    "Chirapara",
+    "Cirapara"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "nazirpur_bridge",
+   "kind": "bridge",
+   "source": "w234118068",
+   "name": "Nazirpur Bridge",
+   "name_bn": "নাজিরপুর সেতু",
+   "district": "Pirojpur",
+   "upazila": "Nazirpur",
+   "point": [
+    89.967317,
+    22.707802
+   ],
+   "spellings": [
+    "Nazirpur"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "mathibhanga_bridge",
+   "kind": "bridge",
+   "source": "w244781326",
+   "name": "Mathibhanga Bridge",
+   "name_bn": "মাটিভাঙ্গা সেতু",
+   "district": "Pirojpur",
+   "upazila": "Nazirpur",
+   "point": [
+    89.940737,
+    22.819316
+   ],
+   "spellings": [
+    "Mathibhanga",
+    "Matibanga",
+    "Matibhanga"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "subidkhali_bridge",
+   "kind": "bridge",
+   "source": "w341567137",
+   "name": "Subidkhali Bridge",
+   "name_bn": "সুবিদখালী সেতু",
+   "district": "Patuakhali",
+   "upazila": "Mirzaganj",
+   "point": [
+    90.215948,
+    22.362669
+   ],
+   "spellings": [
+    "Subidkhali"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "nabagram_bridge",
+   "kind": "bridge",
+   "source": "w331439765",
+   "name": "Nabagram Bridge",
+   "name_bn": "নবগ্রাম সেতু",
+   "district": "Jhalokati",
+   "upazila": "Jhalokathi Sadar",
+   "point": [
+    90.20834,
+    22.728365
+   ],
+   "spellings": [
+    "Nabagram"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "harta_bridge",
+   "kind": "bridge",
+   "source": "w1226049684",
+   "name": "Harta Bazar Bridge",
+   "name_bn": "হারতা বাজার সেতু",
+   "district": "Barishal",
+   "upazila": "Ujirpur",
+   "point": [
+    90.103967,
+    22.853809
+   ],
+   "spellings": [
+    "Harta Bazar",
+    "Harta"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "baburhat_bridge",
+   "kind": "bridge",
+   "source": "w653450796",
+   "name": "Babur Hat Bridge",
+   "name_bn": "বাবুরহাট সেতু",
+   "district": "Pirojpur",
+   "upazila": "Mathbaria",
+   "point": [
+    89.929631,
+    22.159727
+   ],
+   "spellings": [
+    "Babur ?Hat"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "jamalmajhi_bridge",
+   "kind": "bridge",
+   "source": "w633916099",
+   "name": "Jamal Majhi Bridge",
+   "name_bn": "জামাল মাঝি সেতু",
+   "district": "Patuakhali",
+   "upazila": "Rangabali",
+   "point": [
+    90.345855,
+    21.907683
+   ],
+   "spellings": [
+    "Jamal Majhi",
+    "Jamal Maji"
+   ],
+   "fuzzy": [],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "baleshwar_bridge",
+   "kind": "bridge",
+   "source": "w230835316",
+   "name": "Baleshwar Bridge (Pirojpur–Bagerhat highway)",
+   "name_bn": "বলেশ্বর সেতু",
+   "district": "Pirojpur",
+   "upazila": "Pirojpur Sadar",
+   "point": [
+    89.96132,
+    22.570784
+   ],
+   "spellings": [
+    "Baleshwar",
+    "Balesher",
+    "Balasshar",
+    "Baleshor",
+    "Baleswar"
+   ],
+   "fuzzy": [
+    "Balesher",
+    "Balasshar",
+    "Baleshor"
+   ],
+   "after": "bridge|brige|brigde|setu|shetu",
+   "status": null,
+   "note": "OSM names this bridge after the highway it carries.",
+   "offices": []
+  },
+  {
+   "id": "barisal_river_port",
+   "kind": "port",
+   "source": "w234901885",
+   "name": "Barisal River Port",
+   "name_bn": "বরিশাল নদীবন্দর",
+   "district": "Barishal",
+   "upazila": "Barishal City Corporation",
+   "point": [
+    90.375215,
+    22.699236
+   ],
+   "spellings": [
+    "Barisal River Port",
+    "Barishal River Port",
+    "Barisal Nodi Bondor",
+    "Barishal Nodi Bondor"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": null,
+   "offices": [
+    "28265"
+   ]
+  },
+  {
+   "id": "payra_port",
+   "kind": "port",
+   "source": "w1537259305",
+   "name": "Payra Port",
+   "name_bn": "পায়রা বন্দর",
+   "district": "Patuakhali",
+   "upazila": "Kalapara",
+   "point": [
+    90.290122,
+    21.95483
+   ],
+   "spellings": [
+    "Payra Port",
+    "Paira Port",
+    "Payra Sea Port",
+    "Payra Bandar",
+    "Payra Bondor"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": "Shown at the port's first terminal; some port works are elsewhere in the port area.",
+   "offices": [
+    "17619",
+    "13081",
+    "3050",
+    "17904",
+    "17899",
+    "28907",
+    "22212",
+    "18104"
+   ]
+  },
+  {
+   "id": "bhola_ccpp",
+   "kind": "plant",
+   "source": "w369546489",
+   "name": "Bhola 225 MW Combined Cycle Power Plant (BPDB)",
+   "name_bn": "ভোলা ২২৫ মেগাওয়াট কম্বাইন্ড সাইকেল বিদ্যুৎকেন্দ্র",
+   "district": "Bhola",
+   "upazila": "Borhanuddin",
+   "point": [
+    90.71243,
+    22.477872
+   ],
+   "spellings": [
+    "Bhola 225 ?MW",
+    "225 ?MW CCPP",
+    "Bhola CCPP",
+    "Bhola BPDB Power Plant"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": null,
+   "offices": [
+    "1139",
+    "1935",
+    "1937",
+    "1936",
+    "1934",
+    "1933",
+    "6251",
+    "2495",
+    "2895",
+    "4933",
+    "2496",
+    "8503",
+    "8253"
+   ]
+  },
+  {
+   "id": "bhola_power_plant",
+   "kind": "plant",
+   "source": "w602205070",
+   "name": "Bhola Power Plant (diesel, Bhola town)",
+   "name_bn": "ভোলা ডিজেল বিদ্যুৎকেন্দ্র",
+   "district": "Bhola",
+   "upazila": "Bhola Sadar",
+   "point": [
+    90.612198,
+    22.674286
+   ],
+   "spellings": [
+    "Bhola Diesel Power Station",
+    "Bhola Diesel"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": "Matched to the BPDB office named Bhola Diesel Power Station; the OSM plant in Bhola town is the likely site.",
+   "offices": [
+    "4311"
+   ]
+  },
+  {
+   "id": "barisal_gt",
+   "kind": "plant",
+   "source": "WRI1029205",
+   "name": "Barishal Gas Turbine Power Station (BPDB)",
+   "name_bn": "বরিশাল গ্যাস টারবাইন বিদ্যুৎকেন্দ্র",
+   "district": "Barishal",
+   "upazila": null,
+   "point": [
+    90.3373,
+    22.6588
+   ],
+   "spellings": [
+    "Barisal GT",
+    "Barishal GT",
+    "Barisal Gas Turbine",
+    "Barishal Gas Turbine",
+    "Barishal Power Station",
+    "Barisal Power Station"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": "Not in OSM; point from the WRI power plant database, approximate.",
+   "offices": [
+    "1591",
+    "1590",
+    "1584",
+    "16072",
+    "1783"
+   ]
+  },
+  {
+   "id": "summit_barisal",
+   "kind": "plant",
+   "source": "w529869716",
+   "name": "Summit Barisal Power",
+   "name_bn": "সামিট বরিশাল পাওয়ার",
+   "district": "Jhalokati",
+   "upazila": "Nalchhity",
+   "point": [
+    90.33719,
+    22.658657
+   ],
+   "spellings": [
+    "Summit Barisal"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "payra_1320",
+   "kind": "plant",
+   "source": "w998622475",
+   "name": "Payra 1320 MW Thermal Power Plant",
+   "name_bn": "পায়রা ১৩২০ মেগাওয়াট তাপবিদ্যুৎকেন্দ্র",
+   "district": "Patuakhali",
+   "upazila": "Kalapara",
+   "point": [
+    90.289551,
+    21.997385
+   ],
+   "spellings": [
+    "Payra 1320",
+    "Payra Thermal",
+    "Payra Coal"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "patuakhali_1320",
+   "kind": "plant",
+   "source": "w1502693819",
+   "name": "Patuakhali 1320 MW Power Station (RPCL–NORINCO)",
+   "name_bn": "পটুয়াখালী ১৩২০ মেগাওয়াট বিদ্যুৎকেন্দ্র",
+   "district": "Patuakhali",
+   "upazila": "Kalapara",
+   "point": [
+    90.308351,
+    22.030168
+   ],
+   "spellings": [
+    "RPCL-?NORINCO",
+    "Patuakhali 1320"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "barishal_350",
+   "kind": "plant",
+   "source": "w1163937105",
+   "name": "Barishal 350 MW Coal-Fired Power Plant (BEPCL)",
+   "name_bn": "বরিশাল ৩৫০ মেগাওয়াট কয়লাভিত্তিক বিদ্যুৎকেন্দ্র",
+   "district": "Barguna",
+   "upazila": "Taltali",
+   "point": [
+    90.071093,
+    21.964245
+   ],
+   "spellings": [
+    "Barishal 350",
+    "Barisal 350",
+    "BEPCL"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "nutan_bidyut",
+   "kind": "plant",
+   "source": "w1041852021",
+   "name": "Nutan Bidyut Bhola 220 MW",
+   "name_bn": "নূতন বিদ্যুৎ",
+   "district": "Bhola",
+   "upazila": "Borhanuddin",
+   "point": [
+    90.70807,
+    22.479811
+   ],
+   "spellings": [
+    "Nutan Bidyut"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "aggreko_bhola",
+   "kind": "plant",
+   "source": "w1041852024",
+   "name": "Aggreko Bhola Rental Power Plant",
+   "name_bn": "অ্যাগ্রেকো ভোলা",
+   "district": "Bhola",
+   "upazila": "Borhanuddin",
+   "point": [
+    90.711461,
+    22.475325
+   ],
+   "spellings": [
+    "Aggreko"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": null,
+   "offices": []
+  },
+  {
+   "id": "united_payra",
+   "kind": "plant",
+   "source": "w1046888772",
+   "name": "United Payra Power",
+   "name_bn": "ইউনাইটেড পায়রা পাওয়ার",
+   "district": "Patuakhali",
+   "upazila": "Patuakhali Sadar",
+   "point": [
+    90.323421,
+    22.370811
+   ],
+   "spellings": [
+    "United Payra"
+   ],
+   "fuzzy": [],
+   "after": "",
+   "status": null,
+   "note": null,
+   "offices": []
+  }
+ ]
+}

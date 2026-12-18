@@ -19,6 +19,7 @@ from .places import Gazetteer
 from .prices import load as load_prices
 from .unitcost import multi_part
 
+con_global = []          # the open database, for write_area
 slug = lambda name: re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 EMAIL = re.compile(r"[\w.+&-]+@[\w-]+(?:\.[\w-]+)+")
@@ -74,6 +75,7 @@ def rhd_rows(con):
 def works_of(con, district, road_info, P, rhd=None):
     projects, pidx, works, lines = [], {}, [], []
     rhd = rhd or {}
+    assets = {a["id"]: a for a in json.load(open("data/asset_aliases.json", encoding="utf-8"))["assets"]} if os.path.exists("data/asset_aliases.json") else {}
     owners = {r[0]: r[1] for r in con.execute("""SELECT a.tender_id, json_array_length(json_extract(a.data, '$.owners')) FROM award_details a JOIN works w USING(tender_id)
                                                 WHERE w.district=? AND a.data LIKE '%"owners"%'""", (district,))}   # number of beneficial owners declared (names not exported)
     for r in con.execute("SELECT w.*, o.office_name FROM works w JOIN offices o USING(office_id) WHERE w.district=? ORDER BY w.value_bdt DESC", (district,)):
@@ -95,7 +97,8 @@ def works_of(con, district, road_info, P, rhd=None):
              "rtn": r["attempt"] if (r["attempt"] or 1) >= 2 else None,
              "q": r["quantity"], "qu": r["quantity_unit"], "wt": r["work_type"], "qm": 1 if r["quantity"] and multi_part(r["title"]) else None,
              # RHD roads named in the title (tracker/rhd_match.py): [road no., name, from km, to km, confidence]; drawn only when placed on them
-             "rr": [[x["rd_nr"], x["road_name"], x["ch_from_km"], x["ch_to_km"], x["confidence"][0]] for x in rhd.get(r["tender_id"], [])] or None}
+             "rr": [[x["rd_nr"], x["road_name"], x["ch_from_km"], x["ch_to_km"], x["confidence"][0]] for x in rhd.get(r["tender_id"], [])] or None,
+             "an": [assets[r["asset"]]["name"], assets[r["asset"]].get("name_bn")] if r["asset"] in assets else None}   # asset the work is placed at
         w = {k: mask_emails(v, contractor=(k == "c")) for k, v in w.items()}
         works.append({k: v for k, v in w.items() if v not in (None, "", [])})
         if r["precision"] == "rhd_road":
@@ -105,7 +108,7 @@ def works_of(con, district, road_info, P, rhd=None):
                 if g["type"] == "Point": continue                         # the work's own dot marks a point chainage
                 parts = [simp_line(c) for c in (g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]])]
                 parts = [c for c in parts if len(c) >= 2]
-                if parts: lines.append({"type": "Feature", "properties": {"id": r["tender_id"]}, "geometry": {"type": "MultiLineString", "coordinates": parts}})
+                if parts: lines.append({"type": "Feature", "properties": {"id": r["tender_id"], "r": 1}, "geometry": {"type": "MultiLineString", "coordinates": parts}})
         if r["precision"] == "road":
             for c in rids:
                 line = con.execute("SELECT parts FROM road_lines WHERE road_code=?", (c,)).fetchone()
@@ -139,6 +142,30 @@ def idle_plans(con, G, district):
                     "t": p["description"][:220], "es": p["estimated_cost_bdt"], "m": p["method"], "pj": p["project"]})
     return sorted(out, key=lambda p: -(p["es"] or 0))
 
+def rhd_network(con, districts, G):
+    """RHD's road network as a faint background for the map: one line per road number (the LRS layer, else the single-line
+    layer), simplified to about 30 m, kept when it enters the area's bounding box. Properties: n road number."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='rhd_road_lines'").fetchone(): return None
+    boxes = [G.districts[d]["bbox"] for d in districts if d in G.districts]
+    if not boxes: return None
+    x0, y0, x1, y1 = min(b[0] for b in boxes) - .05, min(b[1] for b in boxes) - .05, max(b[2] for b in boxes) + .05, max(b[3] for b in boxes) + .05
+    best = {}
+    for r in con.execute("SELECT rd_nr, source, parts FROM rhd_road_lines"):
+        if r["rd_nr"] not in best or (r["source"] == "lrs_network" and best[r["rd_nr"]][0] != "lrs_network"): best[r["rd_nr"]] = (r["source"], r["parts"])
+    feats = []
+    for rd, (src, parts) in sorted(best.items()):
+        out = []
+        for p in json.loads(parts):
+            run = []
+            for x, y, *_ in p + [[999, 999]]:                       # split into runs inside the box (the sentinel ends the last run)
+                if x0 <= x <= x1 and y0 <= y <= y1: run.append([x, y])
+                else:
+                    if len(run) >= 2: out.append(simp_line(run, 0.0003))
+                    run = []
+        out = [c for c in out if len(c) >= 2]
+        if out: feats.append({"type": "Feature", "properties": {"n": rd}, "geometry": {"type": "MultiLineString", "coordinates": out}})
+    return {"type": "FeatureCollection", "features": feats}
+
 def write_area(folder, name, level, districts, parts, P, G, shapes, fac, today):
     """One data folder for a district or a whole division. parts: [(district, projects, works, lines, idle)]."""
     os.makedirs(folder, exist_ok=True)
@@ -156,6 +183,8 @@ def write_area(folder, name, level, districts, parts, P, G, shapes, fac, today):
           "upazilas": [u for u, _ in units], "upazilaDistrict": {u: d for u, d in units}, "works": works,
           "prices": {"base": P["base"], "label": P["label"], "f": {str(y): f for y, f in P["factor"].items()}}}, f"{folder}/works.json")
     dump({"type": "FeatureCollection", "features": lines}, f"{folder}/lines.geojson")
+    net = rhd_network(con_global[0], districts, G) if con_global else None
+    if net: dump(net, f"{folder}/rhd_network.geojson")
     dump({"generated": today, "idle_plans": sorted(idle, key=lambda p: -(p["es"] or 0))}, f"{folder}/flags.json")
     dump({"year": 2022, "source": "BBS Population and Housing Census 2022 figures as published on HDX (cod-ps-bgd)",
           "upazilas": {u["name"]: {"pop": u["pop"]} for d in districts for u in G.upazilas.get(d, []) if u["pop"]}}, f"{folder}/population.json")
@@ -191,6 +220,7 @@ def main(argv):
        --out site            write into the repository's site/ folder (for publishing); default preview/site"""
     out = argv[argv.index("--out") + 1] if "--out" in argv else "preview/site"
     con, G, P = db.connect(), Gazetteer(), load_prices()
+    con_global[:] = [con]
     if "--division" in argv:
         name = argv[argv.index("--division") + 1]; level = "division"
         districts = sorted((d for d, v in G.division.items() if v == name), key=lambda d: (d != name, d))

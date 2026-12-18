@@ -55,9 +55,18 @@ def district(con, G, name, lged_id):
         except Unavailable:
             gis_up = False; feats = []
             print("  the GIS server is not answering: road lists only this time; run again later for the lines", flush=True)
+        segs = []
         for f in feats:
             g = f["geometry"]
             if g: lines.setdefault(str(f["properties"]["rd_code"]), []).extend([g["coordinates"]] if g["type"] == "LineString" else g["coordinates"])
+            p = f["properties"]
+            if g and p.get("from_chain") is not None and p.get("to_chain") is not None:      # chainage per segment, for bridges (tracker/assets_place.py)
+                cs = g["coordinates"] if g["type"] == "LineString" else [c for part in g["coordinates"] for c in part]
+                segs.append((str(p["rd_code"]), p.get("rd_sec_sl_no") or p.get("rd_seg_id") or len(segs), p["from_chain"], p["to_chain"],
+                             json.dumps([[round(x, 6), round(y, 6)] for x, y, *_ in cs], separators=(",", ":"))))
+        if segs:
+            con.execute("CREATE TABLE IF NOT EXISTS road_segments (road_code TEXT, seg INTEGER, from_m REAL, to_m REAL, coords TEXT, PRIMARY KEY (road_code, seg))")
+            con.executemany("INSERT OR REPLACE INTO road_segments VALUES (?,?,?,?,?)", segs)
         for code, parts in lines.items():
             con.execute("INSERT OR REPLACE INTO road_lines VALUES (?,?)", (code, json.dumps([[[round(x, 5), round(y, 5)] for x, y in p] for p in parts], separators=(",", ":"))))
         n_lines += len(lines); con.commit()

@@ -57,7 +57,8 @@ CREATE TABLE IF NOT EXISTS works (
   quantity REAL, quantity_unit TEXT, work_type TEXT, unit_cost_current_bdt REAL,   -- tracker/unitcost.py: km of road or m of bridge; cost per unit, inflation-adjusted
   nature TEXT,                                                                     -- Works / Goods / Services, from the tender or award page
   notes TEXT, lottery TEXT,                                                        -- tracker/rules.py: data notes; lottery wins,expected,p
-  portal INTEGER, publish_est TEXT                                                 -- tracker/portal.py: 1 award from the citizen portal, 2 whole record; estimated publication date
+  portal INTEGER, publish_est TEXT,                                                -- tracker/portal.py: 1 award from the citizen portal, 2 whole record; estimated publication date
+  asset TEXT, asset_flags TEXT                                                     -- tracker/assets_place.py: asset id (data/asset_aliases.json); fuzzy, other-district, closed
 );
 CREATE INDEX IF NOT EXISTS tenders_office ON tenders(office_id);
 CREATE INDEX IF NOT EXISTS awards_office ON awards(office_id);
@@ -76,7 +77,7 @@ def connect(path=None):
     cols = {r[1] for r in con.execute("PRAGMA table_info(works)")}
     for c, typ in (("attempt", "INTEGER"), ("retender_prev", "TEXT"), ("retender_next", "TEXT"), ("retender_flag", "TEXT"), ("value_current_bdt", "REAL"), ("price_factor", "REAL"),
                    ("quantity", "REAL"), ("quantity_unit", "TEXT"), ("work_type", "TEXT"), ("unit_cost_current_bdt", "REAL"),
-                   ("nature", "TEXT"), ("notes", "TEXT"), ("lottery", "TEXT"), ("portal", "INTEGER"), ("publish_est", "TEXT")):
+                   ("nature", "TEXT"), ("notes", "TEXT"), ("lottery", "TEXT"), ("portal", "INTEGER"), ("publish_est", "TEXT"), ("asset", "TEXT"), ("asset_flags", "TEXT")):
         if c not in cols:                                                          # databases made before re-tender links
             try: con.execute(f"ALTER TABLE works ADD COLUMN {c} {typ}")
             except sqlite3.OperationalError: pass                                  # busy: added by the next build instead

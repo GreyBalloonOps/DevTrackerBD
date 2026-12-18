@@ -280,7 +280,7 @@ def set_flags(con):
     con.execute("UPDATE works SET flags=NULL, flag_share=NULL, notes=NULL, lottery=NULL")
     by_office = defaultdict(list)
     for r in con.execute("""SELECT tender_id, office_id, method, nature, publish_date, development_partner, bids_received, bids_responsive, value_bdt,
-                            plan_estimate_bdt, contractor, contractor_key, award_date, retender_flag, portal FROM works"""):
+                            plan_estimate_bdt, contractor, contractor_key, award_date, retender_flag, portal, asset_flags FROM works"""):
         by_office[r["office_id"]].append(r)
     lot = rules.lottery_excess([{"id": w["tender_id"], "office": w["office_id"], "contractor": w["contractor_key"], "date": w["award_date"],
                                  "n": w["bids_responsive"] or w["bids_received"]}
@@ -309,6 +309,8 @@ def set_flags(con):
             if w["tender_id"] in lot: f.append("lw")
             if w["retender_flag"]: f += w["retender_flag"].split(",")
             if w["tender_id"] in rc: nt.append("rc")             # placed on an RHD road whose chainage origin is uncertain
+            for flag, code in (("fuzzy", "af"), ("other-district", "ax"), ("closed", "ac")):   # asset matches (tracker/assets_place.py)
+                if flag in (w["asset_flags"] or ""): nt.append(code)
             if w["portal"] == 2: nt.append("pt")                 # known only from the citizen portal
             elif w["portal"] == 1: nt.append("pa")               # award from the citizen portal; e-GP's award search does not list it
             elif rules.no_bid_count(w["method"], w["bids_received"], w["contractor"]): nt.append("nb")
@@ -345,6 +347,11 @@ def main(only=None):
             con.executemany(f"INSERT OR REPLACE INTO works ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", [[w.get(c) for c in cols] for w in ws])
         n += len(ws)
     moved = place_rhd(con, G)
+    from . import assets_place                                   # LGED bridges at their chainage, then named assets (ghats, bridges, ports, plants)
+    con.execute("UPDATE works SET asset=NULL, asset_flags=NULL")
+    assets_place.import_segments(con)
+    bridges = assets_place.place_lged_bridges(con)
+    assets = assets_place.place_assets(con, G)
     firms, merged, ambiguous = unify_contractors(con)
     from .prices import load as load_prices, factor as price_factor
     P = load_prices()
@@ -368,6 +375,8 @@ def main(only=None):
     print(f"contract value {round((v[0] or 0) / 1e7):,} crore as signed, {round((v[1] or 0) / 1e7):,} crore in FY {P['label']} prices ({v[2]} priced works without a usable date)")
     print("unit costs:", {f"{r[0]} {r[1]}": r[2] for r in con.execute("SELECT quantity_unit, work_type, count(*) FROM works WHERE unit_cost_current_bdt IS NOT NULL GROUP BY 1, 2")})
     print("RHD works placed on a road stretch, by earlier placement:", moved)
+    print("LGED bridges placed at their chainage:", bridges)
+    print("works placed at a named asset:", assets)
     print("by precision:", dict(con.execute("SELECT precision, count(*) FROM works GROUP BY 1").fetchall()))
 
 if __name__ == "__main__": main(set(sys.argv[1:]) or None)

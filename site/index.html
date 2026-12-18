@@ -231,8 +231,8 @@ button.flag:hover{background:#f3f7f7}
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
-<script>window.TRACKER_VERSION='78c81276ef'</script><!-- set by tracker/export_site.py from a hash of the scripts and data -->
-<script src="data/districts.js?v=78c81276ef"></script>
+<script>window.TRACKER_VERSION='c3c5e7cb6a'</script><!-- set by tracker/export_site.py from a hash of the scripts and data -->
+<script src="data/districts.js?v=c3c5e7cb6a"></script>
 <script>
 /* districts: when data/districts.js lists several, each has its own data folder and ?d=<slug> picks one */
 const EXACT=new Set(['road','rhd_road','lged_bridge','site','asset','asset_office']);   // works shown at a point of their own, not an area centre
@@ -298,7 +298,7 @@ function filterCount(){return (state.dist?1:0)+state.agency.size+state.kind.size
 function renderChips(){
   const n=filterCount();
   $('chips').innerHTML=(DISTRICTS&&DISTRICTS.length>1?`<select class="chip" id="dpick" aria-label="Area">${DISTRICTS.map(x=>`<option value="${esc(x.slug)}" ${x.slug===DSLUG?'selected':''}>${esc(x.name)} · ${num(x.works)}</option>`).join('')}</select>`:'')+
-    (DATA.districts&&DATA.districts.length>1?`<select class="chip" id="distpick" aria-label="District"><option value="">${esc(t('allDistricts'))}</option>${DATA.districts.map(x=>`<option value="${esc(x)}" ${x===state.dist?'selected':''}>${esc(x)} · ${num(WORKS.filter(w=>w.d===x).length)}</option>`).join('')}</select>`:'')+`<button class="chip filter ${n?'on':''}" id="fopen">☰ ${t('filters')}${n?' · '+num(n):''}</button>`+
+    (DATA.districts&&DATA.districts.length>1?`<select class="chip" id="distpick" aria-label="District"><option value="">${esc(t('allDistricts'))}</option>${DATA.districts.map(x=>`<option value="${esc(x)}" ${x===state.dist?'selected':''}>${esc(x)} · ${num(DATA.counts?DATA.counts[x]:WORKS.filter(w=>w.d===x).length)}</option>`).join('')}</select>`:'')+`<button class="chip filter ${n?'on':''}" id="fopen">☰ ${t('filters')}${n?' · '+num(n):''}</button>`+
     `<button class="chip tool" id="iopen">◔ ${t('insights')}</button><button class="chip tool" id="totals" aria-pressed="${state.totals}">৳ ${t('totals')}</button>`+
     (DATA.prices?`<button class="chip tool" id="real" aria-pressed="${state.real}" title="${esc(t('realTip'))}">⇅ ${t('realChip')}</button>`:'')+
     (typeof flagChip==='function'?flagChip():'')+
@@ -484,7 +484,7 @@ function setSheet(p){sheetPos=p;if(mobile())$('sheet').style.transform=`translat
 
 /* ---------- events ---------- */
 $('chips').addEventListener('change',e=>{if(e.target.id==='dpick')location.search='?d='+encodeURIComponent(e.target.value);
-  if(e.target.id==='distpick'){state.dist=e.target.value;if(state.upazila&&DATA.upazilaDistrict&&DATA.upazilaDistrict[state.upazila]!==state.dist)state.upazila='';state.selected=null;update();setSheet('half');
+  if(e.target.id==='distpick'){state.dist=e.target.value;ensureDistrict(state.dist);if(state.upazila&&DATA.upazilaDistrict&&DATA.upazilaDistrict[state.upazila]!==state.dist)state.upazila='';state.selected=null;update();setSheet('half');
     if(mapReady&&current.length){let x0=180,x1=-180,z0=90,z1=-90;for(const w of current){x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);z0=Math.min(z0,w.z);z1=Math.max(z1,w.z)}map.fitBounds([[x0,z0],[x1,z1]],{padding:pad(),maxZoom:11})}}});
 $('chips').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -520,19 +520,48 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeFilters()}});
 const ckey=c=>c?c.toUpperCase().replace(/\bM\/?S\b\.?|MESSRS\.?/g,'').replace(/[^A-Z0-9]+/g,' ').trim():null;
 /* ---------- boot ---------- */
 applyI18n();setSheet('peek');
+/* works.json is an index; each district's works are in their own file (tracker/export_site.py), loaded when needed.
+   By default every district is loaded in parallel; a link with &dist=<district> loads that district first and the rest on demand. */
+const LOADED=new Set();
+function addWorks(list){
+  const d=DATA;
+  for(const w of list){BYID.set(w.id,w);w.vn=w.v;w.en0=w.es;{const dt=w.aw||w.pub;if(d.prices&&dt){w.fy=+dt.slice(0,4)+(+dt.slice(5,7)>=7?1:0);w.pm=w.fy>d.prices.base?1:d.prices.f[w.fy]}}w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase()}
+  WORKS.push(...list);
+}
+function summarise(first){
+  if(!first){if(typeof CIDX!=='undefined')CIDX=null;if(typeof JVIDX!=='undefined')JVIDX=null;if(typeof AREA_CENTERS!=='undefined')AREA_CENTERS=null;if(typeof UCS!=='undefined')UCS=null}   // caches built from WORKS
+  const d=DATA;let x0=180,x1=-180,z0=90,z1=-90,ymin=9999,ymax=0;
+  for(const w of WORKS){x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);z0=Math.min(z0,w.z);z1=Math.max(z1,w.z);if(w.y){ymin=Math.min(ymin,w.y);ymax=Math.max(ymax,w.y)}}
+  const ORDER=['LGED','Roads and Highways','Water Development Board','Education Engineering','Health Engineering','DPHE','PWD','BIWTA','Bridge Authority','Payra Port Authority','BPDB','PGCB','WZPDCL','REB','City Corporation','Pourashava','Upazila Parishad','Zila Parishad'];d.agencies=ORDER.filter(a=>WORKS.some(w=>w.a===a));
+  if(first||!d.bbox)d.bbox=[x0,z0,x1,z1];
+  const full=state.y0<=d.ymin&&state.y1>=d.ymax;d.ymin=Math.min(ymin,d.ymin||9999);d.ymax=Math.max(ymax,d.ymax||0);if(first||full){state.y0=d.ymin;state.y1=d.ymax}
+}
+function loadParts(names){
+  const todo=names.filter(n=>DATA.parts&&DATA.parts[n]&&!LOADED.has(n));
+  todo.forEach(n=>LOADED.add(n));
+  const get=(n,tries)=>fetch(DDIR+DATA.parts[n]+VQ).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+    .catch(e=>{if(tries>0)return get(n,tries-1);LOADED.delete(n);console.warn('could not load',n,e);return null});   // one retry, then carry on without it
+  return Promise.all(todo.map(n=>get(n,1))).then(fs=>{let k=0;for(const f of fs)if(f){addWorks(f.works);k++}return k});
+}
+function ensureDistrict(name){   // the district picker: load what the choice needs, then redraw
+  const need=name?[name]:DATA.districts||[];
+  return loadParts(need).then(n=>{if(n){summarise(false);update()}});
+}
 fetch(DDIR+'works.json'+VQ).then(r=>r.json()).then(d=>{
-  DATA=d;WORKS=d.works;if(DSLUG){const div=d.level==='division';I18N.en.district=d.district+(div?' division':' district');I18N.bn.district=d.district+(div?' বিভাগ':' জেলা');applyI18n()}
-  let x0=180,x1=-180,z0=90,z1=-90,ymin=9999,ymax=0;
-  for(const w of WORKS){BYID.set(w.id,w);w.vn=w.v;w.en0=w.es;{const dt=w.aw||w.pub;if(d.prices&&dt){w.fy=+dt.slice(0,4)+(+dt.slice(5,7)>=7?1:0);w.pm=w.fy>d.prices.base?1:d.prices.f[w.fy]}}w.ck=ckey(w.c);w.hay=[w.t,w.c,w.id,w.u,w.ag,w.p!=null?d.projects[w.p]:'',(w.r||[]).map(r=>r[0]+' '+r[1]).join(' ')].join(' ').toLowerCase();
-    x0=Math.min(x0,w.x);x1=Math.max(x1,w.x);z0=Math.min(z0,w.z);z1=Math.max(z1,w.z);if(w.y){ymin=Math.min(ymin,w.y);ymax=Math.max(ymax,w.y)}}
-  const ORDER=['LGED','Roads and Highways','Water Development Board','Education Engineering','Health Engineering','DPHE','PWD','BIWTA','Bridge Authority','Payra Port Authority','BPDB','PGCB','WZPDCL','REB','City Corporation','Pourashava','Upazila Parishad','Zila Parishad'];d.agencies=ORDER.filter(a=>WORKS.some(w=>w.a===a));d.bbox=[x0,z0,x1,z1];d.ymin=ymin;d.ymax=ymax;state.y0=ymin;state.y1=ymax;
-  update();initMap();
+  DATA=d;WORKS=[];if(DSLUG){const div=d.level==='division';I18N.en.district=d.district+(div?' division':' district');I18N.bn.district=d.district+(div?' বিভাগ':' জেলা');applyI18n()}
+  if(!d.parts){addWorks(d.works||[]);return 0}                          // an older single-file export
+  const want=new URLSearchParams(location.search).get('dist');
+  if(want&&d.parts[want])state.dist=want;
+  return loadParts(state.dist?[state.dist]:d.districts);
+}).then(()=>{
+  summarise(true);update();initMap();
+  if(state.dist&&DATA.parts)setTimeout(()=>loadParts(DATA.districts).then(n=>{if(n){summarise(false);update()}}),1500);   // the rest in the background
 }).catch(e=>{$('body').innerHTML='<div class="empty">Could not load data.</div>';console.error(e)});
 </script>
-<script src="redflags.js?v=78c81276ef"></script>
-<script src="unitcost.js?v=78c81276ef"></script>
-<script src="insights.js?v=78c81276ef"></script>
-<script src="contractors.js?v=78c81276ef"></script>
-<script src="facilities.js?v=78c81276ef"></script>
+<script src="redflags.js?v=c3c5e7cb6a"></script>
+<script src="unitcost.js?v=c3c5e7cb6a"></script>
+<script src="insights.js?v=c3c5e7cb6a"></script>
+<script src="contractors.js?v=c3c5e7cb6a"></script>
+<script src="facilities.js?v=c3c5e7cb6a"></script>
 </body>
 </html>

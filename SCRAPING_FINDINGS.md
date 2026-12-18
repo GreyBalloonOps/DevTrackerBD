@@ -236,3 +236,9 @@ Verified end to end with tender 1387005 (Road ID 419814061, Muradnagar, Cumilla)
 - Result (all offices): 891 works at a named asset (445 from district, 389 from upazila, 57 from an RHD stretch), 339 at their office's asset (155 from district, 184 from upazila), 385 LGED bridges at their chainage (from the middle of the road line). 304 bridge titles have no single chainage, 22 a chainage off the line; 3,254 are on roads without segments yet.
 - Map: RHD stretches amber with a white casing above the LGED lines (`r` on their features in `lines.geojson`); RHD's network as a faint layer under the works (`rhd_network.geojson`, about 30 m simplification, 108 KB) with road-number labels from zoom 10.5; a legend; placement and data notes in English and Bangla.
 - Sizes: works.json 43.1 MB (7.5 MB gzipped), lines.geojson 3.5 MB, rhd_network.geojson 0.1 MB.
+
+## Site data split by district (19 Dec 2026)
+- `works.json` in a data folder is now an index: projects, upazilas, prices, a count per district and `parts`, the file of each district's works (`works-<district>.json`). Project numbers index the index's list.
+- The page loads every district file in parallel by default. A link with `&dist=<District>` loads that district first, shows it, and loads the rest in the background. Choosing a district in the picker loads it if needed. Caches built from the works (contractor and joint-venture indexes, area centres, unit costs) are reset when more works arrive. Each file is fetched with the version query and retried once; a district that still fails is left out rather than blanking the page.
+- Barishal division: largest district file 11.5 MB (Barishal), index 39 KB; the files add up to the same 43 MB as before, so each stays far below GitHub's limit as batches 2 and 3 arrive.
+- Python's local http.server occasionally breaks one of six parallel downloads (ERR_CONTENT_LENGTH_MISMATCH); GitHub Pages does not. The retry covers it.

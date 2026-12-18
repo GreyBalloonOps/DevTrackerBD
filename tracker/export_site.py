@@ -179,8 +179,18 @@ def write_area(folder, name, level, districts, parts, P, G, shapes, fac, today):
             if "p" in w: w["p"] = remap[w["p"]]
         works += ws; lines += ls; idle += [dict(x, d=d) for x in idl]
     units = [(u["name"], d) for d in districts for u in G.upazilas.get(d, [])]
+    # works.json is an index; each district's works are in works-<district>.json, loaded by the page as needed
+    # (one file of the whole division would pass GitHub's 50 MB file limit). Project numbers ("p") index the index's list.
+    by_d = defaultdict(list)
+    for w in works: by_d[w.get("d")].append(w)
+    for f in glob.glob(f"{folder}/works-*.json"): os.remove(f)
+    parts = {}
+    for d in districts:
+        parts[d] = f"works-{slug(d)}.json"
+        dump({"district": d, "works": by_d.get(d, [])}, f"{folder}/{parts[d]}")
     dump({"generated": today, "district": name, "level": level, "districts": districts, "projects": projects,
-          "upazilas": [u for u, _ in units], "upazilaDistrict": {u: d for u, d in units}, "works": works,
+          "upazilas": [u for u, _ in units], "upazilaDistrict": {u: d for u, d in units}, "parts": parts,
+          "counts": {d: len(by_d.get(d, [])) for d in districts},
           "prices": {"base": P["base"], "label": P["label"], "f": {str(y): f for y, f in P["factor"].items()}}}, f"{folder}/works.json")
     dump({"type": "FeatureCollection", "features": lines}, f"{folder}/lines.geojson")
     net = rhd_network(con_global[0], districts, G) if con_global else None
@@ -193,7 +203,8 @@ def write_area(folder, name, level, districts, parts, P, G, shapes, fac, today):
     rows = [[r[0], r[1], r[2], r[3], G.match_unit(r[4], "Barishal") or r[4]] for r in fac["rows"]] if fac and "Barishal" in districts else []
     dump({"source": fac["source"] if fac else None, "fetched": fac.get("fetched") if fac else None, "rows": rows}, f"{folder}/facilities.json")
     value = sum(w.get("v") or 0 for w in works)
-    print(f"{name} ({level}): {len(works):,} works, {round(value / 1e7):,} crore, {len(lines):,} road lines, {os.path.getsize(folder + '/works.json') // 1024:,} KB")
+    big = max(os.path.getsize(f"{folder}/{f}") for f in parts.values())
+    print(f"{name} ({level}): {len(works):,} works, {round(value / 1e7):,} crore, {len(lines):,} road lines; largest works file {big // 1024:,} KB")
     return {"name": name + (" division" if level == "division" else ""), "slug": slug(name + ("-division" if level == "division" else "")), "works": len(works), "value": value}
 
 def stamp(out):

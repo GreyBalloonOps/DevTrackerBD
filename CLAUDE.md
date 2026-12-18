@@ -18,6 +18,6 @@ Several Claude sessions work on this project at once. One session, the **control
 
 ## Project facts
 
-- Repo: `GreyBalloonOps/DevTrackerBD`, branch `main`. GitHub Pages publishes `site/` on every push to `main`.
+- Repo: `GreyBalloonOps/DevTrackerBD`, branch `main`. GitHub Pages republishes the live site on a push to `main` that changes `site/` or the workflow file; other pushes do not touch it.
 - Sources and tested endpoints are in `SCRAPING_FINDINGS.md`. Use `lged.gov.bd` without `www`, and keep request rates slow.
 - Findings are leads to check, not conclusions. Word them that way on the site and in reports.

@@ -9,7 +9,7 @@ Last reviewed by control: 2026-12-18
 | Session | Works in | Owns | Current job | Status |
 |---|---|---|---|---|
 | **Control** | main folder, `main` | `CLAUDE.md`, `COORDINATION.md`, merges, pushes to `main`, starting new sessions | Coordination set up | Active |
-| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Queue item 1 (split works.json by district) done, committed, not pushed; batch 2 (REB) e-GP collection running | Working |
+| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Batch 2 (BREB) done, committed `1dcb683`, not pushed; next: batch 3 (PWD) in timed stretches | Working |
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
 | **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Merged into `main` (`92b5631`). Wiring into `build_works.py` and the site queued with the collector | Idle; group C idle |
@@ -82,7 +82,7 @@ Steps for each agency: (1) find its e-GP department ID and its offices that cove
 |---|---|---|---|---|
 | A1 | Public Works Department (PWD) | Buildings | Government offices, housing, court buildings | Checkpoint: dept 21, 7 offices with tenders, 9,365 tenders; about 9.5 h to collect |
 | A2 | West Zone Power Distribution Company (WZPDCL) | Power distribution | Distributes electricity in Barishal division | Live 2026-12-19 (`d03cb9b`): 159 works |
-| A3 | Bangladesh Rural Electrification Board (BREB) and its Palli Bidyut Samitis | Power distribution | Many small offices; mostly goods (poles, cable, meters, transformers) | Batch 2: 14 offices registered, collecting |
+| A3 | Bangladesh Rural Electrification Board (BREB) and its Palli Bidyut Samitis | Power distribution | Many small offices; mostly goods (poles, cable, meters, transformers) | Live 2026-12-19 (`1dcb683`): 1,916 works in the division, none in Barguna (Barguna PBS has no e-GP office); 239 more in other divisions |
 | A4 | Bangladesh Power Development Board (BPDB) | Power generation | Plants in the division include Bhola | Live 2026-12-19 (`d03cb9b`): 401 works |
 | A5 | Power Grid Company of Bangladesh (PGCB) | Power transmission | Substations and high-voltage lines | Live 2026-12-19 (`d03cb9b`): 150 in the division export, 89 more not placed (regional office) |
 | A6 | Bangladesh Railway | Rail | No railway in Barishal division yet as far as known; check for project offices (Bhanga–Barishal–Payra line) | Not applicable: no office or project covers the division |
@@ -118,3 +118,4 @@ Placing these works on assets (power plants, substations, transmission lines, br
 - 2026-12-19 02:50: Agency batch 1 reviewed and published (`d03cb9b`): 1,633 works in the division export, 668 of them goods. Division now 53,479 works. File split required before batch 2.
 - 2026-12-19 02:55: Items 12 and 13 reviewed and published (`5bc52a0`): 891 works at named assets, 339 at asset offices, 385 LGED bridges at chainage; RHD lines amber with network, labels and legend. Agency batch 2 (BREB) collection running.
 - 2026-12-19 03:00: Works split per district reviewed and published (`71dfd85`). Option for the 149 unplaceable works (list them without a map point, 1–2 hours) left for the user.
+- 2026-12-19 04:15: Agency batch 2 (BREB) reviewed and published (`1dcb683`); division now 55,395 works. Fixed in passing: river keyword "khal" matched inside "Patuakhali" (about 1,500 works mistyped). Batch 3 (PWD) starting.

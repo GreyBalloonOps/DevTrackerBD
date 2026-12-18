@@ -9,7 +9,7 @@ Last reviewed by control: 2026-12-18
 | Session | Works in | Owns | Current job | Status |
 |---|---|---|---|---|
 | **Control** | main folder, `main` | `CLAUDE.md`, `COORDINATION.md`, merges, pushes to `main`, starting new sessions | Coordination set up | Active |
-| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md`, all portal requests, all database writes | Collecting 333 offices from e-GP; then OCDS linking, the project-office test (20 of 718 offices), rebuild, one data commit | Working |
+| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md`, all portal requests, all database writes | Collecting BPPA citizen-portal lists (not e-GP) for the 333 collected offices (175 done at 22:57); then OCDS linking, the project-office test (20 of 718 offices, then all if worth it), rebuild, one data commit (not pushed) | Working |
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
 Files not listed above belong to the control session until assigned.
@@ -40,4 +40,4 @@ Commits on `main` not yet pushed, and branches ready to merge. The control sessi
 
 ## Log
 
-- 2026-12-18: Board created. Two working sessions plus control. Three merged remote branches can be deleted (`claude/keen-pascal-joicqb`, `claude/serene-feynman-oxji02`, `main-0q9fbk`); waiting for user go-ahead.
+- 2026-12-18: Board created. Two working sessions plus control. Three merged remote branches deleted on GitHub at the user's request (`claude/keen-pascal-joicqb`, `claude/serene-feynman-oxji02`, `main-0q9fbk`); each had no commits beyond `main`.

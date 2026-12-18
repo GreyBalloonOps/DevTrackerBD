@@ -112,6 +112,7 @@ def build_office(con, G, o, roads, division_districts):
         contractor = (c and c["awarded_to"]) or (a and a["awarded_to"])
         funds = p.get("budget_and_funds") or " ".join(filter(None, [p.get("budget_type"), p.get("source_of_funds")])) or None
         w = {"tender_id": tid, "office_id": oid, "agency": o["agency"], "agency_type": o["agency_type"], "title": title,
+             "nature": (t and t["nature"]) or (ad and ad.get("nature")) or None,
              "status": status(c and c["work_status"], egp_status), "egp_status": egp_status, "kind": kind(title, bool(rids)),
              "method": method({"procurement_method": p.get("procurement_method"), "type_method": t and t["type_method"]}),
              "contractor": contractor, "contractor_key": ckey(contractor), "contractor_id": (c and c["company_id"]) or p.get("contractor_id"),
@@ -198,35 +199,49 @@ def set_retenders(con, G):
     return len(updates), n_rt, n_ra
 
 def set_flags(con):
-    """Red flags (see scrapers/build_flags.py for the wording): sb single bid, hi/lo price far from the plan,
-    sd 5+ awards to one contractor from one office on one day, dm a contractor with 25%+ of an office's contract value,
-    rt / ra re-tender flags from set_retenders."""
-    con.execute("UPDATE works SET flags=NULL, flag_share=NULL")
+    """Red flags and data notes (wording in scrapers/build_flags.py and site/redflags.js; rule regimes in tracker/rules.py).
+    Flags: sb single bid; esb several tenders but one responsive; hi/lo price far from the plan where no price band applied;
+    sd 5+ awards to one contractor from one office on one day (limited tenders left out: their lotteries run in batches);
+    dm a contractor with 25%+ of an office's contract value; lw more limited-tender lottery wins than chance allows;
+    rt / ra re-tender flags from set_retenders.
+    Notes (not red flags): pe price far from a plan estimate inside a price-band regime (the plan was not the official estimate);
+    nb award page shows no bid count."""
+    from . import rules
+    con.execute("UPDATE works SET flags=NULL, flag_share=NULL, notes=NULL, lottery=NULL")
     by_office = defaultdict(list)
-    for r in con.execute("SELECT tender_id, office_id, method, bids_received, value_bdt, plan_estimate_bdt, contractor_key, award_date, retender_flag FROM works"):
+    for r in con.execute("""SELECT tender_id, office_id, method, nature, publish_date, development_partner, bids_received, bids_responsive, value_bdt,
+                            plan_estimate_bdt, contractor, contractor_key, award_date, retender_flag FROM works"""):
         by_office[r["office_id"]].append(r)
+    lot = rules.lottery_excess([{"id": w["tender_id"], "office": w["office_id"], "contractor": w["contractor_key"], "date": w["award_date"],
+                                 "n": w["bids_responsive"] or w["bids_received"]}
+                                for ws in by_office.values() for w in ws if w["method"] == "LTM" and rules.is_works(w["nature"])])
     updates, count = [], Counter()
     for ws in by_office.values():
         day, val = Counter(), Counter()
         for w in ws:
-            if w["contractor_key"] and w["award_date"]: day[(w["contractor_key"], w["award_date"])] += 1
+            if w["contractor_key"] and w["award_date"] and w["method"] != "LTM": day[(w["contractor_key"], w["award_date"])] += 1
             if w["contractor_key"] and w["value_bdt"]: val[w["contractor_key"]] += w["value_bdt"]
         priced, total = sum(1 for w in ws if w["contractor_key"] and w["value_bdt"]), sum(val.values())
         for w in ws:
-            f = []
+            f, nt = [], []
             if w["bids_received"] == 1 and w["method"] in ("OTM", "LTM"): f.append("sb")
-            if w["value_bdt"] and w["plan_estimate_bdt"]:
-                r = w["value_bdt"] / w["plan_estimate_bdt"]
-                if r > T["hi"]: f.append("hi")
-                elif r < T["lo"]: f.append("lo")
-            if w["award_date"] and day.get((w["contractor_key"], w["award_date"]), 0) >= T["sd"]: f.append("sd")
+            if rules.effective_single(w["method"], w["bids_received"], w["bids_responsive"]): f.append("esb")
+            pc = rules.price_check(w["value_bdt"], w["plan_estimate_bdt"], w["method"], w["nature"], w["publish_date"], w["development_partner"], T["hi"], T["lo"])
+            if pc: (f if pc[0] == "flag" else nt).append(pc[1])
+            if w["award_date"] and w["method"] != "LTM" and day.get((w["contractor_key"], w["award_date"]), 0) >= T["sd"]: f.append("sd")
             share = val[w["contractor_key"]] / total if total and w["contractor_key"] in val else 0
             dm = priced >= T["dm_min"] and share >= T["dm_share"]
             if dm: f.append("dm")
+            if w["tender_id"] in lot: f.append("lw")
             if w["retender_flag"]: f += w["retender_flag"].split(",")
-            if f: updates.append((",".join(f), round(share, 3) if dm else None, w["tender_id"])); count.update(f)
-    con.executemany("UPDATE works SET flags=?, flag_share=? WHERE tender_id=?", updates)
-    return len(updates), dict(count)
+            if rules.no_bid_count(w["method"], w["bids_received"], w["contractor"]): nt.append("nb")
+            if f or nt:
+                lw = lot.get(w["tender_id"])
+                updates.append((",".join(f) or None, round(share, 3) if dm else None, ",".join(nt) or None,
+                                f"{lw[0]},{lw[1]},{lw[2]:.1e}" if lw else None, w["tender_id"]))
+                count.update(f); count.update("note:" + x for x in nt)
+    con.executemany("UPDATE works SET flags=?, flag_share=?, notes=?, lottery=? WHERE tender_id=?", updates)
+    return sum(1 for u in updates if u[0]), dict(count)
 
 def main(only=None):
     con, G = db.connect(), Gazetteer()

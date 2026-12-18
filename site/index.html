@@ -237,7 +237,7 @@ const I18N={
   ongoing:'Ongoing',completed:'Completed',awarded:'Awarded',tendering:'In tender',closed:'Not proceeding',
   road:'Road',bridge:'Bridge / culvert',school:'School',health:'Hospital / clinic',building:'Building',water:'Water / sanitation / drain',river:'River / embankment / canal',market:'Market / ghat',other:'Other',
   works:'works',total:'contract value',more:'Show more',none:'No works match these filters.',back:'‹ Back to list',
-  value:'Contract value',contractor:'Contractor',project_:'Project',funds:'Funding',partner:'Development partner',method:'Method',office:'Office',
+  value:'Contract value',contractor:'Contractor',project_:'Project',funds:'Funding',partner:'Development partner',method:'Method',office:'Office',bids:'Tenders',bidsV:'{n} received, {r} responsive',bidsN:'{n} received',bidsNone:'not shown on the award page',owners:'Beneficial owners',ownersV:'{n} declared (names on the e-GP page)',
   published:'Tender published',awardedOn:'Award notified',signed:'Contract signed',start:'Start',end:'End',expected:'Expected completion',
   location:'Location',roads:'Road',egp:'e-GP status',source:'View on e-GP ↗',id:'Tender ID',
   n_upazila:'Exact site not published. Shown at the centre of the upazila.',n_district:'District-wide work. Shown at the centre of the district.',n_site:'Shown at the coordinates published in the tender.',n_road:'Shown on the road line from LGED\'s road database.',
@@ -248,7 +248,7 @@ const I18N={
   ongoing:'চলমান',completed:'সম্পন্ন',awarded:'কার্যাদেশ প্রদত্ত',tendering:'দরপত্র চলছে',closed:'বাতিল / পুনঃদরপত্র',
   road:'রাস্তা',bridge:'সেতু / কালভার্ট',school:'বিদ্যালয়',health:'হাসপাতাল / ক্লিনিক',building:'ভবন',water:'পানি / স্যানিটেশন / ড্রেন',river:'নদী / বাঁধ / খাল',market:'বাজার / ঘাট',other:'অন্যান্য',
   works:'টি কাজ',total:'চুক্তিমূল্য',more:'আরও দেখুন',none:'এই ফিল্টারে কোনো কাজ পাওয়া যায়নি।',back:'‹ তালিকায় ফিরুন',
-  value:'চুক্তিমূল্য',contractor:'ঠিকাদার',project_:'প্রকল্প',funds:'অর্থায়ন',partner:'উন্নয়ন সহযোগী',method:'পদ্ধতি',office:'দপ্তর',
+  value:'চুক্তিমূল্য',contractor:'ঠিকাদার',project_:'প্রকল্প',funds:'অর্থায়ন',partner:'উন্নয়ন সহযোগী',method:'পদ্ধতি',office:'দপ্তর',bids:'দরপত্র',bidsV:'{n} টি জমা, {r} টি গ্রহণযোগ্য',bidsN:'{n} টি জমা',bidsNone:'কার্যাদেশ পাতায় দেখানো হয়নি',owners:'প্রকৃত মালিক',ownersV:'{n} জন ঘোষিত (নাম ই-জিপি পাতায়)',
   published:'দরপত্র প্রকাশ',awardedOn:'কার্যাদেশের তারিখ',signed:'চুক্তি স্বাক্ষর',start:'শুরু',end:'শেষ',expected:'সম্ভাব্য সমাপ্তি',
   location:'অবস্থান',roads:'রাস্তা',egp:'ই-জিপি অবস্থা',source:'ই-জিপিতে দেখুন ↗',id:'দরপত্র আইডি',
   n_upazila:'সঠিক স্থান প্রকাশিত নয়। উপজেলার কেন্দ্রে দেখানো হয়েছে।',n_district:'জেলাব্যাপী কাজ। জেলার কেন্দ্রে দেখানো হয়েছে।',n_site:'দরপত্রে প্রকাশিত স্থানাঙ্কে দেখানো হয়েছে।',n_road:'এলজিইডির রোড ডাটাবেইজের রাস্তার রেখায় দেখানো হয়েছে।',
@@ -350,7 +350,7 @@ function renderDetail(w){
    ${w.s==='awarded'?`<div class="note">${t('n_awarded')}</div>`:''}
    <dl class="kv">${row('agency',esc(w.ag))}${row('contractor',w.c&&typeof contractorCard==='function'?`<button class="clink" data-con="${esc(w.ck)}">${esc(w.c)}</button>`:esc(w.c))}${row('project_',w.p!=null?esc(DATA.projects[w.p]):'')}${row('funds',esc(w.f))}${row('planEst',w.es?money(w.es)+(w.pf?' · '+esc(w.pf):'')+(w.v?` · ${t('ofPlan')} ${Math.round(w.v/w.es*100)}% ${t('ofPlan2')}`:''):'')}${row('partner',esc(w.dp))}${w.vn&&w.pm&&w.pm!==1?row(state.real?'asSigned':'inToday',money(state.real?w.vn:Math.round(w.vn*w.pm))+' <span style="color:var(--muted)">· '+(state.real?t('fy')+' '+fyLabel(w.fy):priceLabel())+'</span>'):''}${typeof unitRow==='function'?unitRow(w):''}
    ${row('published',dateFmt(w.pub))}${row('awardedOn',dateFmt(w.aw))}${row('signed',dateFmt(w.sg))}${row('start',dateFmt(w.st))}${row('end',dateFmt(w.en))}${row('expected',dateFmt(w.ex))}
-   ${row('roads',roads)}${row('location',esc(w.loc))}${row('office',esc(w.o))}${row('method',esc(w.m))}${row('egp',esc(w.raw))}${row('id',esc(w.id))}</dl>
+   ${row('roads',roads)}${row('location',esc(w.loc))}${row('office',esc(w.o))}${row('method',esc(w.m))}${row('bids',w.br!=null?(w.bs!=null?tf('bidsV',{n:num(w.br),r:num(w.bs)}):tf('bidsN',{n:num(w.br)})):(w.nt&&w.nt.includes('nb')?t('bidsNone'):''))}${row('owners',w.bo?tf('ownersV',{n:num(w.bo)}):'')}${row('egp',esc(w.raw))}${row('id',esc(w.id))}</dl>
    <div class="note" style="background:#eef5f5;color:#24484a">${t('n_'+w.pr)}</div>
    <a class="src" href="${esc(w.url)}" target="_blank" rel="noopener">${t('source')}</a>
    <div class="foot">${foot()}</div></div>`;

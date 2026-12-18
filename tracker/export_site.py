@@ -47,6 +47,8 @@ def simp_geom(g, tol=0.0004, min_pts=4):
 
 def works_of(con, district, road_info, P):
     projects, pidx, works, lines = [], {}, [], []
+    owners = {r[0]: r[1] for r in con.execute("""SELECT a.tender_id, json_array_length(json_extract(a.data, '$.owners')) FROM award_details a JOIN works w USING(tender_id)
+                                                WHERE w.district=? AND a.data LIKE '%"owners"%'""", (district,))}   # number of beneficial owners declared (names not exported)
     for r in con.execute("SELECT w.*, o.office_name FROM works w JOIN offices o USING(office_id) WHERE w.district=? ORDER BY w.value_bdt DESC", (district,)):
         pn = r["project"]
         if pn and pn not in pidx: pidx[pn] = len(projects); projects.append(pn)
@@ -59,6 +61,8 @@ def works_of(con, district, road_info, P):
              "r": [[c, *road_info[c]] for c in rids if c in road_info], "es": r["plan_estimate_bdt"], "pf": r["plan_fy"],
              "x": round(r["lon"], 5), "z": round(r["lat"], 5), "url": r["source_url"],
              "fl": r["flags"].split(",") if r["flags"] else None, "dms": r["flag_share"],
+             "nt": r["notes"].split(",") if r["notes"] else None, "lw": [float(x) for x in r["lottery"].split(",")] if r["lottery"] else None,
+             "na": None if (r["nature"] or "Works").startswith("Works") else r["nature"][0], "bo": owners.get(r["tender_id"]),
              "rp": json.loads(r["retender_prev"]) if r["retender_prev"] else None, "rn": json.loads(r["retender_next"]) if r["retender_next"] else None,
              "rtn": r["attempt"] if (r["attempt"] or 1) >= 2 else None,
              "q": r["quantity"], "qu": r["quantity_unit"], "wt": r["work_type"], "qm": 1 if r["quantity"] and multi_part(r["title"]) else None}

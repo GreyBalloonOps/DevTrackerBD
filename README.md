@@ -12,7 +12,20 @@ The site is the `site/` folder: a static page (MapLibre GL, OpenFreeMap tiles) t
 All data is compiled from public pages and may contain errors from the sources or from matching. Check the linked e-GP page before relying on any figure. See `SCRAPING_FINDINGS.md` for methods, quirks and known gaps.
 
 ## Red flags
-`scrapers/build_flags.py` tags works with warning signs used in procurement monitoring (single bid, many awards to one contractor from one office on one day, a contractor holding 25%+ of an office's contract value, price over twice or under half the planned estimate, a work on its third tender or later, a plan package awarded again) and lists plan packages that were never tendered. Re-tenders are linked from e-GP's own re-tender record where it exists and by matching office, plan package and title otherwise (`tracker/retender.py`); each work's detail card links to its earlier and later attempts. The site shows them under the ⚑ Red flags chip, in each work's detail card and in Insights. They are leads to check, not findings; each has innocent explanations.
+Flags are set in `tracker/build_works.py` (national database) and `scrapers/build_flags.py` (first pipeline); checks that depend on the procurement rules in force are in `tracker/rules.py`. They tag works with warning signs used in procurement monitoring:
+- single bid on an open or limited tender, and "one responsive bid" (several tenders, all but one rejected);
+- a contractor winning more limited-tender lotteries at one office in one year than a fair draw allows, even assuming it entered every one (probability under 1 in 1,000);
+- 5+ awards to one contractor from one office on one day (open tenders only: limited-tender lotteries are drawn in batches);
+- a contractor holding 25%+ of an office's contract value;
+- price over twice or under half the plan estimate, only where no legal price band applied;
+- a work on its third tender or later, and a plan package awarded again; plan packages never tendered are listed separately.
+
+The rules matter because prices are fixed by law much of the time: limited tenders for works must be within 5% of a published estimate, with ties drawn by lottery (Public Procurement Act 2006, section 32(1)(a)(iii), since 2009), and open tenders for national works had to be within 10% from December 2016 until the Public Procurement Rules 2025 took effect on 28 September 2025. So prices at exactly 95% or 90% of the estimate are expected, not suspicious, and a price far from the plan estimate inside those periods means the plan figure was not the official estimate. Those cases are shown as a data note, not a flag. A second data note marks awards whose e-GP page shows no bid count (nearly all 2026 awards), which therefore cannot be checked for single bids.
+
+Re-tenders are linked from e-GP's own re-tender record where it exists and by matching office, plan package and title otherwise (`tracker/retender.py`); each work's detail card links to its earlier and later attempts. The site shows flags under the ⚑ Red flags chip, in each work's detail card and in Insights. They are leads to check, not findings; each has innocent explanations. `DUE_DILIGENCE.md` sets the tracker against the law, published research and other public datasets.
+
+## Beneficial owners
+Award pages under the Public Procurement Rules 2025 list the winning firm's beneficial owners (nearly every 2026 award). `tracker/owners.py` reads them from the saved pages into the local database. Owner names are personal data and are not exported; the site shows only how many owners were declared and links to the e-GP page.
 
 ## Inflation-adjusted values and unit costs
 The ⇅ Inflation-adjusted chip shows every contract value in the prices of the latest fiscal year (FY 2025-26), so works from different years can be compared. Values are scaled by the national consumer price index of the fiscal year (July to June) of award: `data/price_index.json`, from the IMF World Economic Outlook, which takes it from the Bangladesh Bureau of Statistics. `tracker/prices.py` does the conversion; the national database stores it as `value_current_bdt`. The CPI tracks consumer prices, not construction costs, which can move differently.

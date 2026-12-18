@@ -141,6 +141,9 @@ def award_detail(tender_id, pkg_lot_id):
                fetch=lambda: request(f"/resources/common/ViewAwardedContracts.jsp?pkgLotId={pkg_lot_id}&tenderid={tender_id}", timeout=90))
     if "Contract Price" not in s: return None
     d = _fields(s, AWARD_FIELDS, {"tender_id": tender_id, "pkg_lot_id": pkg_lot_id})
+    from .owners import parse as owners          # beneficial owners (award pages under PPR 2025); names stay in the local database
+    bo = owners(s)
+    if bo and bo["owners"]: d["owners"], d["owner_company"] = bo["owners"], bo["company"]
     m = re.match(r"([\d.,]+)\s*\((\w+)\)", d.get("contract_price_raw", ""))
     if m: d["contract_price"], d["currency"] = float(m.group(1).replace(",", "")), m.group(2)
     return d

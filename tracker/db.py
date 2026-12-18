@@ -54,7 +54,9 @@ CREATE TABLE IF NOT EXISTS works (
   in_tender_list INTEGER, value_mismatch INTEGER, source_url TEXT,
   attempt INTEGER, retender_prev TEXT, retender_next TEXT, retender_flag TEXT,   -- tracker/retender.py
   value_current_bdt REAL, price_factor REAL,                                       -- tracker/prices.py: value in the base fiscal year's prices
-  quantity REAL, quantity_unit TEXT, work_type TEXT, unit_cost_current_bdt REAL    -- tracker/unitcost.py: km of road or m of bridge; cost per unit, inflation-adjusted
+  quantity REAL, quantity_unit TEXT, work_type TEXT, unit_cost_current_bdt REAL,   -- tracker/unitcost.py: km of road or m of bridge; cost per unit, inflation-adjusted
+  nature TEXT,                                                                     -- Works / Goods / Services, from the tender or award page
+  notes TEXT, lottery TEXT                                                         -- tracker/rules.py: data notes; lottery wins,expected,p
 );
 CREATE INDEX IF NOT EXISTS tenders_office ON tenders(office_id);
 CREATE INDEX IF NOT EXISTS awards_office ON awards(office_id);
@@ -72,7 +74,8 @@ def connect(path=None):
     con.executescript("PRAGMA journal_mode=WAL;" + SCHEMA)
     cols = {r[1] for r in con.execute("PRAGMA table_info(works)")}
     for c, typ in (("attempt", "INTEGER"), ("retender_prev", "TEXT"), ("retender_next", "TEXT"), ("retender_flag", "TEXT"), ("value_current_bdt", "REAL"), ("price_factor", "REAL"),
-                   ("quantity", "REAL"), ("quantity_unit", "TEXT"), ("work_type", "TEXT"), ("unit_cost_current_bdt", "REAL")):
+                   ("quantity", "REAL"), ("quantity_unit", "TEXT"), ("work_type", "TEXT"), ("unit_cost_current_bdt", "REAL"),
+                   ("nature", "TEXT"), ("notes", "TEXT"), ("lottery", "TEXT")):
         if c not in cols:                                                          # databases made before re-tender links
             try: con.execute(f"ALTER TABLE works ADD COLUMN {c} {typ}")
             except sqlite3.OperationalError: pass                                  # busy: added by the next build instead

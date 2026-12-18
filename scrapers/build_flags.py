@@ -5,13 +5,21 @@ Adds "fl" (a list of flag codes) to each work in site/data/works.json and writes
 update.py does this. Reads data/barishal_app_packages.json and data/barishal_app_links.json (from link_app.py).
 
 Flags are leads to check, not findings. Each one has an innocent explanation as well (see the site's wording).
+Checks that depend on the procurement rules in force (price bands, lotteries) are in tracker/rules.py.
   sb  single bid on an open (OTM) or limited (LTM) tender
-  hi  contract price more than twice the planned estimate (often a typo in the plan or the award)
-  lo  contract price less than half the planned estimate
-  sd  the same contractor got 5 or more awards from the same office on the same day
+  esb several tenders received but only one found responsive
+  hi  contract price more than twice the planned estimate, where no price band applied
+  lo  contract price less than half the planned estimate, where no price band applied
+  sd  the same contractor got 5 or more awards from the same office on the same day (limited tenders left out: their lotteries run in batches)
   dm  the contractor holds 25% or more of an office's contract value (offices with 20+ priced contracts)
+  lw  more limited-tender lottery wins at one office in one year than chance allows, even if the contractor entered every lottery
   rt  re-tendered: the latest attempt at a work on its 3rd attempt or later (see tracker/retender.py)
   ra  awarded again: a works contract for an annual-plan package that was already awarded
+Data notes ("nt"), not red flags:
+  pe  price more than twice or under half the plan estimate inside a price-band regime: the plan estimate cannot have been the official one
+  nb  the award page shows no bid count
+Also adds "na" (G/S/P for goods, services, physical services; works have none) and "bo" (number of beneficial owners declared,
+from data/tracker.sqlite when it exists; names are not exported).
 
 Re-tender links come from e-GP's own "Re-Tendered ID" where it exists and from title matching otherwise (tracker/retender.py).
 Each linked work gets "rp" (earlier attempt ids), "rn" (later attempt ids) and "rtn" (attempt number, 2 or more).
@@ -26,17 +34,26 @@ d = json.load(open(WORKS))
 W = d["works"]
 ckey = lambda c: re.sub(r"[^A-Z0-9]+", " ", re.sub(r"\bM/?S\b\.?|MESSRS\.?", "", (c or "").upper())).strip() or None   # same as the site's ckey
 
-flags = defaultdict(list)
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from tracker import rules
+load = lambda p: json.load(open(p)) if os.path.exists(p) else []
+nature = {t["tender_id"]: t["nature"] for f in ("data/barishal_tenders_raw.json", "data/barishal_lgd_tenders.json") for t in load(f)}
+for f in ("data/barishal_award_details.json", "data/barishal_lgd_award_details.json"):
+    for a in load(f): nature.setdefault(a["tender_id"], a.get("nature"))
+flags, notes = defaultdict(list), defaultdict(list)
 for w in W:
+    for k in ("na", "nt", "lw", "bo"): w.pop(k, None)
+    nat = nature.get(w["id"])
+    if not rules.is_works(nat): w["na"] = nat[0]
     if w.get("br") == 1 and w.get("m") in ("OTM", "LTM"): flags[w["id"]].append("sb")
-    if w.get("v") and w.get("es"):
-        r = w["v"] / w["es"]
-        if r > T["hi"]: flags[w["id"]].append("hi")
-        elif r < T["lo"]: flags[w["id"]].append("lo")
+    if rules.effective_single(w.get("m"), w.get("br"), w.get("bs")): flags[w["id"]].append("esb")
+    pc = rules.price_check(w.get("v"), w.get("es"), w.get("m"), nat, w.get("pub"), w.get("dp"), T["hi"], T["lo"])
+    if pc: (flags if pc[0] == "flag" else notes)[w["id"]].append(pc[1])
+    if rules.no_bid_count(w.get("m"), w.get("br"), w.get("c")): notes[w["id"]].append("nb")
 
 day = defaultdict(list)
 for w in W:
-    if w.get("c") and w.get("aw") and w.get("o"): day[(w["o"], ckey(w["c"]), w["aw"])].append(w["id"])
+    if w.get("c") and w.get("aw") and w.get("o") and w.get("m") != "LTM": day[(w["o"], ckey(w["c"]), w["aw"])].append(w["id"])
 for ids in day.values():
     if len(ids) >= T["sd"]:
         for i in ids: flags[i].append("sd")
@@ -54,16 +71,22 @@ for o, c in office_v.items():
 for w in W:
     s = dominant.get((w.get("o"), ckey(w.get("c"))))
     if s: flags[w["id"]].append("dm"); w["dms"] = s
+lot = rules.lottery_excess([{"id": w["id"], "office": w.get("o"), "contractor": ckey(w.get("c")), "date": w.get("aw"), "n": w.get("bs") or w.get("br")}
+                            for w in W if w.get("m") == "LTM" and not w.get("na")])
+for i, (k, e, p) in lot.items(): flags[i].append("lw")
+for w in W:
+    if w["id"] in lot: w["lw"] = [lot[w["id"]][0], lot[w["id"]][1], float(f"{lot[w['id']][2]:.1e}")]
+if os.path.exists("data/tracker.sqlite"):       # beneficial owners declared (count only), from the national database
+    import sqlite3
+    _c = sqlite3.connect("data/tracker.sqlite")
+    _bo = dict(_c.execute("SELECT tender_id, json_array_length(json_extract(data, '$.owners')) FROM award_details WHERE data LIKE '%\"owners\"%'").fetchall())
+    for w in W:
+        if w["id"] in _bo: w["bo"] = _bo[w["id"]]
 
 # ---- re-tenders: link attempts at the same work (tracker/retender.py) ----
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from tracker.retender import link, egp_check, FLAG_FROM
 from tracker.places import Gazetteer
 G = Gazetteer()
-load = lambda p: json.load(open(p)) if os.path.exists(p) else []
-nature = {t["tender_id"]: t["nature"] for f in ("data/barishal_tenders_raw.json", "data/barishal_lgd_tenders.json") for t in load(f)}
-for f in ("data/barishal_award_details.json", "data/barishal_lgd_award_details.json"):
-    for a in load(f): nature.setdefault(a["tender_id"], a.get("nature"))
 egp_prev = {t["tender_id"]: t["retendered_id"] for f in ("data/barishal_tender_details.json", "data/barishal_lgd_tender_details.json")
             for t in load(f) if (t.get("retendered_id") or "").strip().isdigit() and t["retendered_id"].strip() != "0"}
 pk = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())
@@ -87,6 +110,7 @@ check = egp_check(items, R)
 for w in W:
     w.pop("fl", None)
     if w["id"] in flags: w["fl"] = flags[w["id"]]
+    if w["id"] in notes: w["nt"] = notes[w["id"]]
 
 # ---- plan packages never tendered: open or limited tender method, financial year ended at least 6 months ago ----
 plans_path, links_path = "data/barishal_app_packages.json", "data/barishal_app_links.json"
@@ -132,7 +156,7 @@ d["prices"] = {"base": _P["base"], "label": _P["label"], "f": {str(y): f for y, 
 json.dump(d, open(WORKS, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump({"generated": datetime.date.today().isoformat(), "thresholds": T, "idle_plans": idle},
           open("site/data/flags.json", "w"), ensure_ascii=False, separators=(",", ":"))
-c = Counter(f for fl in flags.values() for f in fl)
+c = Counter(f for fl in flags.values() for f in fl); c.update("note:" + x for nt in notes.values() for x in nt)
 print(f"flagged works {len(flags)} of {len(W)}:", dict(c), "| works with 2+ flags", sum(len(f) >= 2 for f in flags.values()))
 print(f"re-tenders: {sum(r['attempt'] >= 2 for r in R.values())} works on attempt 2+, {sum(r['rt'] for r in R.values())} flagged (latest round, attempt {FLAG_FROM}+), "
       f"max attempt {max(r['attempt'] for r in R.values())}, awarded again {sum(r['ra'] for r in R.values())}"

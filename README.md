@@ -10,6 +10,7 @@ The site is the `site/` folder: a static page (MapLibre GL, OpenFreeMap tiles) t
 - e-GP, the national e-procurement system: https://www.eprocure.gov.bd (tenders, awards, eCMS contract records, annual procurement plans)
 - BPPA citizen portal, a copy of e-GP's records: https://citizen.bppa.gov.bd (limited tenders e-GP shows no public page for, and contracts its award search does not list; `tracker/portal.py`). Its last copy is from 20 July 2026. Works known only from it, or whose award comes from it, carry a data note and link to the portal.
 - LGED road database (RSDMS) and GIS portal (road geometry, schools, health, markets, shelters)
+- Roads and Highways Department GIS: https://gis.rhd.gov.bd (RHD road lines with chainage, read only; `tracker/rhd_gis.py`). RHD works are placed on the stretch of road their tender title names (`tracker/rhd_match.py`, method and limits in `docs/rhd_gis.md`). The server states no licence.
 - Boundaries and 2022 population: Bangladesh Bureau of Statistics via HDX (CC BY-IGO)
 
 All data is compiled from public pages and may contain errors from the sources or from matching. Check the linked e-GP page before relying on any figure. See `SCRAPING_FINDINGS.md` for methods, quirks and known gaps.

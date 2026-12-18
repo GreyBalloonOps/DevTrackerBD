@@ -6,16 +6,16 @@ const RSTR={
   rf_sb:'Single bid',rf_sb_why:'Only one bid was received on an open or limited tender. It can mean a small market or little interest, but it is also a common sign that competition was restricted.',
   rf_sd:'Many awards on one day',rf_sd_why:'This contractor got 5 or more awards from the same office on the same day. Tie-breaks among identical bids can cause this, and so can a large job split into smaller packages.',
   rf_dm:'Dominant contractor',rf_dm_why:'This contractor holds {p}% of the contract value awarded by this office (offices with at least 20 priced contracts).',
-  rf_hi:'Price over twice the plan',rf_hi_why:'The contract price is more than twice the estimate in the annual procurement plan. Often a typo in the plan or the award, or a package that grew. Check the e-GP page.',
-  rf_lo:'Price under half the plan',rf_lo_why:'The contract price is less than half the planned estimate. Often a typo or a package split into parts. Very low prices can also mean work that is hard to finish.',
+  rf_hi:'Price over twice the plan',rf_hi_why:'The contract price is more than twice the estimate in the annual procurement plan. Often a typo in the plan or the award, or a package that grew. The plan estimate is not the official estimate set at tender time, which e-GP does not publish. Check the e-GP page.',
+  rf_lo:'Price under half the plan',rf_lo_why:'The contract price is less than half the planned estimate. Often a typo or a package split into parts. Very low prices can also mean work that is hard to finish. The plan estimate is not the official estimate set at tender time.',
   rf_box:'Red flags',rf_boxNote:'A red flag is a lead to check, not proof of wrongdoing.',
   rf_sum:'Red flags',rf_sumSub:'Works that match a warning sign used in procurement monitoring. Tap a row to show those works on the map.',
   rf_sumStat:'{n} of {m} works ({p}%) have at least one red flag, worth {v}. {k} have two or more.',
   rf_two:'Works with two or more flags',
-  rf_price:'Prices set at a fixed share of the estimate',rf_priceSub:'Contract price compared with the estimate in the annual procurement plan.',
+  rf_price:'Prices set at a fixed share of the estimate',rf_priceSub:'Contract price compared with the estimate in the annual procurement plan. The official estimate set at tender time, which the rules refer to, is not published, so a price can differ from the plan for ordinary reasons.',
   rf_priceStat:'{p}% of contracts with a planned estimate are priced at exactly 90%, 95% or 100% of it.',
   rf_at95:'Exactly 95%',rf_at90:'Exactly 90%',rf_at100:'Exactly 100%',rf_other:'Any other price',rf_medBids:'median {n} bids',
-  rf_priceNote:'When many bidders quote the same price, the winner is decided by a tie-break, not by price. Contracts at exactly 100% of the estimate with a single bid ({n} here) had no price competition at all.',
+  rf_priceNote:'These clusters follow from the procurement rules. Limited tenders for works must quote within 5% of the official estimate (Public Procurement Act, section 19(1A), since 2010), and ties are decided by lottery, so most bidders quote the 95% floor. Open tenders for national works had a 10% band from 2016, which made 90% the floor; the Public Procurement Rules 2025 removed it for tenders from 28 September 2025, and open-tender prices have spread out since. Contracts at exactly 100% of the estimate with a single bid ({n} here) had no price competition at all.',
   rf_idle:'Planned but never tendered',rf_idleSub:'Open and limited-tender packages in annual procurement plans whose financial year ended at least six months ago, with no matching tender found.',
   rf_idleStat:'{n} packages planned at {v} have no tender on record.',
   rf_idleNote:'A missing match can also mean the tender used a different package number, came from another office, or was not on e-GP. Treat these as leads.',
@@ -31,16 +31,16 @@ const RSTR={
   rf_sb:'একক দরপত্র',rf_sb_why:'উন্মুক্ত বা সীমিত দরপত্রে মাত্র একটি দরপত্র জমা পড়েছে। ছোট বাজার বা কম আগ্রহের কারণে এমন হতে পারে, তবে এটি প্রতিযোগিতা সীমিত হওয়ারও একটি পরিচিত লক্ষণ।',
   rf_sd:'একই দিনে অনেক কার্যাদেশ',rf_sd_why:'এই ঠিকাদার একই অফিস থেকে একই দিনে ৫ বা ততোধিক কার্যাদেশ পেয়েছেন। একই দরের দরপত্রের মধ্যে নিষ্পত্তি, অথবা বড় কাজকে ছোট প্যাকেজে ভাগ করার কারণে এমন হতে পারে।',
   rf_dm:'প্রভাবশালী ঠিকাদার',rf_dm_why:'এই অফিসের দেওয়া চুক্তিমূল্যের {p}% এই ঠিকাদারের হাতে (অন্তত ২০টি মূল্যসহ চুক্তি থাকা অফিস)।',
-  rf_hi:'পরিকল্পনার দ্বিগুণের বেশি দাম',rf_hi_why:'চুক্তিমূল্য বার্ষিক ক্রয় পরিকল্পনার প্রাক্কলনের দ্বিগুণের বেশি। প্রায়ই পরিকল্পনা বা কার্যাদেশে টাইপের ভুল, অথবা প্যাকেজ বড় হয়েছে। ই-জিপি পাতা দেখুন।',
-  rf_lo:'পরিকল্পনার অর্ধেকের কম দাম',rf_lo_why:'চুক্তিমূল্য পরিকল্পিত প্রাক্কলনের অর্ধেকের কম। প্রায়ই টাইপের ভুল বা প্যাকেজ ভাগ হওয়ার কারণে। খুব কম দাম কাজ শেষ করা কঠিন হওয়ারও ইঙ্গিত হতে পারে।',
+  rf_hi:'পরিকল্পনার দ্বিগুণের বেশি দাম',rf_hi_why:'চুক্তিমূল্য বার্ষিক ক্রয় পরিকল্পনার প্রাক্কলনের দ্বিগুণের বেশি। প্রায়ই পরিকল্পনা বা কার্যাদেশে টাইপের ভুল, অথবা প্যাকেজ বড় হয়েছে। পরিকল্পনার প্রাক্কলন দরপত্রের সময়ের দাপ্তরিক প্রাক্কলন নয়, যা ই-জিপি প্রকাশ করে না। ই-জিপি পাতা দেখুন।',
+  rf_lo:'পরিকল্পনার অর্ধেকের কম দাম',rf_lo_why:'চুক্তিমূল্য পরিকল্পিত প্রাক্কলনের অর্ধেকের কম। প্রায়ই টাইপের ভুল বা প্যাকেজ ভাগ হওয়ার কারণে। খুব কম দাম কাজ শেষ করা কঠিন হওয়ারও ইঙ্গিত হতে পারে। পরিকল্পনার প্রাক্কলন দরপত্রের সময়ের দাপ্তরিক প্রাক্কলন নয়।',
   rf_box:'সতর্ক সংকেত',rf_boxNote:'সতর্ক সংকেত যাচাইয়ের সূত্র, অনিয়মের প্রমাণ নয়।',
   rf_sum:'সতর্ক সংকেত',rf_sumSub:'ক্রয় তদারকিতে ব্যবহৃত সতর্ক লক্ষণের সাথে মেলে এমন কাজ। ম্যাপে দেখতে সারিতে চাপুন।',
   rf_sumStat:'{m} টি কাজের মধ্যে {n} টিতে ({p}%) অন্তত একটি সতর্ক সংকেত আছে, মূল্য {v}। {k} টিতে দুই বা ততোধিক।',
   rf_two:'দুই বা ততোধিক সংকেতযুক্ত কাজ',
-  rf_price:'প্রাক্কলনের নির্দিষ্ট অংশে দাম',rf_priceSub:'বার্ষিক ক্রয় পরিকল্পনার প্রাক্কলনের তুলনায় চুক্তিমূল্য।',
+  rf_price:'প্রাক্কলনের নির্দিষ্ট অংশে দাম',rf_priceSub:'বার্ষিক ক্রয় পরিকল্পনার প্রাক্কলনের তুলনায় চুক্তিমূল্য। বিধিতে উল্লিখিত দরপত্রের সময়ের দাপ্তরিক প্রাক্কলন প্রকাশিত নয়, তাই সাধারণ কারণেও দাম পরিকল্পনা থেকে ভিন্ন হতে পারে।',
   rf_priceStat:'পরিকল্পিত প্রাক্কলন জানা চুক্তির {p}% এর দাম প্রাক্কলনের ঠিক ৯০%, ৯৫% বা ১০০%।',
   rf_at95:'ঠিক ৯৫%',rf_at90:'ঠিক ৯০%',rf_at100:'ঠিক ১০০%',rf_other:'অন্য যেকোনো দাম',rf_medBids:'মধ্যম {n} টি দরপত্র',
-  rf_priceNote:'অনেক দরদাতা একই দাম দিলে বিজয়ী দামের ভিত্তিতে নয়, অন্য উপায়ে নির্ধারিত হয়। একক দরপত্রে প্রাক্কলনের ঠিক ১০০% দামের চুক্তিতে ({n} টি) কোনো দামের প্রতিযোগিতাই হয়নি।',
+  rf_priceNote:'এই গুচ্ছগুলো ক্রয় বিধির ফল। সীমিত দরপত্রে কার্যের দর দাপ্তরিক প্রাক্কলনের ৫% এর মধ্যে হতে হয় (পাবলিক প্রকিউরমেন্ট আইন, ধারা ১৯(১ক), ২০১০ থেকে), আর সমান দরে লটারি হয়, তাই অধিকাংশ দরদাতা ৯৫% দেন। জাতীয় কার্যের উন্মুক্ত দরপত্রে ২০১৬ থেকে ১০% সীমা ছিল, তাই ৯০% ছিল সর্বনিম্ন; পাবলিক প্রকিউরমেন্ট বিধিমালা ২০২৫ ২৮ সেপ্টেম্বর ২০২৫ থেকে এই সীমা তুলে দিয়েছে, এরপর উন্মুক্ত দরপত্রের দাম ছড়িয়ে পড়েছে। একক দরপত্রে প্রাক্কলনের ঠিক ১০০% দামের চুক্তিতে ({n} টি) কোনো দামের প্রতিযোগিতাই হয়নি।',
   rf_idle:'পরিকল্পিত, কিন্তু দরপত্র হয়নি',rf_idleSub:'বার্ষিক ক্রয় পরিকল্পনার উন্মুক্ত ও সীমিত দরপত্রের প্যাকেজ, যাদের অর্থবছর অন্তত ছয় মাস আগে শেষ হয়েছে, কিন্তু মিলে যাওয়া দরপত্র পাওয়া যায়নি।',
   rf_idleStat:'{v} প্রাক্কলিত {n} টি প্যাকেজের কোনো দরপত্রের রেকর্ড নেই।',
   rf_idleNote:'মিল না পাওয়ার অর্থ এটাও হতে পারে যে দরপত্রে ভিন্ন প্যাকেজ নম্বর ছিল, অন্য অফিস থেকে এসেছে, বা ই-জিপিতে ছিল না। এগুলো যাচাইয়ের সূত্র।',
@@ -100,7 +100,7 @@ function redFlagCards(L){
   const full1=g100.filter(w=>w.br===1).length;
   // plans never tendered, filtered by agency and year range
   loadIdle();
-  const idle=IDLE?IDLE.filter(p=>(!state.agency.size||state.agency.has(p.a))&&(()=>{const y=+p.fy.slice(0,4)+1;return y>=state.y0&&y<=state.y1})()):null;
+  const idle=IDLE?IDLE.filter(p=>(!state.dist||!p.d||p.d===state.dist)&&(!state.agency.size||state.agency.has(p.a))&&(()=>{const y=+p.fy.slice(0,4)+1;return y>=state.y0&&y<=state.y1})()):null;
   const idleHtml=!idle?`<p class="sub">${t('rf_loading')}</p>`:!idle.length?`<div class="sub">${t('i_none')}</div>`:
     `<p class="stat">${tf('rf_idleStat',{n:`<b>${num(idle.length)}</b>`,v:money(idle.reduce((a,p)=>a+(p.es||0),0))})}</p>
      ${barRows(groupBy(idle.map(p=>({...p,v:p.es})),p=>p.a).sort((a,b)=>b.v-a.v),{label:g=>t('a_'+g.key).split(' (')[0],unit:t('rf_pkgs')})}

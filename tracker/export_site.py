@@ -96,14 +96,49 @@ def idle_plans(con, G, district):
                     "t": p["description"][:220], "es": p["estimated_cost_bdt"], "m": p["method"], "pj": p["project"]})
     return sorted(out, key=lambda p: -(p["es"] or 0))
 
+def write_area(folder, name, level, districts, parts, P, G, shapes, fac, today):
+    """One data folder for a district or a whole division. parts: [(district, projects, works, lines, idle)]."""
+    os.makedirs(folder, exist_ok=True)
+    projects, pidx, works, lines, idle = [], {}, [], [], []
+    for d, pr, ws, ls, idl in parts:
+        remap = {}
+        for i, pn in enumerate(pr):
+            if pn not in pidx: pidx[pn] = len(projects); projects.append(pn)
+            remap[i] = pidx[pn]
+        for w in ws:
+            if "p" in w: w["p"] = remap[w["p"]]
+        works += ws; lines += ls; idle += [dict(x, d=d) for x in idl]
+    units = [(u["name"], d) for d in districts for u in G.upazilas.get(d, [])]
+    dump({"generated": today, "district": name, "level": level, "districts": districts, "projects": projects,
+          "upazilas": [u for u, _ in units], "upazilaDistrict": {u: d for u, d in units}, "works": works,
+          "prices": {"base": P["base"], "label": P["label"], "f": {str(y): f for y, f in P["factor"].items()}}}, f"{folder}/works.json")
+    dump({"type": "FeatureCollection", "features": lines}, f"{folder}/lines.geojson")
+    dump({"generated": today, "idle_plans": sorted(idle, key=lambda p: -(p["es"] or 0))}, f"{folder}/flags.json")
+    dump({"year": 2022, "source": "BBS Population and Housing Census 2022 figures as published on HDX (cod-ps-bgd)",
+          "upazilas": {u["name"]: {"pop": u["pop"]} for d in districts for u in G.upazilas.get(d, []) if u["pop"]}}, f"{folder}/population.json")
+    feats = [f for d in districts for f in shapes.get(d, [])]
+    if feats: dump({"type": "FeatureCollection", "features": feats}, f"{folder}/areas.geojson")
+    rows = [[r[0], r[1], r[2], r[3], G.match_unit(r[4], "Barishal") or r[4]] for r in fac["rows"]] if fac and "Barishal" in districts else []
+    dump({"source": fac["source"] if fac else None, "fetched": fac.get("fetched") if fac else None, "rows": rows}, f"{folder}/facilities.json")
+    value = sum(w.get("v") or 0 for w in works)
+    print(f"{name} ({level}): {len(works):,} works, {round(value / 1e7):,} crore, {len(lines):,} road lines, {os.path.getsize(folder + '/works.json') // 1024:,} KB")
+    return {"name": name + (" division" if level == "division" else ""), "slug": slug(name + ("-division" if level == "division" else "")), "works": len(works), "value": value}
+
 def main(argv):
+    """--division Barishal   one folder with every district of the division (the site's district filter picks one)
+       --district Bhola      one folder for one district
+       --out site            write into the repository's site/ folder (for publishing); default preview/site"""
     out = argv[argv.index("--out") + 1] if "--out" in argv else "preview/site"
     con, G, P = db.connect(), Gazetteer(), load_prices()
-    if "--division" in argv: districts = [d for d, v in G.division.items() if v == argv[argv.index("--division") + 1]]
-    elif "--district" in argv: districts = [argv[argv.index("--district") + 1]]
+    if "--division" in argv:
+        name = argv[argv.index("--division") + 1]; level = "division"
+        districts = sorted((d for d, v in G.division.items() if v == name), key=lambda d: (d != name, d))
+    elif "--district" in argv:
+        name = argv[argv.index("--district") + 1]; level = "district"; districts = [name]
     else: raise SystemExit(__doc__)
     os.makedirs(f"{out}/data", exist_ok=True)
-    for f in glob.glob("site/*.html") + glob.glob("site/*.js"): shutil.copy(f, out)
+    if os.path.abspath(out) != os.path.abspath("site"):
+        for f in glob.glob("site/*.html") + glob.glob("site/*.js"): shutil.copy(f, out)
     road_info = {r["road_code"]: [r["name"], r["type"], r["length_km"]] for r in con.execute("SELECT road_code, name, type, length_km FROM roads")}
     shapes = defaultdict(list)
     if os.path.exists("data/boundaries/hdx/bgd_admin3.geojson"):
@@ -113,26 +148,15 @@ def main(argv):
                 shapes[p["adm2_name"]].append({"type": "Feature", "properties": {"u": p["adm3_name"], "d": p["adm2_name"], "area_sqkm": round(p["area_sqkm"], 1)},
                                                "geometry": simp_geom(f["geometry"])})
     else: print("no boundary file here: upazila shapes left out")
-    fac = json.load(open("site/data/facilities.json")) if os.path.exists("site/data/facilities.json") else None
-    today, index = datetime.date.today().isoformat(), []
-    for d in sorted(districts, key=lambda d: (d != "Barishal", d)):
+    src = "data/sources/facilities_barishal.json" if os.path.exists("data/sources/facilities_barishal.json") else "site/data/facilities.json"
+    fac = json.load(open(src)) if os.path.exists(src) else None
+    today = datetime.date.today().isoformat()
+    parts = []
+    for d in districts:
         projects, works, lines = works_of(con, d, road_info, P)
-        if not works: continue
-        folder = f"{out}/data/{slug(d)}"; os.makedirs(folder, exist_ok=True)
-        units = [u["name"] for u in G.upazilas.get(d, [])]
-        dump({"generated": today, "district": d, "projects": projects, "upazilas": units, "works": works,
-              "prices": {"base": P["base"], "label": P["label"], "f": {str(y): f for y, f in P["factor"].items()}}}, f"{folder}/works.json")
-        dump({"type": "FeatureCollection", "features": lines}, f"{folder}/lines.geojson")
-        dump({"generated": today, "idle_plans": idle_plans(con, G, d)}, f"{folder}/flags.json")
-        dump({"year": 2022, "source": "BBS Population and Housing Census 2022 figures as published on HDX (cod-ps-bgd)",
-              "upazilas": {u["name"]: {"pop": u["pop"]} for u in G.upazilas.get(d, []) if u["pop"]}}, f"{folder}/population.json")
-        if shapes[d]: dump({"type": "FeatureCollection", "features": shapes[d]}, f"{folder}/areas.geojson")
-        rows = [[r[0], r[1], r[2], r[3], G.match_unit(r[4], d) or r[4]] for r in fac["rows"]] if fac and d == "Barishal" else []
-        dump({"source": fac["source"] if fac else None, "fetched": fac.get("fetched") if fac else None, "rows": rows}, f"{folder}/facilities.json")
-        value = sum(w.get("v") or 0 for w in works)
-        index.append({"name": d, "slug": slug(d), "works": len(works), "value": value})
-        print(f"{d}: {len(works):,} works, {round(value / 1e7):,} crore, {len(lines)} road lines, {os.path.getsize(folder + '/works.json') // 1024:,} KB")
-    open(f"{out}/data/districts.js", "w").write("window.TRACKER_DISTRICTS=" + json.dumps(index, ensure_ascii=False) + ";\n")
-    print(f"wrote {out} | serve with: python3 -m http.server 8643 --directory {out}")
+        if works: parts.append((d, projects, works, lines, idle_plans(con, G, d)))
+    entry = write_area(f"{out}/data/{slug(name + ('-division' if level == 'division' else ''))}", name, level, [p[0] for p in parts], parts, P, G, shapes, fac, today)
+    open(f"{out}/data/districts.js", "w").write("window.TRACKER_DISTRICTS=" + json.dumps([entry], ensure_ascii=False) + ";\n")
+    print(f"wrote {out}" + ("" if out == "site" else f" | serve with: python3 -m http.server 8643 --directory {out}"))
 
 if __name__ == "__main__": main(sys.argv[1:])

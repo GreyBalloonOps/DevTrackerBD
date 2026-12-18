@@ -12,7 +12,7 @@ const ISTR={
   i_proj:'Largest projects',i_projSub:'Top projects by total contract value.',
   i_who:'Who gets the work',i_whoSub:'Contractors in these works. Tap one to open its profile and see its works on the map.',
   i_top10:'Top 10 hold {p}% of value',i_conc:'The top 10 contractors hold {p}% of contract value, out of {n} contractors.',
-  i_comp:'How much competition',i_compSub:'Share of contracts that received only one bid, by procurement method.',
+  i_comp:'How much competition',i_compSub:'Share of contracts that received only one bid, by procurement method.',i_compNote:'e-GP stopped publishing bid counts on award pages for tenders run under the Public Procurement Rules 2025 (in force 28 September 2025): {n} awards here have none, nearly all from 2026. Single-bid figures cover older awards only, so a recent work without a single-bid flag may still have had one bid.',
   i_compStat:'{p}% of contracts received a single bid ({n} of {m}).',i_bids:'bids',i_onebid:'one bid',i_contracts:'contracts',
   i_bigSingle:'Largest single-bid contracts',
   i_late:'Running late',i_lateSub:'Compared with the planned completion date in the contract award.',
@@ -38,7 +38,7 @@ const ISTR={
   i_proj:'বৃহত্তম প্রকল্প',i_projSub:'মোট চুক্তিমূল্য অনুযায়ী শীর্ষ প্রকল্প।',
   i_who:'কাজ কারা পাচ্ছে',i_whoSub:'এই কাজগুলোর ঠিকাদার। বিবরণ ও ম্যাপে কাজ দেখতে চাপুন।',
   i_top10:'শীর্ষ ১০ জনের হাতে মূল্যের {p}%',i_conc:'শীর্ষ ১০ ঠিকাদারের হাতে চুক্তিমূল্যের {p}%, মোট {n} ঠিকাদারের মধ্যে।',
-  i_comp:'প্রতিযোগিতা কতটা',i_compSub:'ক্রয় পদ্ধতি অনুযায়ী মাত্র একটি দরপত্র পাওয়া চুক্তির হার।',
+  i_comp:'প্রতিযোগিতা কতটা',i_compNote:'পাবলিক প্রকিউরমেন্ট বিধিমালা ২০২৫ (২৮ সেপ্টেম্বর ২০২৫ থেকে কার্যকর) অনুযায়ী পরিচালিত দরপত্রের কার্যাদেশ পাতায় ই-জিপি দরপত্রের সংখ্যা প্রকাশ বন্ধ করেছে: এখানে {n} টি কার্যাদেশে এই তথ্য নেই, প্রায় সবই ২০২৬ সালের। একক দরপত্রের হিসাব শুধু পুরোনো কার্যাদেশের; তাই সাম্প্রতিক কাজে একক দরপত্রের সংকেত না থাকলেও একটি দরপত্রই জমা পড়ে থাকতে পারে।',i_compSub:'ক্রয় পদ্ধতি অনুযায়ী মাত্র একটি দরপত্র পাওয়া চুক্তির হার।',
   i_compStat:'{p}% চুক্তিতে একটি মাত্র দরপত্র জমা পড়েছে ({m} এর মধ্যে {n})।',i_bids:'দরপত্র',i_onebid:'একটি দরপত্র',i_contracts:'চুক্তি',
   i_bigSingle:'বৃহত্তম একক দরপত্রের চুক্তি',
   i_late:'বিলম্বিত কাজ',i_lateSub:'কার্যাদেশে উল্লিখিত সম্ভাব্য সমাপ্তির তারিখের তুলনায়।',
@@ -86,7 +86,7 @@ function renderInsights(){
   $('isub').textContent=tf('i_based',{n:num(L.length)})+(state.real?' · '+priceLabel():'');
   const valued=L.filter(w=>w.v),total=valued.reduce((a,w)=>a+w.v,0);
   // regions, split by type
-  const level=multiDistrict&&!state.upazila?'district':'upazila';
+  const level=multiDistrict&&!state.upazila&&!state.dist?'district':'upazila';
   const pc=istate.measure==='pc'&&POP&&level==='upazila',M=istate.measure==='n'?'n':'v',rv=g=>pc?(popOf(g.key)?g.v/popOf(g.key):0):g[M];
   const regions=groupBy(L,w=>(level==='district'?w.d:w.u)||'—').filter(g=>!pc||popOf(g.key)).sort((a,b)=>rv(b)-rv(a));
   const rmax=Math.max(1e-9,...regions.map(rv));
@@ -144,7 +144,7 @@ function renderInsights(){
     <p class="stat">${cons.length?tf('i_conc',{p:`<b>${num(100*top10/(total||1))}</b>`,n:num(cons.length)}):''}</p>
     ${typeof contractorRows==='function'?contractorRows(L,total):barRows(cons,{label:cname,limit:15,action:'contractor',stack:true,sub:g=>num(100*g.v/(total||1),1)+'%'})}</div>
    <div class="card"><h3>${t('i_comp')}</h3><p class="sub">${t('i_compSub')}</p>
-    <p class="stat">${bid.length?tf('i_compStat',{p:`<b>${num(100*single.length/bid.length)}</b>`,n:num(single.length),m:num(bid.length)}):t('i_none')}</p>${methodRows}</div>
+    <p class="stat">${bid.length?tf('i_compStat',{p:`<b>${num(100*single.length/bid.length)}</b>`,n:num(single.length),m:num(bid.length)}):t('i_none')}</p>${methodRows}${(()=>{const nb=L.filter(w=>w.aw&&w.aw>='2025-10'&&w.br==null&&(w.m==='OTM'||w.m==='LTM')).length;return nb?`<div class="caveat">${tf('i_compNote',{n:num(nb)})}</div>`:''})()}</div>
    <div class="card"><h3>${t('i_bigSingle')}</h3><p class="sub">${t('i_onebid')}</p>${flagRows(bigSingle,w=>meta(w)+` · ${esc(w.m||'')}`,5)}</div>
    <div class="card wide"><h3>${t('i_late')}</h3><p class="sub">${t('i_lateSub')}</p>
     <h3 style="font-size:14px;margin-top:6px">${t('i_lateOngoing')} (${num(lateOngoing.length)})</h3>
@@ -175,7 +175,7 @@ $('ibody').addEventListener('click',e=>{
   if(a==='measure'){istate.measure=k;renderInsights();return}
   if(a==='csort'||a==='cmore'){if(a==='csort'){cstate.sort=k;cstate.shown=15}else cstate.shown+=30;const y=$('ibody').scrollTop;renderInsights();$('ibody').scrollTop=y;return}
   if(a==='facper'){facPer=k==='1';const y=$('ibody').scrollTop;renderInsights();$('ibody').scrollTop=y;return}
-  if(a==='region'){if(b.dataset.level==='upazila'&&k!=='—'){state.upazila=k}else return}
+  if(a==='region'){if(b.dataset.level==='upazila'&&k!=='—'){state.upazila=k}else if(b.dataset.level==='district'&&k!=='—'){state.dist=k;state.upazila=''}else return}
   else if(a==='contractor'){const w=current.find(w=>w.ck===k);state.contractor={key:k,name:w?w.c:k};$('body').scrollTop=0}
   else if(a==='project'){state.project=k}
   else if(a==='rflag'){state.flag=state.flag===k?'':k}

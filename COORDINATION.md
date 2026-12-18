@@ -49,7 +49,7 @@ Commits on `main` not yet pushed, and branches ready to merge. The control sessi
 
 | What | From | Status |
 |---|---|---|
-| Collector's uncommitted work: `tracker/portal.py` and edits to 6 files | Due diligence | In progress; one data commit planned |
+| `a0c8b05` citizen portal data commit (republishes the site) | Due diligence | Reviewed by control 2026-12-19; waiting for user go-ahead to push |
 
 ## Cleanup and update queue
 
@@ -63,6 +63,8 @@ From the project health check on 2026-12-19. Owners pick these up after their cu
 | 4 | Regular data refresh: nothing runs on a schedule; data last collected 2026-12-17 | Control, needs user decision | Open |
 | 5 | Database backup off this Mac | Control | First copy done 2026-12-19 00:25: Google Drive folder "DevTrackerBD database backups" (private), 10 parts plus a restore note. Manual only: the Drive connector takes files up to about 7 MB, so each backup has to be split. Drive for Desktop would make it one command |
 | 6 | Licence for the public repository | User decision | Open |
+| 8 | Contractor names that are email addresses (8 works, e-GP publishes them that way) are shown on the site; mask them in the export, in line with the earlier fix that stopped publishing contact details | Due diligence | Open |
+| 9 | Site wording: header still says "Barishal district"; footer credits e-GP and LGED but not the BPPA citizen portal | Due diligence | Open |
 | 7 | Statistical research branch: merge `main` again (2 commits behind) | Statistical research | Open |
 
 ## Log

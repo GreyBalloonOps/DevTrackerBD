@@ -16,7 +16,7 @@ KIND_RE = {"bridge": r"bridge|culvert", "school": r"school|class ?room|\bgps\b|p
            "road": r"\broad\b|\brd\b|\bbc\b|carpeting|pavement|\bhbb\b|footpath",
            "market": r"market|\bhat\b|bazar|growth cent|ghat", "river": r"embankment|bank protect|river bank|revetment|dredg|re-?excavation|\bkhal(?:s|er)?\b|sluice|regulator|polder|erosion|closure|canal",
            "water": r"tube ?well|water|latrine|toilet|sanitation|pipe ?line|wash ?block|drain",
-           "building": r"building|complex|office|shelter|bhaban|hall|mosque|temple|wall"}
+           "building": r"building|complex|office|shelter|bhaban|hall|mosque|temple|wall|\b(?:academic|administrative|admin|planetarium|residential|hospital|office|class ?room|toilet|kitchen|dining|service|science|ict|library|auditorium|new|main) block\b|(?<!head )(?<!head)quarters?\b|dormitor|residen|bungalow|circuit house|\bjail\b|\bcourt\b|barrack|hostel|auditorium|theatre"}
 def kind(text, has_road):
     """The category whose keyword appears first in the title wins ("Improvement of X School Road" is a road)."""
     t = re.sub(r"\b(school|college|madrasa|bazar|hat|market|bridge|office|mosque|primary|gps)\b(?=[^,.;()]{0,40}\b(road|rd)\b)", " ", text.lower())

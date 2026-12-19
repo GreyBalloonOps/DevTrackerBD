@@ -10,7 +10,7 @@ Last reviewed by control: 2026-12-18
 |---|---|---|---|---|
 | **Control** | main folder, `main` | `CLAUDE.md`, `COORDINATION.md`, merges, pushes to `main`, starting new sessions | Coordination set up | Active |
 | **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Batch 3 (PWD) done, committed, not pushed; all three agency batches collected; no collection running | Idle; groups A and B idle |
-| **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
+| **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; Kamal Enterprise lookup dropped | Idle |
 
 | **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Merged into `main` (`92b5631`). Wiring into `build_works.py` and the site queued with the collector | Idle; group C idle |
 | **Asset survey** | own worktree and branch `claude/asset-survey-b52df0` | `tracker/assets.py`, `data/raw/assets/` (gitignored, 370 MB in the worktree), `docs/asset_survey.md`; server group D; read-only on the database | Done 2026-12-19 (`950a6d5`), merged into `main` in `52726c7`. OSM good for power plants (10), HV lines (630 km), large bridges, ferry ghats (158); poor for substations, distribution, small bridges; no railway. Ghats: 456 works matched, 304 of them district-level today | Idle; group D idle |
@@ -36,13 +36,13 @@ Lookups other sessions need from a server group they do not own. The group's own
 
 | # | Requested by | What | Status |
 |---|---|---|---|
-| 1 | Statistical research | DPHE single-bid packages won by M/S Kamal Enterprise (about 11, mostly Barguna piped water, six advertised 1 Sep 2025): tender documents, dates, bidders | Waiting for user go-ahead |
+| 1 | Statistical research | DPHE single-bid packages won by M/S Kamal Enterprise (about 11, mostly Barguna piped water, six advertised 1 Sep 2025): tender documents, dates, bidders | Dropped by user, 19 Dec 2026 |
 
 ## Leads to check
 
 | Lead | Found by | Next step |
 |---|---|---|
-| M/S Kamal Enterprise: 10 single-bid DPHE contracts at 1.096–1.097 × estimate | Statistical research | Portal queue #1 |
+| M/S Kamal Enterprise: 10 single-bid DPHE contracts at 1.096–1.097 × estimate | Statistical research | Portal queue #1 dropped by user for now |
 | Education Engineering, Barishal: vertical extension by M/S Munna Enterprise at 2.25 × estimate | Statistical research | Check whether the estimate is an error |
 
 ## Waiting to publish
@@ -120,3 +120,4 @@ Placing these works on assets (power plants, substations, transmission lines, br
 - 2026-12-19 03:00: Works split per district reviewed and published (`71dfd85`). Option for the 149 unplaceable works (list them without a map point, 1–2 hours) left for the user.
 - 2026-12-19 04:15: Agency batch 2 (BREB) reviewed and published (`1dcb683`); division now 55,395 works. Fixed in passing: river keyword "khal" matched inside "Patuakhali" (about 1,500 works mistyped). Batch 3 (PWD) starting.
 - 2026-12-19 09:20: Agency batch 3 (PWD) reviewed and published (`8b4a3b3`); division now 64,861 works. Building keywords widened (about 2,600 works retyped as building). All approved agency batches are live; groups A and B idle.
+- 2026-12-19 10:10: User dropped the Kamal Enterprise lookup (portal queue #1) and the N8 Gaurnadi / Momen Sikder leads for now.

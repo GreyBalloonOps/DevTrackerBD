@@ -9,7 +9,7 @@ Last reviewed by control: 2026-12-18
 | Session | Works in | Owns | Current job | Status |
 |---|---|---|---|---|
 | **Control** | main folder, `main` | `CLAUDE.md`, `COORDINATION.md`, merges, pushes to `main`, starting new sessions | Coordination set up | Active |
-| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Batch 2 (BREB) live (`1dcb683`); batch 3 (PWD, 8 offices) e-GP collection running in 3-hour stretches (log `data/raw/collect_batch3.log`) | Working |
+| **Due diligence and research** (collector) | main folder, `main` | `tracker/`, `scrapers/`, `site/`, `data/`, `DUE_DILIGENCE.md`, `SCRAPING_FINDINGS.md` (except the RHD GIS files below); server groups A and B; all other database tables | Batch 3 (PWD) done, committed, not pushed; all three agency batches collected; no collection running | Idle; groups A and B idle |
 | **Statistical research** | worktree `gifted-bhaskara-532fe1`, branch `claude/gifted-bhaskara-532fe1` | `analysis/` on its own branch; read-only on the database | Single-bid analysis delivered; waiting on the Kamal Enterprise lookup | Idle |
 
 | **RHD GIS** (collector) | own worktree and branch `claude/rhd-gis-7662b0` | `tracker/rhd_gis.py`, `tracker/rhd_match.py`, `data/raw/rhd/`, `docs/rhd_gis.md`; server group C; database tables starting `rhd_` | Done 2026-12-19: 1,001 roads, 2,904 lines, 14,544 survey features; 3,177 of 7,473 RHD works matched to a road (42.5%), 2,646 to a stretch (35.4%). Merged into `main` (`92b5631`). Wiring into `build_works.py` and the site queued with the collector | Idle; group C idle |
@@ -80,7 +80,7 @@ Steps for each agency: (1) find its e-GP department ID and its offices that cove
 
 | # | Agency | Sector | Notes | Status |
 |---|---|---|---|---|
-| A1 | Public Works Department (PWD) | Buildings | Government offices, housing, court buildings | Batch 3: 8 offices registered, collecting (about 9.5 h) |
+| A1 | Public Works Department (PWD) | Buildings | Government offices, housing, court buildings | Live 2026-12-19 (`8b4a3b3`): 9,466 works in the division (1,935 known only from the portal); 6,786 at district level because titles name a town but no upazila |
 | A2 | West Zone Power Distribution Company (WZPDCL) | Power distribution | Distributes electricity in Barishal division | Live 2026-12-19 (`d03cb9b`): 159 works |
 | A3 | Bangladesh Rural Electrification Board (BREB) and its Palli Bidyut Samitis | Power distribution | Many small offices; mostly goods (poles, cable, meters, transformers) | Live 2026-12-19 (`1dcb683`): 1,916 works in the division, none in Barguna (Barguna PBS has no e-GP office); 239 more in other divisions |
 | A4 | Bangladesh Power Development Board (BPDB) | Power generation | Plants in the division include Bhola | Live 2026-12-19 (`d03cb9b`): 401 works |
@@ -119,3 +119,4 @@ Placing these works on assets (power plants, substations, transmission lines, br
 - 2026-12-19 02:55: Items 12 and 13 reviewed and published (`5bc52a0`): 891 works at named assets, 339 at asset offices, 385 LGED bridges at chainage; RHD lines amber with network, labels and legend. Agency batch 2 (BREB) collection running.
 - 2026-12-19 03:00: Works split per district reviewed and published (`71dfd85`). Option for the 149 unplaceable works (list them without a map point, 1–2 hours) left for the user.
 - 2026-12-19 04:15: Agency batch 2 (BREB) reviewed and published (`1dcb683`); division now 55,395 works. Fixed in passing: river keyword "khal" matched inside "Patuakhali" (about 1,500 works mistyped). Batch 3 (PWD) starting.
+- 2026-12-19 09:20: Agency batch 3 (PWD) reviewed and published (`8b4a3b3`); division now 64,861 works. Building keywords widened (about 2,600 works retyped as building). All approved agency batches are live; groups A and B idle.
